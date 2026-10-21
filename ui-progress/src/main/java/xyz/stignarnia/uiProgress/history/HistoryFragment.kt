@@ -3,7 +3,6 @@ package xyz.stignarnia.uiProgress.history
 import android.os.Bundle
 import android.view.View
 import androidx.core.view.WindowInsetsCompat
-import androidx.core.view.updatePadding
 import androidx.fragment.app.setFragmentResultListener
 import androidx.fragment.app.viewModels
 import androidx.lifecycle.Lifecycle
@@ -24,6 +23,7 @@ import xyz.stignarnia.uiBase.utilities.extensions.fadeIn
 import xyz.stignarnia.uiBase.utilities.extensions.gone
 import xyz.stignarnia.uiBase.utilities.extensions.navigateToSafe
 import xyz.stignarnia.uiBase.utilities.extensions.requireSerializable
+import xyz.stignarnia.uiBase.utilities.extensions.updatePaddingAndAnchorTop
 import xyz.stignarnia.uiBase.utilities.extensions.visibleIf
 import xyz.stignarnia.uiBase.utilities.extensions.withSpanSizeLookup
 import xyz.stignarnia.uiBase.utilities.viewBinding
@@ -124,10 +124,10 @@ internal class HistoryFragment :
         R.dimen.progressHistoryTabsViewPaddingNoModes
       }
 
-    binding.recycler.doOnApplyWindowInsets { view, insets, padding, _ ->
+    binding.recycler.doOnApplyWindowInsets { _, insets, padding, _ ->
       val tabletOffset = if (isTablet) dimenToPx(R.dimen.spaceMedium) else 0
       val systemInsets = insets.getInsets(WindowInsetsCompat.Type.systemBars())
-      view.updatePadding(
+      binding.recycler.updatePaddingAndAnchorTop(
         top = systemInsets.top + tabletOffset + dimenToPx(recyclerPadding),
         bottom = systemInsets.bottom + padding.bottom,
       )

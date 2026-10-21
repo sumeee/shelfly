@@ -251,7 +251,7 @@ class ProgressMainFragment :
           if (findNavControl()?.currentDestination?.id == R.id.progressMainFragment) {
             val bundle = Bundle().apply { putLong(ARG_SHOW_ID, show.tmdbId) }
             navigateToSafe(R.id.actionProgressFragmentToShowDetailsFragment, bundle)
-            exitSearch()
+            if (isSearching) exitSearch()
           } else {
             showNavigation()
             progressMainRoot.fadeIn(50).add(animations)
@@ -305,14 +305,14 @@ class ProgressMainFragment :
 
   private fun openSettings() {
     hideNavigation()
-    exitSearch()
+    if (isSearching) exitSearch()
     navigateToSafe(R.id.actionProgressFragmentToSettingsFragment)
   }
 
   /** Restores the newest WebDAV backup, offered from the empty screen when a server is configured. */
   fun openWebDavSync() {
     hideNavigation()
-    exitSearch()
+    if (isSearching) exitSearch()
     navigateToSafe(
       R.id.actionProgressFragmentToBackupImport,
       Bundle().apply { putBoolean(BackupImportFragment.ARG_IMPORT_LATEST_WEB_DAV, true) },
@@ -351,7 +351,7 @@ class ProgressMainFragment :
   }
 
   fun toggleCalendarMode() {
-    exitSearch()
+    if (isSearching) exitSearch()
     onScrollReset()
     resetTranslations()
     viewModel.toggleCalendarMode()

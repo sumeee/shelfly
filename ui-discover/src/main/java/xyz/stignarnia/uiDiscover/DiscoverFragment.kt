@@ -222,7 +222,7 @@ internal class DiscoverFragment :
         discoverOverscroll.restHeight = listTopGap
         // The list spans the whole window and carries the gap under the floating header as its own top padding, so a poster scrolled past the gap slides under the header and off the top of the screen.
         // OverscrollRecyclerLayout moves it by the slot's extra height, leaving its resting position at the top of the window.
-        discoverRecycler.updatePaddingAndAnchorTop(top = listTopGap)
+        discoverRecycler.updatePadding(top = listTopGap)
         (discoverSearchView.layoutParams as MarginLayoutParams)
           .updateMargins(top = statusBarSize + dimenToPx(R.dimen.spaceMedium))
         (discoverModeTabsView.layoutParams as MarginLayoutParams)

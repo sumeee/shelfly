@@ -3,7 +3,6 @@ package xyz.stignarnia.uiProgressMovies.calendar
 import android.os.Bundle
 import android.view.View
 import androidx.core.view.WindowInsetsCompat
-import androidx.core.view.updatePadding
 import androidx.fragment.app.viewModels
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
@@ -20,6 +19,7 @@ import xyz.stignarnia.uiBase.common.OnSearchClickListener
 import xyz.stignarnia.uiBase.utilities.extensions.dimenToPx
 import xyz.stignarnia.uiBase.utilities.extensions.doOnApplyWindowInsets
 import xyz.stignarnia.uiBase.utilities.extensions.fadeIn
+import xyz.stignarnia.uiBase.utilities.extensions.updatePaddingAndAnchorTop
 import xyz.stignarnia.uiBase.utilities.extensions.visibleIf
 import xyz.stignarnia.uiBase.utilities.extensions.withSpanSizeLookup
 import xyz.stignarnia.uiBase.utilities.viewBinding
@@ -100,10 +100,10 @@ class CalendarMoviesFragment :
   }
 
   private fun setupInsets() {
-    binding.progressMoviesCalendarRecycler.doOnApplyWindowInsets { view, insets, padding, _ ->
+    binding.progressMoviesCalendarRecycler.doOnApplyWindowInsets { _, insets, padding, _ ->
       val tabletOffset = if (isTablet) dimenToPx(R.dimen.spaceMedium) else 0
       val inset = insets.getInsets(WindowInsetsCompat.Type.systemBars())
-      view.updatePadding(
+      binding.progressMoviesCalendarRecycler.updatePaddingAndAnchorTop(
         top = inset.top + tabletOffset + dimenToPx(R.dimen.progressMoviesCalendarTabsViewPadding),
         bottom = inset.bottom + padding.bottom,
       )

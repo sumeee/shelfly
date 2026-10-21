@@ -20,9 +20,12 @@ fun RecyclerView.updatePaddingAndAnchorTop(
   @Px bottom: Int = paddingBottom,
 ) {
   val wasAtTop = !canScrollVertically(-1)
+  val topDelta = top - paddingTop
   updatePadding(left = left, top = top, right = right, bottom = bottom)
   if (wasAtTop) {
     (layoutManager as? LinearLayoutManager)?.scrollToPositionWithOffset(0, 0)
+  } else if (topDelta != 0) {
+    scrollBy(0, -topDelta)
   }
 }
 
