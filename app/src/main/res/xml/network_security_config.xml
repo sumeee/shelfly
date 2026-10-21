@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<network-security-config>
+  <!--
+    Cleartext is permitted so a WebDAV backup server reached over a private network or VPN can be addressed by plain http.
+    The server address is typed by the user and is usually a bare IP, which a per-domain rule cannot describe because domain-config matches hostnames and not address ranges.
+    Every built-in endpoint is https, so this only changes what a user-entered http URL can do.
+  -->
+  <base-config cleartextTrafficPermitted="true" />
+</network-security-config>
