@@ -1,9 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
   The themed half of the palette: every colour here has a counterpart in values-night/colors_theme.xml, and Android picks between them by night mode.
-
   This file is light, values-night is dark.
-
   Nothing in colors.xml belongs here.
   Those are fixed literals - colorWhite, colorBlack, the colorBlackTranslucent scrims, the widget blues - and several of them are used by the widgets and by text burned over poster artwork, which is dark in every theme.
   Giving any of them a values-night variant would quietly break both, so the split is: colors.xml never varies, colors_theme.xml always does.
@@ -11,45 +9,45 @@
 <resources>
 
   <!-- Surfaces, from furthest back to closest -->
-  <color name="themeBackground">#FAFAFA</color>
-  <color name="themeSurface">#FFFFFF</color>
-  <color name="themeCard">#F2F2F2</color>
-  <color name="themeElevated">#EBEBEB</color>
+  <color name="themeBackground">#eff1f5</color>
+  <color name="themeSurface">#e6e9ef</color>
+  <color name="themeCard">#dce0e8</color>
+  <color name="themeElevated">#ccd0da</color>
 
   <!-- Poster and image placeholders -->
-  <color name="themePlaceholder">#EDEDED</color>
-  <color name="themePlaceholderInk">#9E9E9E</color>
+  <color name="themePlaceholder">#dce0e8</color>
+  <color name="themePlaceholderInk">#7c7f93</color>
 
   <!-- Text -->
-  <color name="themeTextPrimary">#1A1A1A</color>
-  <color name="themeTextSecondary">#5F5F5F</color>
-  <color name="themeTextTertiary">#757575</color>
+  <color name="themeTextPrimary">#4c4f69</color>
+  <color name="themeTextSecondary">#8c8fa1</color>
+  <color name="themeTextTertiary">#acb0be</color>
   <!-- Unselected bottom menu labels, a touch quieter than tertiary text -->
-  <color name="themeMenuItem">#757575</color>
+  <color name="themeMenuItem">#acb0be</color>
 
   <!-- Lines and strokes -->
-  <color name="themeSeparator">#E0E0E0</color>
-  <color name="themeMenuSeparator">#D6D6D6</color>
-  <color name="themeSearchStroke">#E0E0E0</color>
-  <color name="themeStroke">#66666666</color>
-  <color name="themeProgressTrack">#DCDCDC</color>
+  <color name="themeSeparator">#ccd0da</color>
+  <color name="themeMenuSeparator">#bcc0cc</color>
+  <color name="themeSearchStroke">#ccd0da</color>
+  <color name="themeStroke">#668c8fa1</color>
+  <color name="themeProgressTrack">#dce0e8</color>
 
   <!--
     Accent.
-    Held at the brand blue in both themes; on a light ground the 6:1 contrast ratio against #FAFAFA clears WCAG AA for normal text.
+    Held at the brand accent in both themes.
   -->
-  <color name="themeAccent">#005EB2</color>
+  <color name="themeAccent">#dd7878</color>
   <!-- The switch track when checked: the accent at 30% -->
-  <color name="themeAccentTrack">#4D005EB2</color>
-  <color name="themeAccentText">#005EB2</color>
+  <color name="themeAccentTrack">#4DDD7878</color>
+  <color name="themeAccentText">#dd7878</color>
 
   <!-- Bottom navigation active indicator -->
-  <color name="themeNavIndicator">#E6E3E4E8</color>
+  <color name="themeNavIndicator">#E6ccd0da</color>
 
   <!-- Chrome that inverts against the app: the info snackbar, the tip badge -->
-  <color name="themeInverseSurface">#2A2A2A</color>
-  <color name="themeOnInverseSurface">#FFFFFF</color>
+  <color name="themeInverseSurface">#4c4f69</color>
+  <color name="themeOnInverseSurface">#eff1f5</color>
 
-  <color name="themeDisabled">#DADADA</color>
+  <color name="themeDisabled">#acb0be</color>
 
 </resources>
