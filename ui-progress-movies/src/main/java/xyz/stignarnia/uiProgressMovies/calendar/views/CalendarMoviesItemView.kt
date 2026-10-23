@@ -14,6 +14,7 @@ import xyz.stignarnia.common.Config.SPOILERS_REGEX
 import xyz.stignarnia.uiBase.common.views.MovieView
 import xyz.stignarnia.uiBase.utilities.extensions.addRipple
 import xyz.stignarnia.uiBase.utilities.extensions.capitalizeWords
+import xyz.stignarnia.uiBase.utilities.extensions.colorFromAttr
 import xyz.stignarnia.uiBase.utilities.extensions.gone
 import xyz.stignarnia.uiBase.utilities.extensions.onClick
 import xyz.stignarnia.uiBase.utilities.extensions.onLongClick
@@ -72,8 +73,8 @@ class CalendarMoviesItemView : MovieView<CalendarMovieListItem.MovieItem> {
       val inCollection = item.isWatched || item.isWatchlist
       visibleIf(inCollection)
       if (inCollection) {
-        val color = if (item.isWatched) R.color.colorAccent else R.color.colorGrayLight
-        imageTintList = ColorStateList.valueOf(ContextCompat.getColor(context, color))
+        val color = if (item.isWatched) context.colorFromAttr(R.attr.colorAccent) else ContextCompat.getColor(context, R.color.colorGrayLight)
+        imageTintList = ColorStateList.valueOf(color)
       }
     }
   }

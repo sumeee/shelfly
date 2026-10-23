@@ -12,6 +12,7 @@ import xyz.stignarnia.uiBase.BaseBottomSheetFragment
 import xyz.stignarnia.uiBase.R
 import xyz.stignarnia.uiBase.databinding.ViewContextMenuBinding
 import xyz.stignarnia.uiBase.utilities.events.MessageEvent
+import xyz.stignarnia.uiBase.utilities.extensions.colorFromAttr
 import xyz.stignarnia.uiBase.utilities.extensions.dimenToPx
 import xyz.stignarnia.uiBase.utilities.extensions.gone
 import xyz.stignarnia.uiBase.utilities.extensions.onClick
@@ -64,7 +65,7 @@ abstract class ContextMenuBottomSheet : BaseBottomSheetFragment(R.layout.view_co
     GranularRoundedCorners(cornerBigRadius, cornerRadius, cornerRadius, cornerRadius)
   }
 
-  protected val colorAccent by lazy { ContextCompat.getColor(requireContext(), R.color.colorAccent) }
+  protected val colorAccent by lazy { requireContext().colorFromAttr(R.attr.colorAccent) }
   protected val colorGray by lazy { ContextCompat.getColor(requireContext(), R.color.colorGrayLight) }
 
   protected abstract fun openDetails()

@@ -10,6 +10,7 @@ import androidx.core.content.ContextCompat
 import androidx.core.widget.ImageViewCompat
 import com.bumptech.glide.Glide
 import xyz.stignarnia.uiBase.common.views.MovieView
+import xyz.stignarnia.uiBase.utilities.extensions.colorFromAttr
 import xyz.stignarnia.uiBase.utilities.extensions.gone
 import xyz.stignarnia.uiBase.utilities.extensions.onClick
 import xyz.stignarnia.uiBase.utilities.extensions.onLongClick
@@ -34,7 +35,7 @@ class RelatedMovieView : MovieView<RelatedListItem> {
     onLongClick { itemLongClickListener?.invoke(item) }
   }
 
-  private val colorAccent by lazy { ContextCompat.getColor(context, R.color.colorAccent) }
+  private val colorAccent by lazy { context.colorFromAttr(R.attr.colorAccent) }
   private val colorGray by lazy { ContextCompat.getColor(context, R.color.colorGrayLight) }
 
   override val imageView: ImageView = binding.relatedMovieImage

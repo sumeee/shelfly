@@ -131,8 +131,8 @@ class ListDetailsShowItemView : ListDetailsItemView {
         val inCollection = item.isWatched || item.isWatchlist
         visibleIf(inCollection)
         if (inCollection) {
-          val color = if (item.isWatched) R.color.colorAccent else R.color.colorGrayLight
-          imageTintList = ColorStateList.valueOf(ContextCompat.getColor(context, color))
+          val color = if (item.isWatched) context.colorFromAttr(R.attr.colorAccent) else ContextCompat.getColor(context, R.color.colorGrayLight)
+          imageTintList = ColorStateList.valueOf(color)
         }
       }
     }

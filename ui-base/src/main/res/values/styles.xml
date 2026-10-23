@@ -212,7 +212,7 @@
     <item name="android:layout_marginTop">-2dp</item>
     <item name="android:visibility">gone</item>
     <item name="android:elevation">@dimen/elevationSmall</item>
-    <item name="android:tint">@color/colorAccent</item>
+    <item name="android:tint">?attr/colorAccent</item>
   </style>
 
   <style name="Badge.Watchlist" parent="Badge">

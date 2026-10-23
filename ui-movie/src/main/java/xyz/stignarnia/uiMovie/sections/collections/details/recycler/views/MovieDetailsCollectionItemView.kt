@@ -16,6 +16,7 @@ import com.bumptech.glide.load.resource.drawable.DrawableTransitionOptions
 import xyz.stignarnia.common.Config.IMAGE_FADE_DURATION_MS
 import xyz.stignarnia.common.Config.SPOILERS_HIDE_SYMBOL
 import xyz.stignarnia.common.Config.SPOILERS_REGEX
+import xyz.stignarnia.uiBase.utilities.extensions.colorFromAttr
 import xyz.stignarnia.uiBase.utilities.extensions.dimenToPx
 import xyz.stignarnia.uiBase.utilities.extensions.fadeIn
 import xyz.stignarnia.uiBase.utilities.extensions.invisible
@@ -48,7 +49,7 @@ class MovieDetailsCollectionItemView : FrameLayout {
   private val centerCropTransformation by lazy { CenterCrop() }
   private val cornersTransformation by lazy { RoundedCorners(cornerRadius) }
 
-  private val colorAccent by lazy { ContextCompat.getColor(context, R.color.colorAccent) }
+  private val colorAccent by lazy { context.colorFromAttr(R.attr.colorAccent) }
   private val colorGray by lazy { ContextCompat.getColor(context, R.color.colorGrayLight) }
 
   private lateinit var item: MovieDetailsCollectionItem
