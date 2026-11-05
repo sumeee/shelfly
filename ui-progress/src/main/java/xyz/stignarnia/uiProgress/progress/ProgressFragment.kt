@@ -14,6 +14,9 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import androidx.recyclerview.widget.GridLayoutManager
+import androidx.recyclerview.widget.LinearLayoutManager
+import androidx.recyclerview.widget.OrientationHelper
+import androidx.recyclerview.widget.RecyclerView
 import androidx.recyclerview.widget.RecyclerView.LayoutManager
 import androidx.recyclerview.widget.SimpleItemAnimator
 import dagger.hilt.android.AndroidEntryPoint
@@ -186,6 +189,18 @@ class ProgressFragment :
       layoutManager = this@ProgressFragment.layoutManager
       (itemAnimator as SimpleItemAnimator).supportsChangeAnimations = false
       setHasFixedSize(true)
+      addOnScrollListener(
+        object : RecyclerView.OnScrollListener() {
+          override fun onScrolled(
+            recyclerView: RecyclerView,
+            dx: Int,
+            dy: Int,
+          ) {
+            // RecyclerView reports a layout that moved the rows, rather than the user, as a scroll by zero.
+            if (dy == 0) followListWithHeader(recyclerView)
+          }
+        },
+      )
     }
   }
 
@@ -306,7 +321,12 @@ class ProgressFragment :
       with(binding) {
         items?.let {
           val resetScroll = scrollReset?.consume() == true
-          adapter?.setItems(it, resetScroll)
+          if (resetScroll) {
+            adapter?.setItems(it, notifyChange = true)
+          } else {
+            val restoreScroll = captureScroll()
+            adapter?.setItems(it, onCommitted = restoreScroll)
+          }
           renderFiltersEmpty(uiState)
           progressEmptyView.root.visibleIf(it.isEmpty() && filters == null && !isLoading && !isSearching)
           isTipWanted = it.count() >= 2 && !isTipShown(Tip.WATCHLIST_ITEM_PIN)
@@ -333,6 +353,46 @@ class ProgressFragment :
         }
       }
     }
+  }
+
+  /**
+   * Notes which row is at the top of the list and how far it is scrolled, and returns what puts the list back there.
+   *
+   * Left alone, the layout manager keeps one row still across an update and lets the rest move around it.
+   * When that row is the one that moved - a show put on hold, or re-sorted - the list scrolls after it, often to the bottom.
+   * Restoring the row position instead keeps the screen where it was, and the show leaves it.
+   * Skipped while the list is moving, since setting a position stops a fling, and image and translation lookups replace the list mid-scroll.
+   */
+  private fun captureScroll(): (() -> Unit)? {
+    val manager = layoutManager as? LinearLayoutManager ?: return null
+    val position = manager.findFirstVisibleItemPosition()
+    val view = manager.findViewByPosition(position) ?: return null
+    val helper = OrientationHelper.createVerticalHelper(manager)
+    val offset = helper.getDecoratedStart(view) - helper.startAfterPadding
+    val recycler = binding.progressRecycler
+    return {
+      if (recycler.scrollState == RecyclerView.SCROLL_STATE_IDLE) {
+        manager.scrollToPositionWithOffset(position, offset)
+      }
+    }
+  }
+
+  /**
+   * Moves the header along with a list that moved without the user scrolling it, such as one that got shorter when a finished show dropped out.
+   *
+   * The header only follows the user's own scrolls, which move it by exactly as far as the rows, so while the first row is on screen the header sits at minus the distance it has been scrolled.
+   * Left alone it would stay hidden over the top of the list, and with nothing left to scroll there would be no way to drag it back.
+   * The move takes as long as the item animator's removals and moves together, so the header comes down with the rows instead of ahead of them.
+   */
+  private fun followListWithHeader(recyclerView: RecyclerView) {
+    if (isSearching) return
+    val manager = recyclerView.layoutManager as? LinearLayoutManager ?: return
+    if (manager.findFirstVisibleItemPosition() != 0) return
+    val firstRow = manager.findViewByPosition(0) ?: return
+    val helper = OrientationHelper.createVerticalHelper(manager)
+    val scrolled = helper.startAfterPadding - helper.getDecoratedStart(firstRow)
+    val duration = recyclerView.itemAnimator?.let { it.removeDuration + it.moveDuration } ?: 0L
+    requireMainFragment().moveHeader((-scrolled).coerceAtMost(0).toFloat(), duration)
   }
 
   private fun renderFiltersEmpty(uiState: ProgressUiState) {

@@ -37,6 +37,7 @@ class ProgressMainViewModel
     private val searchQueryState = MutableStateFlow<String?>(null)
     private val calendarModeState = MutableStateFlow<CalendarMode?>(null)
     private val scrollState = MutableStateFlow<Event<Boolean>?>(null)
+    private val reloadCauseState = MutableStateFlow(ProgressReloadCause.REFRESH)
 
     private var calendarMode = CalendarMode.PRESENT_FUTURE
 
@@ -46,8 +47,9 @@ class ProgressMainViewModel
       }
     }
 
-    fun loadProgress() {
+    fun loadProgress(cause: ProgressReloadCause = ProgressReloadCause.REFRESH) {
       viewModelScope.launch {
+        reloadCauseState.value = cause
         timestampState.value = System.currentTimeMillis()
         calendarModeState.value = calendarMode
       }
@@ -92,6 +94,8 @@ class ProgressMainViewModel
           return@launch
         }
         episodesCase.setEpisodeWatched(bundle, customDate)
+        // Set ahead of the timestamp, so the reload it triggers already knows its cause.
+        reloadCauseState.value = ProgressReloadCause.EPISODE_WATCHED
         timestampState.value = System.currentTimeMillis()
         scrollState.value = Event(false)
       }
@@ -109,12 +113,14 @@ class ProgressMainViewModel
         searchQueryState,
         calendarModeState,
         scrollState,
-      ) { s1, s2, s3, s4 ->
+        reloadCauseState,
+      ) { s1, s2, s3, s4, s5 ->
         ProgressMainUiState(
           timestamp = s1,
           searchQuery = s2,
           calendarMode = s3,
           resetScroll = s4,
+          reloadCause = s5,
         )
       }.stateIn(
         scope = viewModelScope,

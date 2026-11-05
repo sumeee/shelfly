@@ -47,7 +47,7 @@ class MyShowsAdapter(
     notifyChangeList: List<Type>?,
   ) {
     val notifyChange = notifyChangeList?.contains(Type.ALL_SHOWS_ITEM) == true
-    super.setItems(newItems, notifyChange)
+    super.setItems(newItems, notifyChange, onCommitted = null)
   }
 
   override fun onCreateViewHolder(

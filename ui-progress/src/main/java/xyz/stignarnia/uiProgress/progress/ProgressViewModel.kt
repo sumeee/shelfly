@@ -30,6 +30,7 @@ import xyz.stignarnia.uiModel.SortOrder
 import xyz.stignarnia.uiModel.SortType
 import xyz.stignarnia.uiProgress.main.EpisodeCheckActionUiEvent
 import xyz.stignarnia.uiProgress.main.ProgressMainUiState
+import xyz.stignarnia.uiProgress.main.ProgressReloadCause
 import xyz.stignarnia.uiProgress.main.RequestWidgetsUpdate
 import xyz.stignarnia.uiProgress.progress.cases.ProgressFiltersCase
 import xyz.stignarnia.uiProgress.progress.cases.ProgressHeadersCase
@@ -65,6 +66,8 @@ class ProgressViewModel
     private var searchQuery: String? = null
     private var timestamp = 0L
     private var hasObservedBackupRun = false
+    private var isCheckPending = false
+    private var isOrderHeld = false
 
     /**
      * How far along the manual backup-and-sync run is, 0..100, or null when none is running.
@@ -112,11 +115,21 @@ class ProgressViewModel
       when {
         this.timestamp != state.timestamp && state.timestamp != 0L -> {
           this.timestamp = state.timestamp ?: 0L
+          when (state.reloadCause) {
+            // Only a check tapped in this list starts holding its order; one made in the calendar leaves it as it was.
+            ProgressReloadCause.EPISODE_WATCHED -> if (isCheckPending) isOrderHeld = true
+
+            ProgressReloadCause.SHOW_CHANGED -> isOrderHeld = false
+
+            ProgressReloadCause.REFRESH -> Unit
+          }
+          isCheckPending = false
           loadItems(resetScroll = state.resetScroll?.consume() == true)
         }
 
         this.searchQuery != state.searchQuery -> {
           this.searchQuery = state.searchQuery
+          isOrderHeld = false
           loadItems(resetScroll = state.searchQuery.isNullOrBlank())
         }
 
@@ -128,13 +141,23 @@ class ProgressViewModel
       }
     }
 
+    /**
+     * While [isOrderHeld], every show stays where the list currently shows it instead of being sorted afresh, as long as it stays in its section.
+     * Checking an episode bumps the show's last watched date, so under the default recently watched order the row would otherwise jump to the top and out of view mid-scroll.
+     * The hold lasts through opening a show and coming back, and ends when the user asks for a different order: a sort, filter or search change, or a change from a show's context menu.
+     * Leaving the tab ends it too, since tab navigation pops this screen and clears this view model with it.
+     */
     private fun loadItems(resetScroll: Boolean = false) {
+      val shownItems = itemsState.value.takeIf { isOrderHeld }
       loadItemsJob?.cancel()
       loadItemsJob =
         viewModelScope.launch {
           loadingState.value = true
 
-          val items = itemsCase.loadItems(searchQuery ?: "")
+          val items =
+            itemsCase.loadItems(searchQuery ?: "").let { loaded ->
+              shownItems?.let { loaded.inOrderOf(it) } ?: loaded
+            }
           itemsState.value = items
           // The chips stay up over an empty list while a filter is on, so that filter can be turned off again.
           filtersState.value = itemsCase.loadFilters().takeIf { items.isNotEmpty() || it.hasActiveFilters() }
@@ -155,6 +178,7 @@ class ProgressViewModel
     }
 
     fun onEpisodeChecked(episode: ProgressListItem.Episode) {
+      isCheckPending = true
       viewModelScope.launch {
         val bundle = EpisodeBundle(episode.requireEpisode(), episode.requireSeason(), episode.show)
         eventChannel.send(
@@ -204,16 +228,19 @@ class ProgressViewModel
       newAtTop: Boolean,
     ) {
       sortOrderCase.setSortOrder(sortOrder, sortType, newAtTop)
+      isOrderHeld = false
       loadItems(resetScroll = true)
     }
 
     fun setUpcomingFilter(isEnabled: Boolean) {
       filtersCase.setUpcomingFilter(isEnabled)
+      isOrderHeld = false
       loadItems(resetScroll = true)
     }
 
     fun setOnHoldFilter(isEnabled: Boolean) {
       filtersCase.setOnHoldFilter(isEnabled)
+      isOrderHeld = false
       loadItems(resetScroll = true)
     }
 
@@ -234,6 +261,55 @@ class ProgressViewModel
       // Waiting for WorkManager to register the request and report it back would blink the indicator out and in again.
       backupProgressState.value = 0
       BackupExportScheduleWorker.scheduleOneOff(workManager)
+    }
+
+    /**
+     * Puts every show that is still in the section [shown] had it in back in the order [shown] had them.
+     * The held shows trade places only among themselves, so any other show keeps the sorted place it has in its section.
+     * That is how a show leaves the hold: one just caught up on, whose next episode is upcoming, goes to its place under Upcoming instead of staying under the user's thumb with nothing left to check.
+     */
+    private fun List<ProgressListItem>.inOrderOf(shown: List<ProgressListItem>): List<ProgressListItem> {
+      // Taken out here, because inside buildList an unqualified sections() would split the list being built.
+      val loadedSections = sections()
+      val shownSections = shown.sections()
+      return buildList {
+        loadedSections.forEach { (type, section) ->
+          section.header?.let(::add)
+          val rowsById = section.rows.associateBy { it.show.tmdbId }
+          val held = shownSections[type]?.rows.orEmpty().mapNotNull { rowsById[it.show.tmdbId] }
+          val heldIds = held.mapTo(mutableSetOf()) { it.show.tmdbId }
+          val heldInOrder = held.iterator()
+          section.rows.forEach { row ->
+            add(if (row.show.tmdbId in heldIds) heldInOrder.next() else row)
+          }
+        }
+      }
+    }
+
+    private class Section(
+      val header: ProgressListItem.Header?,
+      val rows: MutableList<ProgressListItem.Episode> = mutableListOf(),
+    )
+
+    /**
+     * Splits the list at its headers, keyed by header type, with the rows above the first header under null.
+     */
+    private fun List<ProgressListItem>.sections(): Map<ProgressListItem.Header.Type?, Section> {
+      val sections = mutableMapOf<ProgressListItem.Header.Type?, Section>(null to Section(null))
+      var current = sections.getValue(null)
+      forEach { item ->
+        when (item) {
+          is ProgressListItem.Episode -> {
+            current.rows += item
+          }
+
+          is ProgressListItem.Header -> {
+            current = Section(item)
+            sections[item.type] = current
+          }
+        }
+      }
+      return sections
     }
 
     private fun updateItem(newItem: ProgressListItem) {

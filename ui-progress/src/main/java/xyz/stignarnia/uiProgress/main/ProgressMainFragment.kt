@@ -263,7 +263,7 @@ class ProgressMainFragment :
   fun openShowMenu(show: Show) {
     setFragmentResultListener(REQUEST_ITEM_MENU) { requestKey, _ ->
       if (requestKey == REQUEST_ITEM_MENU) {
-        viewModel.loadProgress()
+        viewModel.loadProgress(ProgressReloadCause.SHOW_CHANGED)
       }
       clearFragmentResultListener(REQUEST_ITEM_MENU)
     }
@@ -366,7 +366,16 @@ class ProgressMainFragment :
     onScrollReset()
   }
 
-  fun resetTranslations(duration: Long = TRANSLATION_DURATION) {
+  fun resetTranslations(duration: Long = TRANSLATION_DURATION) = moveHeader(0F, duration)
+
+  /**
+   * Slides the header (search bar, tabs and icons) to [translation].
+   * The header otherwise only follows scrolls the user makes, so a list that moves on its own uses this to take it along.
+   */
+  fun moveHeader(
+    translation: Float,
+    duration: Long,
+  ) {
     if (view == null) return
     with(binding) {
       arrayOf(
@@ -378,7 +387,7 @@ class ProgressMainFragment :
       ).forEach {
         it
           .animate()
-          .translationY(0F)
+          .translationY(translation)
           .setDuration(duration)
           .add(animations)
           ?.start()

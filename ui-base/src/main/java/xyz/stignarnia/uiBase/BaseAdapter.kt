@@ -13,15 +13,19 @@ abstract class BaseAdapter<Item : ListItem>(
 
   private var notifyChange = false
 
+  /**
+   * @param onCommitted Runs once [newItems] is the current list, before the next layout - not at all if a later call replaces them first.
+   */
   open fun setItems(
     newItems: List<Item>,
     notifyChange: Boolean = false,
+    onCommitted: (() -> Unit)? = null,
   ) {
     this.notifyChange = notifyChange
     with(asyncDiffer) {
       removeListListener(this@BaseAdapter)
       addListListener(this@BaseAdapter)
-      submitList(newItems)
+      submitList(newItems, onCommitted?.let { Runnable(it) })
     }
   }
 
