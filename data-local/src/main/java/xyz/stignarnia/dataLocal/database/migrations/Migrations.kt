@@ -4,7 +4,7 @@ import androidx.room.migration.Migration
 import androidx.sqlite.SQLiteConnection
 import androidx.sqlite.execSQL
 
-const val DATABASE_VERSION = 45
+const val DATABASE_VERSION = 46
 const val DATABASE_NAME = "SHELFLY_DB"
 
 /**
@@ -102,5 +102,22 @@ val MIGRATION_44_45 =
   object : Migration(44, 45) {
     override fun migrate(connection: SQLiteConnection) {
       connection.execSQL("ALTER TABLE `shows` ADD COLUMN `network_logo_path` TEXT NOT NULL DEFAULT ''")
+    }
+  }
+
+/**
+ * Adds what the Trakt air time sync needs.
+ *
+ * `episodes.has_air_time` tells a first_aired that carries a real time of day from Trakt apart from the bare date TMDB provides, so every existing row starts as the latter.
+ * `sync_trakt_log` records which shows Trakt has already been asked about.
+ * It starts empty, so every show is looked up once after the update.
+ */
+val MIGRATION_45_46 =
+  object : Migration(45, 46) {
+    override fun migrate(connection: SQLiteConnection) {
+      connection.execSQL("ALTER TABLE `episodes` ADD COLUMN `has_air_time` INTEGER NOT NULL DEFAULT 0")
+      connection.execSQL(
+        "CREATE TABLE IF NOT EXISTS `sync_trakt_log` (`id_show_tmdb` INTEGER NOT NULL, `id_trakt` INTEGER, `synced_at` INTEGER NOT NULL, PRIMARY KEY(`id_show_tmdb`))",
+      )
     }
   }

@@ -33,6 +33,7 @@ import xyz.stignarnia.dataLocal.sources.ShowStreamingsLocalDataSource
 import xyz.stignarnia.dataLocal.sources.ShowTranslationsLocalDataSource
 import xyz.stignarnia.dataLocal.sources.ShowsLocalDataSource
 import xyz.stignarnia.dataLocal.sources.SyncTombstonesLocalDataSource
+import xyz.stignarnia.dataLocal.sources.TraktSyncLogLocalDataSource
 import xyz.stignarnia.dataLocal.sources.TranslationsMoviesSyncLogLocalDataSource
 import xyz.stignarnia.dataLocal.sources.TranslationsShowsSyncLogLocalDataSource
 import xyz.stignarnia.dataLocal.sources.WatchlistMoviesLocalDataSource
@@ -56,6 +57,7 @@ interface LocalDataSource {
   val discoverShows: DiscoverShowsLocalDataSource
   val episodes: EpisodesLocalDataSource
   val episodesSyncLog: EpisodesSyncLogLocalDataSource
+  val traktSyncLog: TraktSyncLogLocalDataSource
   val syncTombstones: SyncTombstonesLocalDataSource
   val episodesTranslations: EpisodeTranslationsLocalDataSource
   val movieImages: MovieImagesLocalDataSource
@@ -99,6 +101,7 @@ internal class MainLocalDataSource
     override val discoverShows: DiscoverShowsLocalDataSource,
     override val episodes: EpisodesLocalDataSource,
     override val episodesSyncLog: EpisodesSyncLogLocalDataSource,
+    override val traktSyncLog: TraktSyncLogLocalDataSource,
     override val syncTombstones: SyncTombstonesLocalDataSource,
     override val episodesTranslations: EpisodeTranslationsLocalDataSource,
     override val movieImages: MovieImagesLocalDataSource,

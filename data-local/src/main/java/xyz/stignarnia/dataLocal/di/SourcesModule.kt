@@ -40,6 +40,7 @@ import xyz.stignarnia.dataLocal.sources.ShowStreamingsLocalDataSource
 import xyz.stignarnia.dataLocal.sources.ShowTranslationsLocalDataSource
 import xyz.stignarnia.dataLocal.sources.ShowsLocalDataSource
 import xyz.stignarnia.dataLocal.sources.SyncTombstonesLocalDataSource
+import xyz.stignarnia.dataLocal.sources.TraktSyncLogLocalDataSource
 import xyz.stignarnia.dataLocal.sources.TranslationsMoviesSyncLogLocalDataSource
 import xyz.stignarnia.dataLocal.sources.TranslationsShowsSyncLogLocalDataSource
 import xyz.stignarnia.dataLocal.sources.WatchlistMoviesLocalDataSource
@@ -91,6 +92,10 @@ class SourcesModule {
   @Singleton
   internal fun providesEpisodesSyncLog(database: AppDatabase): EpisodesSyncLogLocalDataSource =
     database.episodesSyncLogDao()
+
+  @Provides
+  @Singleton
+  internal fun providesTraktSyncLog(database: AppDatabase): TraktSyncLogLocalDataSource = database.traktSyncLogDao()
 
   @Provides
   @Singleton

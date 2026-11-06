@@ -179,14 +179,50 @@ class MigrationsTest {
   }
 
   @Test
-  fun migrationsRunAsAChainFrom43To45() {
+  fun migration45To46MarksExistingEpisodesAsHavingNoAirTimeAndKeepsThem() {
+    helper.createDatabase(TEST_DB, 45).use { db ->
+      db.insertShow(100)
+      db.insertSeason(id = 500, showId = 100, number = 1)
+      db.execSQL(
+        "INSERT INTO episodes (id_tmdb, id_season, id_show_tmdb, id_show_tvdb, id_show_imdb, season_number, episode_number, " +
+          "episode_overview, episode_title, first_aired, comments_count, rating, runtime, votes_count, is_watched) " +
+          "VALUES (900, 500, 100, 0, '', 1, 1, '', 'Pilot', 1200873600000, 0, 0, 0, 0, 1)",
+      )
+    }
+
+    val db = helper.runMigrationsAndValidate(TEST_DB, 46, true, MIGRATION_45_46)
+
+    db.query("SELECT has_air_time, first_aired, is_watched FROM episodes WHERE id_tmdb = 900").use { cursor ->
+      assertThat(cursor.moveToFirst()).isTrue()
+      assertThat(cursor.getInt(0)).isEqualTo(0)
+      assertThat(cursor.getLong(1)).isEqualTo(1200873600000)
+      assertThat(cursor.getInt(2)).isEqualTo(1)
+    }
+  }
+
+  @Test
+  fun migration45To46CreatesAnEmptyTraktSyncLog() {
+    helper.createDatabase(TEST_DB, 45).close()
+
+    val db = helper.runMigrationsAndValidate(TEST_DB, 46, true, MIGRATION_45_46)
+
+    db.execSQL("INSERT INTO sync_trakt_log (id_show_tmdb, id_trakt, synced_at) VALUES (100, NULL, 1)")
+    db.query("SELECT COUNT(*) FROM sync_trakt_log").use { cursor ->
+      assertThat(cursor.moveToFirst()).isTrue()
+      assertThat(cursor.getInt(0)).isEqualTo(1)
+    }
+  }
+
+  @Test
+  fun migrationsRunAsAChainFrom43To46() {
     helper.createDatabase(TEST_DB, 43).use { db ->
       db.insertShow(100)
       db.insertSeason(id = 500, showId = 100, number = 2)
       db.insertRating(idTmdb = 500, type = "season", rating = 8)
     }
 
-    val db = helper.runMigrationsAndValidate(TEST_DB, 45, true, MIGRATION_43_44, MIGRATION_44_45)
+    val db =
+      helper.runMigrationsAndValidate(TEST_DB, 46, true, MIGRATION_43_44, MIGRATION_44_45, MIGRATION_45_46)
 
     assertThat(db.readRatings()).containsExactly("100|season|8|2|-1")
   }

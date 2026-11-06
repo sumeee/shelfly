@@ -37,6 +37,7 @@ import xyz.stignarnia.dataLocal.database.dao.ShowStreamingsDao
 import xyz.stignarnia.dataLocal.database.dao.ShowTranslationsDao
 import xyz.stignarnia.dataLocal.database.dao.ShowsDao
 import xyz.stignarnia.dataLocal.database.dao.SyncTombstonesDao
+import xyz.stignarnia.dataLocal.database.dao.TraktSyncLogDao
 import xyz.stignarnia.dataLocal.database.dao.TranslationsMoviesSyncLogDao
 import xyz.stignarnia.dataLocal.database.dao.TranslationsSyncLogDao
 import xyz.stignarnia.dataLocal.database.dao.WatchlistMoviesDao
@@ -77,6 +78,7 @@ import xyz.stignarnia.dataLocal.database.model.ShowRatings
 import xyz.stignarnia.dataLocal.database.model.ShowStreaming
 import xyz.stignarnia.dataLocal.database.model.ShowTranslation
 import xyz.stignarnia.dataLocal.database.model.SyncTombstone
+import xyz.stignarnia.dataLocal.database.model.TraktSyncLog
 import xyz.stignarnia.dataLocal.database.model.TranslationsMoviesSyncLog
 import xyz.stignarnia.dataLocal.database.model.TranslationsSyncLog
 import xyz.stignarnia.dataLocal.database.model.WatchlistMovie
@@ -108,6 +110,7 @@ import xyz.stignarnia.dataLocal.database.model.WatchlistShow
     Settings::class,
     RecentSearch::class,
     EpisodesSyncLog::class,
+    TraktSyncLog::class,
     MoviesSyncLog::class,
     TranslationsSyncLog::class,
     TranslationsMoviesSyncLog::class,
@@ -175,6 +178,8 @@ abstract class AppDatabase : RoomDatabase() {
   abstract fun moviesSyncLogDao(): MoviesSyncLogDao
 
   abstract fun episodesSyncLogDao(): EpisodesSyncLogDao
+
+  abstract fun traktSyncLogDao(): TraktSyncLogDao
 
   abstract fun translationsSyncLogDao(): TranslationsSyncLogDao
 

@@ -45,4 +45,6 @@ data class Episode(
   @ColumnInfo(name = "is_watched") val isWatched: Boolean,
   @ColumnInfo(name = "last_exported_at") val lastExportedAt: ZonedDateTime?,
   @ColumnInfo(name = "last_watched_at") val lastWatchedAt: ZonedDateTime?,
+  // Whether first_aired carries a real time of day from Trakt, rather than the bare date TMDB provides.
+  @ColumnInfo(name = "has_air_time", defaultValue = "0") val hasAirTime: Boolean = false,
 )
