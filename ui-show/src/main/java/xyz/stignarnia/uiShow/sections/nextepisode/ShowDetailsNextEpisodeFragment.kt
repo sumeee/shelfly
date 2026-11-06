@@ -6,10 +6,9 @@ import androidx.fragment.app.viewModels
 import dagger.hilt.android.AndroidEntryPoint
 import xyz.stignarnia.common.Config.SPOILERS_HIDE_SYMBOL
 import xyz.stignarnia.common.Config.SPOILERS_REGEX
-import xyz.stignarnia.common.extensions.toLocalZone
 import xyz.stignarnia.uiBase.BaseFragment
-import xyz.stignarnia.uiBase.utilities.extensions.capitalizeWords
 import xyz.stignarnia.uiBase.utilities.extensions.fadeIn
+import xyz.stignarnia.uiBase.utilities.extensions.formatAirDate
 import xyz.stignarnia.uiBase.utilities.extensions.launchAndRepeatStarted
 import xyz.stignarnia.uiBase.utilities.extensions.navigateToSafe
 import xyz.stignarnia.uiBase.utilities.extensions.onClick
@@ -82,10 +81,9 @@ class ShowDetailsNextEpisodeFragment :
               episodeTitle,
             )
 
-          episode.firstAired?.let { date ->
-            val displayDate = episodeBundle.dateFormat?.format(date.toLocalZone())?.capitalizeWords()
+          if (episode.firstAired != null) {
             showDetailsEpisodeAirtime.visible()
-            showDetailsEpisodeAirtime.text = displayDate
+            showDetailsEpisodeAirtime.text = episode.formatAirDate(requireContext(), episodeBundle.dateFormat)
           }
 
           showDetailsEpisodeRoot.onClick { openDetails(episodeBundle) }

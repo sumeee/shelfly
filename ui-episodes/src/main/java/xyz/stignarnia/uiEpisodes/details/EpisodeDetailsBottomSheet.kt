@@ -18,16 +18,15 @@ import xyz.stignarnia.common.Config
 import xyz.stignarnia.common.Config.IMAGE_FADE_DURATION_MS
 import xyz.stignarnia.common.Config.SPOILERS_HIDE_SYMBOL
 import xyz.stignarnia.common.Config.SPOILERS_REGEX
-import xyz.stignarnia.common.extensions.dateFromMillis
 import xyz.stignarnia.common.extensions.toLocalZone
 import xyz.stignarnia.uiBase.BaseBottomSheetFragment
 import xyz.stignarnia.uiBase.common.sheets.ratings.RatingsBottomSheet
 import xyz.stignarnia.uiBase.common.sheets.ratings.RatingsBottomSheet.Options.Operation
 import xyz.stignarnia.uiBase.common.sheets.ratings.RatingsBottomSheet.Options.Type
 import xyz.stignarnia.uiBase.utilities.events.MessageEvent
-import xyz.stignarnia.uiBase.utilities.extensions.capitalizeWords
 import xyz.stignarnia.uiBase.utilities.extensions.dimenToPx
 import xyz.stignarnia.uiBase.utilities.extensions.fadeIn
+import xyz.stignarnia.uiBase.utilities.extensions.formatAirDate
 import xyz.stignarnia.uiBase.utilities.extensions.gone
 import xyz.stignarnia.uiBase.utilities.extensions.invisible
 import xyz.stignarnia.uiBase.utilities.extensions.launchAndRepeatStarted
@@ -151,13 +150,7 @@ class EpisodeDetailsBottomSheet : BaseBottomSheetFragment(R.layout.view_episode_
       with(binding) {
         val episode = options.episode
         dateFormat?.let {
-          val millis = episode.firstAired?.toInstant()?.toEpochMilli() ?: -1
-          val date =
-            if (millis == -1L) {
-              getString(R.string.textTba)
-            } else {
-              it.format(dateFromMillis(millis).toLocalZone()).capitalizeWords()
-            }
+          val date = episode.formatAirDate(requireContext(), it) ?: getString(R.string.textTba)
           val name =
             String.format(
               ENGLISH,

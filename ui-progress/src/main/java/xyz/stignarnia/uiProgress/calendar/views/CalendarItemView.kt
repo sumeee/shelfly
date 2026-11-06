@@ -9,11 +9,10 @@ import android.widget.ImageView
 import com.bumptech.glide.Glide
 import xyz.stignarnia.common.Config.SPOILERS_HIDE_SYMBOL
 import xyz.stignarnia.common.Config.SPOILERS_REGEX
-import xyz.stignarnia.common.extensions.toLocalZone
 import xyz.stignarnia.uiBase.common.views.ShowView
 import xyz.stignarnia.uiBase.utilities.extensions.addRipple
-import xyz.stignarnia.uiBase.utilities.extensions.capitalizeWords
 import xyz.stignarnia.uiBase.utilities.extensions.expandTouch
+import xyz.stignarnia.uiBase.utilities.extensions.formatAirDate
 import xyz.stignarnia.uiBase.utilities.extensions.gone
 import xyz.stignarnia.uiBase.utilities.extensions.onClick
 import xyz.stignarnia.uiBase.utilities.extensions.visibleIf
@@ -67,10 +66,7 @@ class CalendarItemView : ShowView<CalendarListItem.Episode> {
           item.translations.show.title
         }
 
-      calendarItemDateText.text =
-        item.episode.firstAired
-          ?.toLocalZone()
-          ?.let { item.dateFormat?.format(it)?.capitalizeWords() }
+      calendarItemDateText.text = item.episode.formatAirDate(context, item.dateFormat)
 
       val episodeTitle =
         when {

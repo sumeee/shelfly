@@ -9,9 +9,8 @@ import androidx.constraintlayout.widget.ConstraintLayout
 import xyz.stignarnia.common.Config
 import xyz.stignarnia.common.Config.SPOILERS_HIDE_SYMBOL
 import xyz.stignarnia.common.Config.SPOILERS_REGEX
-import xyz.stignarnia.common.extensions.toLocalZone
 import xyz.stignarnia.uiBase.utilities.extensions.addRipple
-import xyz.stignarnia.uiBase.utilities.extensions.capitalizeWords
+import xyz.stignarnia.uiBase.utilities.extensions.formatAirDate
 import xyz.stignarnia.uiBase.utilities.extensions.gone
 import xyz.stignarnia.uiBase.utilities.extensions.onClick
 import xyz.stignarnia.uiBase.utilities.extensions.visible
@@ -71,10 +70,7 @@ class EpisodeView : ConstraintLayout {
       }
 
       if (!hasAired) {
-        val date = item.episode.firstAired?.toLocalZone()
-        val displayDate =
-          date?.let { item.dateFormat?.format(it)?.capitalizeWords() }
-            ?: context.getString(R.string.textTba)
+        val displayDate = item.episode.formatAirDate(context, item.dateFormat) ?: context.getString(R.string.textTba)
         episodeTitle.text =
           String.format(ENGLISH, context.getString(R.string.textEpisodeDate), item.episode.number, displayDate)
       }
