@@ -40,6 +40,7 @@ android {
     // Debug builds prefill from local.properties so development does not mean retyping a key after every install.
     buildConfigField("String", "TMDB_API_KEY", "\"\"")
     buildConfigField("String", "OMDB_API_KEY", "\"\"")
+    buildConfigField("String", "TRAKT_API_KEY", "\"\"")
   }
 
   buildTypes {
@@ -47,6 +48,9 @@ android {
       isMinifyEnabled = false
       buildConfigField("String", "TMDB_API_KEY", localProperties.getProperty("tmdbApiKey", "\"\""))
       buildConfigField("String", "OMDB_API_KEY", localProperties.getProperty("omdbApiKey", "\"\""))
+
+      // Quoted here rather than in local.properties, so the value there is the bare client ID.
+      buildConfigField("String", "TRAKT_API_KEY", "\"${localProperties.getProperty("traktApiKey", "").trim('"', ' ')}\"")
     }
 
     release {

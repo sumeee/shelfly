@@ -8,6 +8,8 @@ object Config {
   // Upstream Showly shipped a patron key; this fork asks users for their own, which are almost always free-tier and www-only.
   const val OMDB_BASE_URL = "https://www.omdbapi.com/"
 
+  const val TRAKT_BASE_URL = "https://api.trakt.tv/"
+
   const val DISCOVER_LIMIT = 280
   const val ANTICIPATED_LIMIT = 30
   const val RELATED_SHOWS_LIMIT = 30

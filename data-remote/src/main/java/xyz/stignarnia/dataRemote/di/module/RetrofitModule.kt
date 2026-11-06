@@ -10,6 +10,7 @@ import retrofit2.Retrofit
 import retrofit2.converter.moshi.MoshiConverterFactory
 import xyz.stignarnia.dataRemote.Config.OMDB_BASE_URL
 import xyz.stignarnia.dataRemote.Config.TMDB_BASE_URL
+import xyz.stignarnia.dataRemote.Config.TRAKT_BASE_URL
 import javax.inject.Named
 import javax.inject.Singleton
 
@@ -42,6 +43,20 @@ object RetrofitModule {
       .client(okHttpClient)
       .addConverterFactory(MoshiConverterFactory.create(moshi))
       .baseUrl(OMDB_BASE_URL)
+      .build()
+
+  @Provides
+  @Singleton
+  @Named("retrofitTrakt")
+  fun providesTraktRetrofit(
+    @Named("okHttpTrakt") okHttpClient: OkHttpClient,
+    moshi: Moshi,
+  ): Retrofit =
+    Retrofit
+      .Builder()
+      .client(okHttpClient)
+      .addConverterFactory(MoshiConverterFactory.create(moshi))
+      .baseUrl(TRAKT_BASE_URL)
       .build()
 
   @Provides

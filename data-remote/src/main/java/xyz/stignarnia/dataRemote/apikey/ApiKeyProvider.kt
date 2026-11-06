@@ -18,9 +18,17 @@ interface ApiKeyProvider {
    */
   fun getOmdbApiKey(): String
 
+  /**
+   * Trakt client ID, used only for episode air times.
+   * Empty when unset, in which case episodes keep the date TMDB provides and have no time.
+   */
+  fun getTraktApiKey(): String
+
   fun setTmdbApiKey(key: String)
 
   fun setOmdbApiKey(key: String)
+
+  fun setTraktApiKey(key: String)
 
   /**
    * Whether a TMDB key is available.
@@ -33,4 +41,10 @@ interface ApiKeyProvider {
    * Without one there are no IMDb, Metascore or Rotten Tomatoes ratings, which the ratings strip says explicitly rather than leaving the values blank for no visible reason.
    */
   fun hasOmdbApiKey(): Boolean
+
+  /**
+   * Whether a Trakt key is available.
+   * Without one the app works exactly as before, just without air times.
+   */
+  fun hasTraktApiKey(): Boolean
 }

@@ -9,6 +9,7 @@ import okhttp3.logging.HttpLoggingInterceptor
 import xyz.stignarnia.dataRemote.BuildConfig
 import xyz.stignarnia.dataRemote.omdb.OmdbInterceptor
 import xyz.stignarnia.dataRemote.tmdb.TmdbInterceptor
+import xyz.stignarnia.dataRemote.trakt.TraktInterceptor
 import java.time.Duration
 import javax.inject.Named
 import javax.inject.Singleton
@@ -42,6 +43,17 @@ object OkHttpModule {
     omdbInterceptor: OmdbInterceptor,
   ) = createBaseOkHttpClient()
     .addInterceptor(omdbInterceptor)
+    .addInterceptor(httpLoggingInterceptor)
+    .build()
+
+  @Provides
+  @Singleton
+  @Named("okHttpTrakt")
+  fun providesTraktOkHttp(
+    httpLoggingInterceptor: HttpLoggingInterceptor,
+    traktInterceptor: TraktInterceptor,
+  ) = createBaseOkHttpClient()
+    .addInterceptor(traktInterceptor)
     .addInterceptor(httpLoggingInterceptor)
     .build()
 

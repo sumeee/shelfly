@@ -20,10 +20,12 @@ internal class PreferencesApiKeyProvider(
   companion object {
     private const val KEY_TMDB = "TMDB_API_KEY"
     private const val KEY_OMDB = "OMDB_API_KEY"
+    private const val KEY_TRAKT = "TRAKT_API_KEY"
   }
 
   private var tmdbKey: String? = null
   private var omdbKey: String? = null
+  private var traktKey: String? = null
 
   override fun getTmdbApiKey(): String {
     tmdbKey?.let { return it }
@@ -33,6 +35,11 @@ internal class PreferencesApiKeyProvider(
   override fun getOmdbApiKey(): String {
     omdbKey?.let { return it }
     return read(KEY_OMDB, BuildConfig.OMDB_API_KEY).also { omdbKey = it }
+  }
+
+  override fun getTraktApiKey(): String {
+    traktKey?.let { return it }
+    return read(KEY_TRAKT, BuildConfig.TRAKT_API_KEY).also { traktKey = it }
   }
 
   override fun setTmdbApiKey(key: String) {
@@ -45,9 +52,16 @@ internal class PreferencesApiKeyProvider(
     write(KEY_OMDB, key.trim())
   }
 
+  override fun setTraktApiKey(key: String) {
+    traktKey = key.trim()
+    write(KEY_TRAKT, key.trim())
+  }
+
   override fun hasTmdbApiKey(): Boolean = getTmdbApiKey().isNotBlank()
 
   override fun hasOmdbApiKey(): Boolean = getOmdbApiKey().isNotBlank()
+
+  override fun hasTraktApiKey(): Boolean = getTraktApiKey().isNotBlank()
 
   private fun read(
     key: String,

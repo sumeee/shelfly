@@ -34,13 +34,19 @@ class TmdbLiveApiTest {
 
         override fun getOmdbApiKey() = BuildConfig.OMDB_API_KEY
 
+        override fun getTraktApiKey() = BuildConfig.TRAKT_API_KEY
+
         override fun setTmdbApiKey(key: String) = Unit
 
         override fun setOmdbApiKey(key: String) = Unit
 
+        override fun setTraktApiKey(key: String) = Unit
+
         override fun hasTmdbApiKey() = true
 
         override fun hasOmdbApiKey() = BuildConfig.OMDB_API_KEY.isNotBlank()
+
+        override fun hasTraktApiKey() = BuildConfig.TRAKT_API_KEY.isNotBlank()
       }
 
     val okHttpClient =
