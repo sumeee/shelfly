@@ -26,7 +26,7 @@ import xyz.stignarnia.uiBase.utilities.extensions.bump
 /**
  * Pull a list past its top to trigger an action.
  *
- * The icon fades and scales in as you drag; holding past the threshold fills a ring over roughly half a second and bumps when full; releasing then fires [onTriggered].
+ * The icon fades and grows in place as you drag, at the position it ends up in; holding past the threshold fills a ring over roughly half a second and bumps when full; releasing then fires [onTriggered].
  * The deliberate fill is what makes the gesture safe to put on a scrolling list - a stray flick cannot start anything.
  *
  * Set [actionIcon] to say what the pull will do.
@@ -44,9 +44,6 @@ class OverscrollActionView
     defStyleAttr: Int = 0,
   ) : FrameLayout(context, attrs, defStyleAttr) {
     companion object {
-      /** Drag distance, in pixels, at which the ring starts filling. */
-      private const val OVERSCROLL_OFFSET = 225F
-
       private const val MAX_PROGRESS = 100
       private const val FILL_DURATION_MS = 500L
       private const val HEIGHT_DURATION_MS = 200L
@@ -56,6 +53,12 @@ class OverscrollActionView
     private val binding =
       ViewOverscrollActionBinding
         .inflate(LayoutInflater.from(context), this)
+
+    /** Drag distance, in pixels, at which the ring is fully shown and starts filling. */
+    private val overscrollOffset = resources.getDimension(R.dimen.overscrollActionThreshold)
+
+    /** The ring and icon together; this is what grows, so the slot around it can keep changing height without the ring being scaled about the slot's centre. */
+    private val indicator get() = binding.overscrollActionBox
 
     private var decor: IOverScrollDecor? = null
     private var recycler: RecyclerView? = null
@@ -98,9 +101,9 @@ class OverscrollActionView
     var onTriggered: (() -> Unit)? = null
 
     init {
-      alpha = 0F
-      scaleX = 0F
-      scaleY = 0F
+      // The ring is held at its final position while the slot is still opening, which puts it below the slot's current bottom edge.
+      clipChildren = false
+      setReveal(0F)
       translationZ = resources.getDimension(R.dimen.overscrollActionElevation)
       context.theme
         .obtainStyledAttributes(attrs, R.styleable.OverscrollActionView, 0, 0)
@@ -156,7 +159,7 @@ class OverscrollActionView
       // Reset, or a view re-attached mid-run would refuse to show the indicator again: both running setters treat the flag as already handled.
       isRunning = false
       cancelFill()
-      animate().cancel()
+      indicator.animate().cancel()
       heightAnimator?.cancel()
       heightAnimator = null
       setRowHeight(restHeight)
@@ -194,7 +197,7 @@ class OverscrollActionView
 
     override fun onDetachedFromWindow() {
       cancelFill()
-      animate().cancel()
+      indicator.animate().cancel()
       heightAnimator?.cancel()
       stopFollowing()
       super.onDetachedFromWindow()
@@ -270,7 +273,8 @@ class OverscrollActionView
 
     private fun animateIndicator(visible: Boolean) {
       val to = if (visible) 1F else 0F
-      animate()
+      indicator
+        .animate()
         .alpha(to)
         .scaleX(to)
         .scaleY(to)
@@ -291,6 +295,18 @@ class OverscrollActionView
         lp.height = height
         layoutParams = lp
       }
+      // The ring is bottom-aligned in the slot, so it would ride down with the slot's bottom edge.
+      // Pinning it to where it sits at full height keeps it still while the slot opens.
+      indicator.translationY = (openHeight - height).coerceAtLeast(0).toFloat()
+    }
+
+    /**
+     * Sets how much of the indicator is shown, 0 to 1, by growing it about its own centre while it fades in.
+     */
+    private fun setReveal(value: Float) {
+      indicator.alpha = value
+      indicator.scaleX = value
+      indicator.scaleY = value
     }
 
     private fun animateRowHeight(to: Int) {
@@ -313,20 +329,16 @@ class OverscrollActionView
       if (isRunning) return
 
       if (offset <= 0) {
-        alpha = 0F
-        scaleX = 0F
-        scaleY = 0F
+        setReveal(0F)
         setRowHeight(restHeight)
         cancelFill()
         return
       }
 
-      val value = (offset / OVERSCROLL_OFFSET).coerceAtMost(1F)
-      // Follow the drag rather than snapping: it is only the difference between the resting gap and the open one, so the ring barely travels.
+      val value = (offset / overscrollOffset).coerceAtMost(1F)
+      // The slot follows the drag so the list below makes room, while the ring stays where it ends up and grows there.
       setRowHeight(restHeight + ((openHeight - restHeight) * value).toInt())
-      alpha = value
-      scaleX = value
-      scaleY = value
+      setReveal(value)
 
       if (value >= 1F) startFill() else cancelFill()
 
@@ -337,7 +349,7 @@ class OverscrollActionView
 
         STATE_BOUNCE_BACK -> {
           val filled = binding.overscrollActionProgress.progress >= MAX_PROGRESS
-          if (offset >= OVERSCROLL_OFFSET && armed && filled) {
+          if (offset >= overscrollOffset && armed && filled) {
             armed = false
             onTriggered?.invoke()
           }
@@ -355,7 +367,7 @@ class OverscrollActionView
             val progress = animator.animatedValue as Int
             binding.overscrollActionProgress.progress = progress
             if (progress >= MAX_PROGRESS) {
-              bump(BUMP_DURATION_MS)
+              indicator.bump(BUMP_DURATION_MS)
             }
           }
           start()

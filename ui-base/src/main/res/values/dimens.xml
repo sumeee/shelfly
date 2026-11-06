@@ -89,4 +89,6 @@
     Everything else in the tree sits at zero, so the smallest step is enough; it is a draw order, not a shadow, and the slot has no background to cast one.
   -->
   <dimen name="overscrollActionElevation">1dp</dimen>
+  <!-- How far the list has to be pulled past its top before the ring is fully shown and starts filling. -->
+  <dimen name="overscrollActionThreshold">44dp</dimen>
 </resources>
