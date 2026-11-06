@@ -19,6 +19,8 @@ data class Episode(
   val runtime: Int,
   val numberAbs: Int?,
   val lastWatchedAt: ZonedDateTime?,
+  // Whether firstAired carries a real time of day, rather than just the air date.
+  val hasAirTime: Boolean = false,
 ) : Parcelable {
   companion object {
     val EMPTY = Episode(-1, -1, "", Ids.EMPTY, "", -1F, -1, -1, null, -1, -1, null)

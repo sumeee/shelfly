@@ -57,10 +57,14 @@ class EpisodesManager
           seasonsLocalSource.upsert(listOf(dbSeason))
         }
 
-        val watchedEpisodes = episodesLocalSource.getAllForSeason(season.ids.tmdb.id).filter { it.isWatched }
+        val localEpisodes = episodesLocalSource.getAllForSeason(season.ids.tmdb.id)
+        val watchedEpisodes = localEpisodes.filter { it.isWatched }
         season.episodes.forEach { ep ->
           if (watchedEpisodes.none { it.idTmdb == ep.ids.tmdb.id }) {
-            val dbEpisode = mappers.episode.toDatabase(ep, season, show.ids.tmdb, true, null, date)
+            val dbEpisode =
+              mappers.episode
+                .toDatabase(ep, season, show.ids.tmdb, true, null, date)
+                .keepingAirTimeOf(localEpisodes.find { it.idTmdb == ep.ids.tmdb.id })
             toAdd.add(dbEpisode)
           }
         }
@@ -124,7 +128,10 @@ class EpisodesManager
         val (episode, season, show) = episodeBundle
         val date = customDate?.toUtcZone() ?: nowUtc()
 
-        val dbEpisode = mappers.episode.toDatabase(episode, season, show.ids.tmdb, true, null, date)
+        val dbEpisode =
+          mappers.episode
+            .toDatabase(episode, season, show.ids.tmdb, true, null, date)
+            .keepingAirTimeOf(episodesLocalSource.getById(show.tmdbId, episode.ids.tmdb.id))
         val dbSeason = mappers.season.toDatabase(season, show.ids.tmdb, false)
 
         val localSeason = seasonsLocalSource.getById(season.ids.tmdb.id)
@@ -142,7 +149,10 @@ class EpisodesManager
         val (episode, season, show) = episodeBundle
 
         val isShowFollowed = showsRepository.myShows.load(show.ids.tmdb) != null
-        val dbEpisode = mappers.episode.toDatabase(episode, season, show.ids.tmdb, true, null, episode.lastWatchedAt)
+        val dbEpisode =
+          mappers.episode
+            .toDatabase(episode, season, show.ids.tmdb, true, null, episode.lastWatchedAt)
+            .keepingAirTimeOf(episodesLocalSource.getById(show.tmdbId, episode.ids.tmdb.id))
 
         when {
           isShowFollowed -> {
@@ -226,14 +236,15 @@ class EpisodesManager
             }
 
             val episodeDb =
-              mappers.episode.toDatabase(
-                episode = remoteEpisode,
-                season = remoteSeason,
-                showId = show.ids.tmdb,
-                isWatched = isWatched,
-                lastExportedAt = localEpisode?.lastExportedAt,
-                lastWatchedAt = localEpisode?.lastWatchedAt,
-              )
+              mappers.episode
+                .toDatabase(
+                  episode = remoteEpisode,
+                  season = remoteSeason,
+                  showId = show.ids.tmdb,
+                  isWatched = isWatched,
+                  lastExportedAt = localEpisode?.lastExportedAt,
+                  lastWatchedAt = localEpisode?.lastWatchedAt,
+                ).keepingAirTimeOf(localEpisode)
             episodesToAdd.add(episodeDb)
           }
 
@@ -259,6 +270,16 @@ class EpisodesManager
         Timber.d("Episodes updated: ${episodesToAdd.size} Seasons updated: ${seasonsToAdd.size}")
       }
     }
+
+    /**
+     * An episode rebuilt from TMDB only knows the air date, so it must not wipe out a time of day Trakt already supplied.
+     * Trakt refreshes that time on its own schedule.
+     */
+    private fun EpisodeDb.keepingAirTimeOf(local: EpisodeDb?) =
+      when {
+        local != null && local.hasAirTime && !hasAirTime -> copy(firstAired = local.firstAired, hasAirTime = true)
+        else -> this
+      }
 
     private suspend fun onEpisodeSet(
       season: Season,

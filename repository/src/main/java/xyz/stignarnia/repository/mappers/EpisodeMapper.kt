@@ -76,6 +76,7 @@ class EpisodeMapper
         isWatched = isWatched,
         lastExportedAt = lastExportedAt,
         lastWatchedAt = lastWatchedAt,
+        hasAirTime = episode.hasAirTime,
       )
 
     fun fromDatabase(episodeDb: EpisodeDb) =
@@ -97,5 +98,6 @@ class EpisodeMapper
         runtime = episodeDb.runtime,
         votes = episodeDb.votesCount,
         lastWatchedAt = episodeDb.lastWatchedAt,
+        hasAirTime = episodeDb.hasAirTime,
       )
   }

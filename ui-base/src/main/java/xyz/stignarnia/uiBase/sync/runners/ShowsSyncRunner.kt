@@ -28,12 +28,20 @@ class ShowsSyncRunner
     private val mappers: Mappers,
     private val episodesManager: EpisodesManager,
     private val showsRepository: ShowsRepository,
+    private val traktAirTimesSyncRunner: TraktAirTimesSyncRunner,
   ) {
     companion object {
       private const val DELAY_MS = 10L
     }
 
     suspend fun run(): Int {
+      val syncCount = syncShows()
+      // Runs after the episodes are in place, and for followed shows that have ended too.
+      traktAirTimesSyncRunner.run()
+      return syncCount
+    }
+
+    private suspend fun syncShows(): Int {
       Timber.i("Shows sync initialized.")
 
       val myShows = showsRepository.myShows.loadAll()
