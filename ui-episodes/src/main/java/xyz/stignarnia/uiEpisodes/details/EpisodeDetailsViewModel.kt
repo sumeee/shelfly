@@ -53,10 +53,12 @@ class EpisodeDetailsViewModel
     private val translationState = MutableStateFlow<Translation?>(null)
     private val lastWatchedAtState = MutableStateFlow<ZonedDateTime?>(null)
     private val dateFormatState = MutableStateFlow<DateTimeFormatter?>(null)
+    private val airTimeFormatState = MutableStateFlow<DateTimeFormatter?>(null)
     private val spoilersState = MutableStateFlow<SpoilersSettings?>(null)
 
     init {
       dateFormatState.value = dateFormatProvider.loadFullHourFormat()
+      airTimeFormatState.value = dateFormatProvider.loadAirTimeFormat()
       spoilersState.value = settingsSpoilersRepository.getAll()
     }
 
@@ -146,7 +148,8 @@ class EpisodeDetailsViewModel
         dateFormatState,
         spoilersState,
         lastWatchedAtState,
-      ) { s1, s2, s3, s4, s5, s6, s7, s8, s9 ->
+        airTimeFormatState,
+      ) { s1, s2, s3, s4, s5, s6, s7, s8, s9, s10 ->
         EpisodeDetailsUiState(
           image = s1,
           isImageLoading = s2,
@@ -157,6 +160,7 @@ class EpisodeDetailsViewModel
           dateFormat = s7,
           spoilers = s8,
           lastWatchedAt = s9,
+          airTimeFormat = s10,
         )
       }.stateIn(
         scope = viewModelScope,

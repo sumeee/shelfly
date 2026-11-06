@@ -196,6 +196,40 @@ class EpisodesManager
       }
     }
 
+    /**
+     * Seasons and episodes fetched from TMDB only know the air date.
+     * This puts back the air times Trakt supplied, which live in the database, so a screen showing fresh TMDB data prints the same time as one showing stored data.
+     */
+    suspend fun withStoredAirTimes(
+      showTmdbId: Long,
+      seasons: List<Season>,
+    ): List<Season> {
+      val stored = storedAirTimes(showTmdbId)
+      if (stored.isEmpty()) {
+        return seasons
+      }
+      return seasons.map { season ->
+        season.copy(episodes = season.episodes.map { it.withAirTime(stored[it.ids.tmdb.id]) })
+      }
+    }
+
+    suspend fun withStoredAirTime(
+      showTmdbId: Long,
+      episode: Episode,
+    ): Episode = episode.withAirTime(storedAirTimes(showTmdbId)[episode.ids.tmdb.id])
+
+    private suspend fun storedAirTimes(showTmdbId: Long) =
+      episodesLocalSource
+        .getAllByShowId(showTmdbId)
+        .filter { it.hasAirTime }
+        .associateBy { it.idTmdb }
+
+    private fun Episode.withAirTime(stored: EpisodeDb?) =
+      when (stored) {
+        null -> this
+        else -> copy(firstAired = stored.firstAired, hasAirTime = true)
+      }
+
     suspend fun invalidateSeasons(
       show: Show,
       remoteSeasons: List<Season>,

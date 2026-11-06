@@ -61,7 +61,7 @@ class ShowDetailsLoadSeasonsCase
             episodesManager.invalidateSeasons(show, remoteSeasons)
           }
 
-          val seasonsItems = mapToSeasonItems(remoteSeasons, show)
+          val seasonsItems = mapToSeasonItems(episodesManager.withStoredAirTimes(show.tmdbId, remoteSeasons), show)
           SeasonsBundle(seasonsItems, isLocal = false)
         } catch (error: Throwable) {
           loadLocalSeasons(show, showSpecialSeasons)
@@ -91,6 +91,7 @@ class ShowDetailsLoadSeasonsCase
       show: Show,
     ) = coroutineScope {
       val format = dateFormatProvider.loadFullHourFormat()
+      val airTimeFormat = dateFormatProvider.loadAirTimeFormat()
       val seasonsRatings = ratingsRepository.shows.loadSeasonRatings(show.ids.tmdb)
       val spoilers = settingsRepository.spoilers.getAll()
       remoteSeasons
@@ -112,6 +113,7 @@ class ShowDetailsLoadSeasonsCase
                     translation = translation,
                     myRating = rating,
                     dateFormat = format,
+                    airTimeFormat = airTimeFormat,
                     isAnime = show.isAnime,
                     spoilers = spoilers,
                   )

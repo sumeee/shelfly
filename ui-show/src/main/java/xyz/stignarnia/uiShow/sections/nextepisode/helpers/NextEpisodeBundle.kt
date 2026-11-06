@@ -8,4 +8,5 @@ data class NextEpisodeBundle(
   val nextEpisode: Pair<Show, Episode>,
   val isWatched: Boolean,
   val dateFormat: DateTimeFormatter? = null,
+  val airTimeFormat: DateTimeFormatter? = null,
 )

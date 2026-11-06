@@ -17,5 +17,6 @@ data class EpisodeDetailsUiState(
   val rating: RatingState? = null,
   val translation: Translation? = null,
   val dateFormat: DateTimeFormatter? = null,
+  val airTimeFormat: DateTimeFormatter? = null,
   val spoilers: SpoilersSettings? = null,
 )

@@ -66,7 +66,7 @@ class CalendarItemView : ShowView<CalendarListItem.Episode> {
           item.translations.show.title
         }
 
-      calendarItemDateText.text = item.episode.formatAirDate(context, item.dateFormat)
+      calendarItemDateText.text = item.episode.formatAirDate(item.dateFormat, item.airTimeFormat)
 
       val episodeTitle =
         when {

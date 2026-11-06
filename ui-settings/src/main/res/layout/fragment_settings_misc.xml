@@ -65,7 +65,7 @@
       android:layout_marginEnd="@dimen/spaceNormal"
       android:adjustViewBounds="true"
       android:contentDescription="@null"
-      app:layout_constraintBottom_toTopOf="@id/settingsTmdbDisclaimer"
+      app:layout_constraintBottom_toTopOf="@id/settingsJustWatchDisclaimer"
       app:layout_constraintEnd_toStartOf="@id/settingsOmdbIcon"
       app:layout_constraintHorizontal_chainStyle="packed"
       app:layout_constraintStart_toStartOf="parent"
@@ -77,13 +77,40 @@
       android:id="@+id/settingsOmdbIcon"
       android:layout_width="wrap_content"
       android:layout_height="30dp"
+      android:layout_marginEnd="@dimen/spaceNormal"
+      android:adjustViewBounds="true"
+      android:contentDescription="@null"
+      app:layout_constraintBottom_toBottomOf="@id/settingsTmdbIcon"
+      app:layout_constraintEnd_toStartOf="@id/settingsTraktIcon"
+      app:layout_constraintStart_toEndOf="@id/settingsTmdbIcon"
+      app:layout_constraintTop_toTopOf="@id/settingsTmdbIcon"
+      app:srcCompat="@drawable/ic_omdb"
+    />
+
+    <ImageView
+      android:id="@+id/settingsTraktIcon"
+      android:layout_width="wrap_content"
+      android:layout_height="30dp"
       android:adjustViewBounds="true"
       android:contentDescription="@null"
       app:layout_constraintBottom_toBottomOf="@id/settingsTmdbIcon"
       app:layout_constraintEnd_toEndOf="parent"
-      app:layout_constraintStart_toEndOf="@id/settingsTmdbIcon"
+      app:layout_constraintStart_toEndOf="@id/settingsOmdbIcon"
       app:layout_constraintTop_toTopOf="@id/settingsTmdbIcon"
-      app:srcCompat="@drawable/ic_omdb"
+      app:srcCompat="@drawable/ic_trakt"
+    />
+
+    <TextView
+      android:id="@+id/settingsJustWatchDisclaimer"
+      style="@style/Settings.Summary"
+      android:layout_marginTop="30dp"
+      android:text="@string/textSettingsStreamingsDisclaimer"
+      android:textColor="?android:attr/textColorSecondary"
+      app:layout_constraintBottom_toTopOf="@id/settingsTmdbDisclaimer"
+      app:layout_constraintEnd_toStartOf="@id/settingsJustWatchIcon"
+      app:layout_constraintHorizontal_chainStyle="packed"
+      app:layout_constraintStart_toStartOf="parent"
+      app:layout_constraintTop_toBottomOf="@id/settingsTmdbIcon"
     />
 
     <TextView
@@ -91,29 +118,16 @@
       style="@style/Settings.Summary"
       android:layout_width="0dp"
       android:layout_marginStart="@dimen/spaceNormal"
-      android:layout_marginTop="@dimen/spaceSmall"
+      android:layout_marginTop="@dimen/spaceNormal"
       android:layout_marginEnd="@dimen/spaceNormal"
+      android:layout_marginBottom="@dimen/spaceNormal"
       android:gravity="center"
       android:text="@string/textSettingsTmdbDisclaimer"
       android:textColor="?android:attr/textColorSecondary"
-      app:layout_constraintBottom_toTopOf="@id/settingsJustWatchDisclaimer"
+      app:layout_constraintBottom_toTopOf="@id/settingsVersion"
       app:layout_constraintEnd_toEndOf="parent"
       app:layout_constraintStart_toStartOf="parent"
-      app:layout_constraintTop_toBottomOf="@id/settingsTmdbIcon"
-    />
-
-    <TextView
-      android:id="@+id/settingsJustWatchDisclaimer"
-      style="@style/Settings.Summary"
-      android:layout_marginTop="@dimen/spaceNormal"
-      android:layout_marginBottom="@dimen/spaceNormal"
-      android:text="@string/textSettingsStreamingsDisclaimer"
-      android:textColor="?android:attr/textColorSecondary"
-      app:layout_constraintBottom_toTopOf="@id/settingsVersion"
-      app:layout_constraintEnd_toStartOf="@id/settingsJustWatchIcon"
-      app:layout_constraintHorizontal_chainStyle="packed"
-      app:layout_constraintStart_toStartOf="parent"
-      app:layout_constraintTop_toBottomOf="@id/settingsTmdbDisclaimer"
+      app:layout_constraintTop_toBottomOf="@id/settingsJustWatchDisclaimer"
     />
 
     <ImageView
@@ -137,7 +151,7 @@
       app:layout_constraintBottom_toBottomOf="parent"
       app:layout_constraintEnd_toEndOf="parent"
       app:layout_constraintStart_toStartOf="parent"
-      app:layout_constraintTop_toBottomOf="@id/settingsJustWatchDisclaimer"
+      app:layout_constraintTop_toBottomOf="@id/settingsTmdbDisclaimer"
       tools:text="Version: 1.1.3"
     />
 

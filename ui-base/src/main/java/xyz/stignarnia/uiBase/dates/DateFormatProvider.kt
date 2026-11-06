@@ -1,5 +1,8 @@
 package xyz.stignarnia.uiBase.dates
 
+import android.content.Context
+import android.text.format.DateFormat
+import dagger.hilt.android.qualifiers.ApplicationContext
 import xyz.stignarnia.repository.settings.SettingsRepository
 import xyz.stignarnia.uiBase.dates.AppDateFormat.ALT_12
 import xyz.stignarnia.uiBase.dates.AppDateFormat.ALT_24
@@ -17,6 +20,7 @@ class DateFormatProvider
   @Inject
   constructor(
     private val settingsRepository: SettingsRepository,
+    @param:ApplicationContext private val context: Context,
   ) {
     companion object {
       const val DAY_1 = "dd MMM yyyy"
@@ -24,6 +28,10 @@ class DateFormatProvider
       const val DAY_3 = "EEEE, dd MMMM yyyy"
       const val DAY_4 = "MMMM dd, yyyy (EEEE)"
       const val DAY_5 = "dd MMMM yyyy (EEEE)"
+
+      const val AIR_DAY_1 = "EEEE, dd MMM yyyy"
+      const val AIR_DAY_2 = "MMM dd, yyyy (EEEE)"
+      const val AIR_DAY_3 = "dd MMM yyyy (EEEE)"
 
       const val DAY_HOUR_1 = "EEEE, dd MMM yyyy, h:mm a"
       const val DAY_HOUR_2 = "EEEE, dd MMM yyyy, HH:mm"
@@ -50,6 +58,21 @@ class DateFormatProvider
         }
         return DateTimeFormatter.ofPattern(pattern)
       }
+    }
+
+    /**
+     * Prints an episode air date that has a real time of day, which comes from Trakt.
+     * The date follows the app's date format setting and the time follows the device's 12 or 24 hour setting, so every screen prints the same thing in the same way.
+     */
+    fun loadAirTimeFormat(): DateTimeFormatter {
+      val day =
+        when (valueOf(settingsRepository.dateFormat)) {
+          DEFAULT_12, DEFAULT_24 -> AIR_DAY_1
+          ALT_12, ALT_24 -> AIR_DAY_2
+          MISC_12, MISC_24 -> AIR_DAY_3
+        }
+      val time = if (DateFormat.is24HourFormat(context)) "HH:mm" else "h:mm a"
+      return createDateFormat("$day, $time")
     }
 
     fun loadShortDayFormat(): DateTimeFormatter {

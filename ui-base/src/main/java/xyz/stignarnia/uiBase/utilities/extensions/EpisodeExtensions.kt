@@ -1,26 +1,20 @@
 package xyz.stignarnia.uiBase.utilities.extensions
 
-import android.content.Context
-import android.text.format.DateFormat
 import xyz.stignarnia.common.extensions.toLocalZone
 import xyz.stignarnia.uiModel.Episode
 import java.time.format.DateTimeFormatter
-import java.util.Date
 
 /**
- * The air date in the user's date format, followed by the time of day when it is known.
+ * The air date of an episode as every screen prints it.
  *
- * The time follows the device's 12 or 24 hour setting.
+ * An episode with a real air time is printed with [airTimeFormat], one that only has a date from TMDB with [dateFormat].
  * Returns null when the air date is unknown or there is no format to print it with.
  */
 fun Episode.formatAirDate(
-  context: Context,
   dateFormat: DateTimeFormatter?,
+  airTimeFormat: DateTimeFormatter?,
 ): String? {
   val local = firstAired?.toLocalZone() ?: return null
-  val date = dateFormat?.format(local)?.capitalizeWords() ?: return null
-  if (!hasAirTime) {
-    return date
-  }
-  return "$date, ${DateFormat.getTimeFormat(context).format(Date.from(local.toInstant()))}"
+  val format = if (hasAirTime) airTimeFormat ?: dateFormat else dateFormat
+  return format?.format(local)?.capitalizeWords()
 }

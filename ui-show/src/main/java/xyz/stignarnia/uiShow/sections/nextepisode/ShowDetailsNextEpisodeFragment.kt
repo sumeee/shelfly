@@ -83,7 +83,7 @@ class ShowDetailsNextEpisodeFragment :
 
           if (episode.firstAired != null) {
             showDetailsEpisodeAirtime.visible()
-            showDetailsEpisodeAirtime.text = episode.formatAirDate(requireContext(), episodeBundle.dateFormat)
+            showDetailsEpisodeAirtime.text = episode.formatAirDate(episodeBundle.dateFormat, episodeBundle.airTimeFormat)
           }
 
           showDetailsEpisodeRoot.onClick { openDetails(episodeBundle) }

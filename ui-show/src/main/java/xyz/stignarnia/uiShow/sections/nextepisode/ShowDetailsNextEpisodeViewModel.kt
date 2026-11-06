@@ -41,6 +41,7 @@ class ShowDetailsNextEpisodeViewModel
       viewModelScope.launch {
         try {
           val dateFormat = dateFormatProvider.loadFullHourFormat()
+          val airTimeFormat = dateFormatProvider.loadAirTimeFormat()
           val episode = nextEpisodeCase.loadNextEpisode(show.ids.tmdb)
           episode?.let {
             val isWatched = watchedCase.isWatched(show, it)
@@ -48,6 +49,7 @@ class ShowDetailsNextEpisodeViewModel
               NextEpisodeBundle(
                 nextEpisode = Pair(show, it),
                 dateFormat = dateFormat,
+                airTimeFormat = airTimeFormat,
                 isWatched = isWatched,
               )
             spoilersState.value = spoilersSettingsRepository.getAll()
@@ -60,6 +62,7 @@ class ShowDetailsNextEpisodeViewModel
                 NextEpisodeBundle(
                   nextEpisode = Pair(show, translated),
                   dateFormat = dateFormat,
+                  airTimeFormat = airTimeFormat,
                   isWatched = isWatched,
                 )
               nextEpisodeState.value = nextEpisodeTranslated

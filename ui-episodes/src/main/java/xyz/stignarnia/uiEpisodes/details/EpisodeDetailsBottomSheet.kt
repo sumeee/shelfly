@@ -150,7 +150,7 @@ class EpisodeDetailsBottomSheet : BaseBottomSheetFragment(R.layout.view_episode_
       with(binding) {
         val episode = options.episode
         dateFormat?.let {
-          val date = episode.formatAirDate(requireContext(), it) ?: getString(R.string.textTba)
+          val date = episode.formatAirDate(it, airTimeFormat) ?: getString(R.string.textTba)
           val name =
             String.format(
               ENGLISH,

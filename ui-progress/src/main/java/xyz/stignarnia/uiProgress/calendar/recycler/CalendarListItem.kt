@@ -28,6 +28,7 @@ sealed class CalendarListItem(
     val isSpoilerHidden: Boolean,
     val translations: TranslationsBundle? = null,
     val dateFormat: DateTimeFormatter? = null,
+    val airTimeFormat: DateTimeFormatter? = null,
     val spoilers: SpoilersSettings? = null,
   ) : CalendarListItem(show, image, isLoading) {
     override fun isSameAs(other: ListItem) = episode.ids.tmdb == (other as? Episode)?.episode?.ids?.tmdb

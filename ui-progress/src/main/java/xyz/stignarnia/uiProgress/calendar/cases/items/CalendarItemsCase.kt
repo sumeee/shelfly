@@ -58,6 +58,7 @@ abstract class CalendarItemsCase(
 
       val language = translationsRepository.getLanguage()
       val dateFormat = dateFormatProvider.loadFullHourFormat()
+      val airTimeFormat = dateFormatProvider.loadAirTimeFormat()
       val spoilers = spoilersRepository.getAll()
       val premieresOnly = filtersRepository.calendarPremieresOnly
 
@@ -142,6 +143,7 @@ abstract class CalendarItemsCase(
                 isWatchlist = show.tmdbId in watchlistShowsIds,
                 isSpoilerHidden = isSpoilerHidden(episode),
                 dateFormat = dateFormat,
+                airTimeFormat = airTimeFormat,
                 translations = translations,
                 spoilers = spoilers,
               )
@@ -188,7 +190,7 @@ abstract class CalendarItemsCase(
         ?.contains(query, true) == true ||
       it.episode.firstAired
         ?.toLocalZone()
-        ?.format(it.dateFormat)
+        ?.format(if (it.episode.hasAirTime) it.airTimeFormat ?: it.dateFormat else it.dateFormat)
         ?.contains(query, true) == true
   }
 }

@@ -70,7 +70,7 @@ class EpisodeView : ConstraintLayout {
       }
 
       if (!hasAired) {
-        val displayDate = item.episode.formatAirDate(context, item.dateFormat) ?: context.getString(R.string.textTba)
+        val displayDate = item.episode.formatAirDate(item.dateFormat, item.airTimeFormat) ?: context.getString(R.string.textTba)
         episodeTitle.text =
           String.format(ENGLISH, context.getString(R.string.textEpisodeDate), item.episode.number, displayDate)
       }

@@ -14,6 +14,7 @@ data class EpisodeListItem(
   val translation: Translation? = null,
   val myRating: UserRating? = null,
   val dateFormat: DateTimeFormatter? = null,
+  val airTimeFormat: DateTimeFormatter? = null,
   val isLocked: Boolean = true,
   val isAnime: Boolean = false,
   val spoilers: SpoilersSettings,
