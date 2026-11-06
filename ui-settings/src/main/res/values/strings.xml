@@ -128,6 +128,9 @@
   <string name="textSettingsOmdbApiKeyTitle">OMDb API key</string>
   <string name="textSettingsOmdbApiKeyDescription">Optional. Adds IMDb ratings.</string>
   <string name="textSettingsOmdbApiKeyDialogMessage">Request a free key at omdbapi.com/apikey.aspx and activate it from the confirmation email. Without it, IMDb ratings are simply hidden.</string>
+  <string name="textSettingsTraktApiKeyTitle">Trakt client ID</string>
+  <string name="textSettingsTraktApiKeyDescription">Optional. Adds episode air times.</string>
+  <string name="textSettingsTraktApiKeyDialogMessage">Create an app at trakt.tv/oauth/applications and paste its client ID below. Without it, episodes only show their air date.</string>
   <string name="textSettingsTmdbDisclaimer">This product uses the TMDB API but is not endorsed or certified by TMDB.</string>
 
   <string name="textSettingsWebDavTitle">WebDAV server</string>

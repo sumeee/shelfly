@@ -116,6 +116,9 @@
   <string name="textSettingsOmdbApiKeyTitle">OMDb API -avain</string>
   <string name="textSettingsOmdbApiKeyDescription">Valinnainen. Lisää IMDb-arvosanat.</string>
   <string name="textSettingsOmdbApiKeyDialogMessage">Pyydä ilmainen avain osoitteessa omdbapi.com/apikey.aspx, aktivoi se sähköpostista ja liitä se alle.</string>
+  <string name="textSettingsTraktApiKeyTitle">Trakt-asiakastunnus</string>
+  <string name="textSettingsTraktApiKeyDescription">Valinnainen. Lisää jaksojen esitysajat.</string>
+  <string name="textSettingsTraktApiKeyDialogMessage">Luo sovellus osoitteessa trakt.tv/oauth/applications ja liitä sen asiakastunnus alle. Ilman sitä jaksoista näkyy vain esityspäivä.</string>
   <string name="textSettingsTmdbDisclaimer">Tämä tuote käyttää TMDB:n rajapintaa, mutta TMDB ei ole tukenut tai sertifioinut sitä.</string>
   <string name="textSettingsWebDavTitle">WebDAV-palvelin</string>
   <string name="textSettingsWebDavDescription">Varmuuskopioi kokoelmasi omalle palvelimellesi.</string>

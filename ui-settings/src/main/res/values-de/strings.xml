@@ -116,6 +116,9 @@
   <string name="textSettingsOmdbApiKeyTitle">OMDb-API-Schlüssel</string>
   <string name="textSettingsOmdbApiKeyDescription">Optional. Ergänzt IMDb-Bewertungen.</string>
   <string name="textSettingsOmdbApiKeyDialogMessage">Fordern Sie einen kostenlosen Schlüssel unter omdbapi.com/apikey.aspx an, aktivieren Sie ihn per E-Mail und fügen Sie ihn unten ein.</string>
+  <string name="textSettingsTraktApiKeyTitle">Trakt-Client-ID</string>
+  <string name="textSettingsTraktApiKeyDescription">Optional. Ergänzt Ausstrahlungszeiten von Episoden.</string>
+  <string name="textSettingsTraktApiKeyDialogMessage">Erstellen Sie unter trakt.tv/oauth/applications eine App und fügen Sie deren Client-ID unten ein. Ohne sie zeigen Episoden nur das Ausstrahlungsdatum.</string>
   <string name="textSettingsTmdbDisclaimer">Dieses Produkt verwendet die TMDB-API, wird jedoch nicht von TMDB unterstützt oder zertifiziert.</string>
   <string name="textSettingsWebDavTitle">WebDAV-Server</string>
   <string name="textSettingsWebDavDescription">Sichern Sie Ihre Sammlung auf einem eigenen Server.</string>

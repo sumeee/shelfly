@@ -116,6 +116,9 @@
   <string name="textSettingsOmdbApiKeyTitle">OMDb API-nøgle</string>
   <string name="textSettingsOmdbApiKeyDescription">Valgfrit. Tilføjer IMDb-bedømmelser.</string>
   <string name="textSettingsOmdbApiKeyDialogMessage">Anmod om en gratis nøgle på omdbapi.com/apikey.aspx, aktivér den via e-mail, og indsæt den nedenfor.</string>
+  <string name="textSettingsTraktApiKeyTitle">Trakt klient-ID</string>
+  <string name="textSettingsTraktApiKeyDescription">Valgfrit. Tilføjer afsnitstidspunkter.</string>
+  <string name="textSettingsTraktApiKeyDialogMessage">Opret en app på trakt.tv/oauth/applications, og indsæt dens klient-ID nedenfor. Uden det vises kun afsnittenes udsendelsesdato.</string>
   <string name="textSettingsTmdbDisclaimer">Dette produkt bruger TMDB API, men er ikke godkendt eller certificeret af TMDB.</string>
   <string name="textSettingsWebDavTitle">WebDAV-server</string>
   <string name="textSettingsWebDavDescription">Sikkerhedskopier din samling til en server, du kontrollerer.</string>

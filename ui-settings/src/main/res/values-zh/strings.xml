@@ -115,6 +115,9 @@
   <string name="textSettingsOmdbApiKeyTitle">OMDb API 密钥</string>
   <string name="textSettingsOmdbApiKeyDescription">可选。添加 IMDb 评分。</string>
   <string name="textSettingsOmdbApiKeyDialogMessage">在 omdbapi.com/apikey.aspx 申请免费密钥，通过邮件激活后粘贴到下方。</string>
+  <string name="textSettingsTraktApiKeyTitle">Trakt 客户端 ID</string>
+  <string name="textSettingsTraktApiKeyDescription">可选。添加剧集播出时间。</string>
+  <string name="textSettingsTraktApiKeyDialogMessage">在 trakt.tv/oauth/applications 创建应用，并将其客户端 ID 粘贴到下方。没有它时，剧集仅显示播出日期。</string>
   <string name="textSettingsTmdbDisclaimer">本产品使用 TMDB API，但未经 TMDB 认可或认证。</string>
   <string name="textSettingsWebDavTitle">WebDAV 服务器</string>
   <string name="textSettingsWebDavDescription">将您的片单备份到您自己控制的服务器上。</string>

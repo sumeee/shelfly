@@ -120,6 +120,9 @@
   <string name="textSettingsOmdbApiKeyTitle">مفتاح OMDb API</string>
   <string name="textSettingsOmdbApiKeyDescription">اختياري. يضيف تقييمات IMDb.</string>
   <string name="textSettingsOmdbApiKeyDialogMessage">اطلب مفتاحاً مجانياً على omdbapi.com/apikey.aspx وفعّله من البريد الإلكتروني، ثم الصقه أدناه.</string>
+  <string name="textSettingsTraktApiKeyTitle">معرّف عميل Trakt</string>
+  <string name="textSettingsTraktApiKeyDescription">اختياري. يضيف أوقات عرض الحلقات.</string>
+  <string name="textSettingsTraktApiKeyDialogMessage">أنشئ تطبيقاً على trakt.tv/oauth/applications والصق معرّف العميل أدناه. بدونه تعرض الحلقات تاريخ العرض فقط.</string>
   <string name="textSettingsTmdbDisclaimer">يستخدم هذا المنتج واجهة برمجة تطبيقات TMDB ولكنه غير معتمد أو معتمد من قِبل TMDB.</string>
   <string name="textSettingsWebDavTitle">خادم WebDAV</string>
   <string name="textSettingsWebDavDescription">انسخ مجموعتك احتياطياً إلى خادم تتحكم فيه.</string>

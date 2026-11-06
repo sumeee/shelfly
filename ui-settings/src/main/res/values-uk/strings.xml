@@ -118,6 +118,9 @@
   <string name="textSettingsOmdbApiKeyTitle">Ключ OMDb API</string>
   <string name="textSettingsOmdbApiKeyDescription">Необов\'язково. Додає рейтинги IMDb.</string>
   <string name="textSettingsOmdbApiKeyDialogMessage">Замовте безкоштовний ключ на omdbapi.com/apikey.aspx, активуйте через лист і вставте нижче.</string>
+  <string name="textSettingsTraktApiKeyTitle">Client ID Trakt</string>
+  <string name="textSettingsTraktApiKeyDescription">Необов’язково. Додає час виходу епізодів.</string>
+  <string name="textSettingsTraktApiKeyDialogMessage">Створіть застосунок на trakt.tv/oauth/applications і вставте нижче його Client ID. Без нього в епізодів показується лише дата виходу.</string>
   <string name="textSettingsTmdbDisclaimer">Цей продукт використовує API TMDB, але не схвалений і не сертифікований TMDB.</string>
   <string name="textSettingsWebDavTitle">Сервер WebDAV</string>
   <string name="textSettingsWebDavDescription">Зберігайте резервні копії колекції на власному сервері.</string>

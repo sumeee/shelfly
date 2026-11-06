@@ -21,6 +21,7 @@ class SettingsApiKeysViewModel
         SettingsApiKeysUiState(
           tmdbApiKey = apiKeyProvider.getTmdbApiKey(),
           omdbApiKey = apiKeyProvider.getOmdbApiKey(),
+          traktApiKey = apiKeyProvider.getTraktApiKey(),
         )
     }
 
@@ -31,6 +32,11 @@ class SettingsApiKeysViewModel
 
     fun setOmdbApiKey(key: String) {
       apiKeyProvider.setOmdbApiKey(key)
+      refresh()
+    }
+
+    fun setTraktApiKey(key: String) {
+      apiKeyProvider.setTraktApiKey(key)
       refresh()
     }
   }

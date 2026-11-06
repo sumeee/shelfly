@@ -116,6 +116,9 @@
   <string name="textSettingsOmdbApiKeyTitle">OMDb API Anahtarı</string>
   <string name="textSettingsOmdbApiKeyDescription">İsteğe bağlı. IMDb puanlarını ekler.</string>
   <string name="textSettingsOmdbApiKeyDialogMessage">omdbapi.com/apikey.aspx adresinden ücretsiz bir anahtar isteyin, e-postadan etkinleştirin ve aşağıya yapıştırın.</string>
+  <string name="textSettingsTraktApiKeyTitle">Trakt istemci kimliği</string>
+  <string name="textSettingsTraktApiKeyDescription">İsteğe bağlı. Bölüm yayın saatlerini ekler.</string>
+  <string name="textSettingsTraktApiKeyDialogMessage">trakt.tv/oauth/applications adresinde bir uygulama oluşturun ve istemci kimliğini aşağıya yapıştırın. Olmadan bölümlerde yalnızca yayın tarihi görünür.</string>
   <string name="textSettingsTmdbDisclaimer">Bu ürün TMDB API\'sini kullanır ancak TMDB tarafından onaylanmamış veya onaylanmamıştır.</string>
   <string name="textSettingsWebDavTitle">WebDAV sunucusu</string>
   <string name="textSettingsWebDavDescription">Koleksiyonunuzu kontrol ettiğiniz bir sunucuya yedekleyin.</string>

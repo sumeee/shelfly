@@ -100,4 +100,45 @@
 
   </androidx.constraintlayout.widget.ConstraintLayout>
 
+  <androidx.constraintlayout.widget.ConstraintLayout
+    android:id="@+id/settingsTraktApiKey"
+    style="@style/Settings.ItemLayout"
+    app:layout_constraintEnd_toEndOf="parent"
+    app:layout_constraintStart_toStartOf="parent"
+    app:layout_constraintTop_toBottomOf="@+id/settingsOmdbApiKey"
+  >
+
+    <TextView
+      android:id="@+id/settingsTraktApiKeyTitle"
+      style="@style/Settings.Title"
+      android:text="@string/textSettingsTraktApiKeyTitle"
+      app:layout_constraintBottom_toTopOf="@id/settingsTraktApiKeyDescription"
+      app:layout_constraintStart_toStartOf="parent"
+      app:layout_constraintTop_toTopOf="parent"
+      app:layout_constraintVertical_chainStyle="packed"
+    />
+
+    <TextView
+      android:id="@+id/settingsTraktApiKeyDescription"
+      style="@style/Settings.Summary"
+      android:layout_marginEnd="@dimen/spaceSmall"
+      android:text="@string/textSettingsTraktApiKeyDescription"
+      app:layout_constrainedWidth="true"
+      app:layout_constraintBottom_toBottomOf="parent"
+      app:layout_constraintHorizontal_bias="0"
+      app:layout_constraintStart_toStartOf="parent"
+      app:layout_constraintTop_toBottomOf="@id/settingsTraktApiKeyTitle"
+    />
+
+    <TextView
+      android:id="@+id/settingsTraktApiKeyValue"
+      style="@style/Settings.Summary"
+      app:layout_constraintBottom_toBottomOf="parent"
+      app:layout_constraintEnd_toEndOf="parent"
+      app:layout_constraintTop_toTopOf="parent"
+      tools:text="****a1b2"
+    />
+
+  </androidx.constraintlayout.widget.ConstraintLayout>
+
 </androidx.constraintlayout.widget.ConstraintLayout>

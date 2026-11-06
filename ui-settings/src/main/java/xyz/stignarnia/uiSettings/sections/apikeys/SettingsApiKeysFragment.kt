@@ -50,6 +50,14 @@ class SettingsApiKeysFragment : BaseFragment<SettingsApiKeysViewModel>(R.layout.
           onSave = { viewModel.setOmdbApiKey(it) },
         )
       }
+      settingsTraktApiKey.onClick {
+        showKeyDialog(
+          titleResId = R.string.textSettingsTraktApiKeyTitle,
+          messageResId = R.string.textSettingsTraktApiKeyDialogMessage,
+          currentKey = viewModel.uiState.value.traktApiKey,
+          onSave = { viewModel.setTraktApiKey(it) },
+        )
+      }
     }
   }
 
@@ -81,6 +89,7 @@ class SettingsApiKeysFragment : BaseFragment<SettingsApiKeysViewModel>(R.layout.
     with(binding) {
       settingsTmdbApiKeyValue.text = mask(uiState.tmdbApiKey)
       settingsOmdbApiKeyValue.text = mask(uiState.omdbApiKey)
+      settingsTraktApiKeyValue.text = mask(uiState.traktApiKey)
     }
   }
 

@@ -117,6 +117,9 @@
   <string name="textSettingsOmdbApiKeyTitle">Cheie API OMDb</string>
   <string name="textSettingsOmdbApiKeyDescription">Opțional. Adaugă evaluările IMDb.</string>
   <string name="textSettingsOmdbApiKeyDialogMessage">Solicitați o cheie gratuită la omdbapi.com/apikey.aspx, activați-o din e-mail și inserați-o mai jos.</string>
+  <string name="textSettingsTraktApiKeyTitle">ID client Trakt</string>
+  <string name="textSettingsTraktApiKeyDescription">Opțional. Adaugă orele de difuzare ale episoadelor.</string>
+  <string name="textSettingsTraktApiKeyDialogMessage">Creați o aplicație la trakt.tv/oauth/applications și inserați mai jos ID-ul ei de client. Fără el, episoadele afișează doar data difuzării.</string>
   <string name="textSettingsTmdbDisclaimer">Acest produs folosește API-ul TMDB, dar nu este aprobat sau certificat de TMDB.</string>
   <string name="textSettingsWebDavTitle">Server WebDAV</string>
   <string name="textSettingsWebDavDescription">Creați o copie de rezervă pe un server controlat de dvs.</string>

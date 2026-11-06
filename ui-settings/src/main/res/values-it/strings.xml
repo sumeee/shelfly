@@ -117,6 +117,9 @@
   <string name="textSettingsOmdbApiKeyTitle">Chiave API OMDb</string>
   <string name="textSettingsOmdbApiKeyDescription">Opzionale. Aggiunge i voti di IMDb.</string>
   <string name="textSettingsOmdbApiKeyDialogMessage">Richiedi una chiave gratuita su omdbapi.com/apikey.aspx, attivala via email e incollala qui sotto.</string>
+  <string name="textSettingsTraktApiKeyTitle">ID client Trakt</string>
+  <string name="textSettingsTraktApiKeyDescription">Opzionale. Aggiunge gli orari di messa in onda degli episodi.</string>
+  <string name="textSettingsTraktApiKeyDialogMessage">Crea un’app su trakt.tv/oauth/applications e incolla qui sotto il suo ID client. Senza, gli episodi mostrano solo la data di messa in onda.</string>
   <string name="textSettingsTmdbDisclaimer">Questo prodotto utilizza le API di TMDB ma non è approvato o certificato da TMDB.</string>
   <string name="textSettingsWebDavTitle">Server WebDAV</string>
   <string name="textSettingsWebDavDescription">Esegui il backup della tua collezione su un server gestito da te.</string>
