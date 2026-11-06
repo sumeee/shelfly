@@ -95,6 +95,26 @@ class TraktAirTimesTest {
     assertThat(result.copy(firstAired = local.firstAired, hasAirTime = false)).isEqualTo(local)
   }
 
+  @Test
+  fun `Should give a displayed episode the Trakt air time`() {
+    val shown =
+      xyz.stignarnia.uiModel.Episode.EMPTY.copy(
+        season = 1,
+        number = 1,
+        ids =
+          xyz.stignarnia.uiModel.Ids.EMPTY
+            .copy(tmdb = xyz.stignarnia.uiModel.IdTmdb(62085)),
+        firstAired = ZonedDateTime.parse("2008-01-21T00:00:00Z"),
+      )
+    val trakt = TraktAirTimes(listOf(season(1, trakt(1, 1, "2008-01-21T02:00:00.000Z", tmdbId = 62085))))
+
+    val result = trakt.apply(shown)
+
+    assertThat(result.firstAired?.toInstant()).isEqualTo(Instant.parse("2008-01-21T02:00:00Z"))
+    assertThat(result.hasAirTime).isTrue()
+    assertThat(trakt.apply(shown.copy(ids = shown.ids.copy(tmdb = xyz.stignarnia.uiModel.IdTmdb(1)), number = 9))).isEqualTo(shown.copy(ids = shown.ids.copy(tmdb = xyz.stignarnia.uiModel.IdTmdb(1)), number = 9))
+  }
+
   private fun season(
     number: Int,
     vararg episodes: TraktEpisode,

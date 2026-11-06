@@ -15,6 +15,7 @@ import xyz.stignarnia.dataLocal.sources.SeasonsLocalDataSource
 import xyz.stignarnia.dataLocal.utilities.TransactionsProvider
 import xyz.stignarnia.repository.mappers.Mappers
 import xyz.stignarnia.repository.shows.ShowsRepository
+import xyz.stignarnia.repository.trakt.TraktAirTimesProvider
 import xyz.stignarnia.uiModel.Episode
 import xyz.stignarnia.uiModel.EpisodeBundle
 import xyz.stignarnia.uiModel.IdTmdb
@@ -37,6 +38,7 @@ class EpisodesManager
     private val syncLogLocalSource: EpisodesSyncLogLocalDataSource,
     private val transactions: TransactionsProvider,
     private val mappers: Mappers,
+    private val traktAirTimesProvider: TraktAirTimesProvider,
   ) {
     suspend fun getWatchedSeasonsIds(show: Show) = seasonsLocalSource.getAllWatchedIdsForShows(listOf(show.tmdbId))
 
@@ -199,6 +201,7 @@ class EpisodesManager
     /**
      * Seasons and episodes fetched from TMDB only know the air date.
      * This puts back the air times Trakt supplied, which live in the database, so a screen showing fresh TMDB data prints the same time as one showing stored data.
+     * A show without stored times, such as one the user does not follow, is looked up on Trakt instead.
      */
     suspend fun withStoredAirTimes(
       showTmdbId: Long,
@@ -206,7 +209,7 @@ class EpisodesManager
     ): List<Season> {
       val stored = storedAirTimes(showTmdbId)
       if (stored.isEmpty()) {
-        return seasons
+        return traktAirTimesProvider.load(showTmdbId)?.apply(seasons) ?: seasons
       }
       return seasons.map { season ->
         season.copy(episodes = season.episodes.map { it.withAirTime(stored[it.ids.tmdb.id]) })
@@ -216,7 +219,13 @@ class EpisodesManager
     suspend fun withStoredAirTime(
       showTmdbId: Long,
       episode: Episode,
-    ): Episode = episode.withAirTime(storedAirTimes(showTmdbId)[episode.ids.tmdb.id])
+    ): Episode {
+      val stored = storedAirTimes(showTmdbId)
+      if (stored.isEmpty()) {
+        return traktAirTimesProvider.load(showTmdbId)?.apply(episode) ?: episode
+      }
+      return episode.withAirTime(stored[episode.ids.tmdb.id])
+    }
 
     private suspend fun storedAirTimes(showTmdbId: Long) =
       episodesLocalSource
