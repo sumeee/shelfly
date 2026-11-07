@@ -247,7 +247,11 @@ class ProgressMoviesFragment :
     setupOverscroll()
   }
 
-  override fun onScrollReset() = binding.progressMoviesMainRecycler.smoothScrollToPosition(0)
+  override fun onScrollReset() =
+    binding.progressMoviesMainRecycler.run {
+      stopScroll()
+      scrollToPosition(0)
+    }
 
   private fun handleEvent(event: Event<*>) {
     when (event) {

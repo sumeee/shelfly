@@ -457,7 +457,10 @@ class ProgressFragment :
   }
 
   override fun onScrollReset() {
-    binding.progressRecycler.smoothScrollToPosition(0)
+    binding.progressRecycler.run {
+      stopScroll()
+      layoutManager?.scrollToPosition(0)
+    }
   }
 
   private fun requireMainFragment() = requireParentFragment() as ProgressMainFragment

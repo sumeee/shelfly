@@ -71,6 +71,7 @@ class ProgressMoviesMainFragment :
   private var pagesAdapter: ProgressMoviesMainAdapter? = null
   private var tabsMediator: TabLayoutMediator? = null
   private var isSearching = false
+  private var pendingScrollReset = false
 
   override fun onCreate(savedInstanceState: Bundle?) {
     super.onCreate(savedInstanceState)
@@ -312,8 +313,8 @@ class ProgressMoviesMainFragment :
   override fun onTabReselected() {
     if (view == null) return
     resetTranslations(duration = 0)
+    // The page left behind is reset once the transition settles, in the page change callback.
     binding.progressMoviesPager.nextPage()
-    onScrollReset()
   }
 
   fun resetTranslations(duration: Long = TRANSLATION_DURATION) {
@@ -349,10 +350,9 @@ class ProgressMoviesMainFragment :
       override fun onPageSelected(position: Int) {
         if (currentPage == position) return
 
-        if (binding.progressMoviesTabs.translationY != 0F) {
-          resetTranslations()
-          requireView().postDelayed({ onScrollReset() }, TRANSLATION_DURATION)
-        }
+        // Swiping must leave the page the way the tab button does, whether or not the header has been moved.
+        resetTranslations()
+        pendingScrollReset = true
 
         currentPage = position
       }
@@ -363,6 +363,13 @@ class ProgressMoviesMainFragment :
         positionOffsetPixels: Int,
       ) = Unit
 
-      override fun onPageScrollStateChanged(state: Int) = Unit
+      override fun onPageScrollStateChanged(state: Int) {
+        if (state != ViewPager2.SCROLL_STATE_IDLE || !pendingScrollReset) return
+        pendingScrollReset = false
+        // Only the pages that left the screen are reset, so the animation is never seen and they are at the top on return.
+        childFragmentManager.fragments.forEach {
+          if (!it.isResumed) (it as? OnScrollResetListener)?.onScrollReset()
+        }
+      }
     }
 }

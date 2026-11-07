@@ -80,6 +80,7 @@ class ProgressMainFragment :
   private var sideIconTranslation = 0F
   private var currentPage = 0
   private var isSearching = false
+  private var pendingScrollReset = false
 
   override fun onCreate(savedInstanceState: Bundle?) {
     super.onCreate(savedInstanceState)
@@ -362,8 +363,8 @@ class ProgressMainFragment :
   override fun onTabReselected() {
     if (view == null) return
     resetTranslations(duration = 0)
+    // The page left behind is reset once the transition settles, in the page change callback.
     binding.progressMainPager.nextPage()
-    onScrollReset()
   }
 
   fun resetTranslations(duration: Long = TRANSLATION_DURATION) = moveHeader(0F, duration)
@@ -424,10 +425,9 @@ class ProgressMainFragment :
       override fun onPageSelected(position: Int) {
         if (currentPage == position) return
 
-        if (binding.progressMainTabs.translationY != 0F) {
-          resetTranslations()
-          requireView().postDelayed({ onScrollReset() }, TRANSLATION_DURATION)
-        }
+        // Swiping must leave the page the way the tab button does, whether or not the header has been moved.
+        resetTranslations()
+        pendingScrollReset = true
 
         currentPage = position
       }
@@ -438,6 +438,13 @@ class ProgressMainFragment :
         positionOffsetPixels: Int,
       ) = Unit
 
-      override fun onPageScrollStateChanged(state: Int) = Unit
+      override fun onPageScrollStateChanged(state: Int) {
+        if (state != ViewPager2.SCROLL_STATE_IDLE || !pendingScrollReset) return
+        pendingScrollReset = false
+        // Only the pages that left the screen are reset, so the animation is never seen and they are at the top on return.
+        childFragmentManager.fragments.forEach {
+          if (!it.isResumed) (it as? OnScrollResetListener)?.onScrollReset()
+        }
+      }
     }
 }
