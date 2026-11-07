@@ -15,43 +15,43 @@
 <resources>
 
   <!-- Light -->
-  <color name="widgetLightBackground">#FAFAFA</color>
-  <color name="widgetLightTextPrimary">#1A1A1A</color>
-  <color name="widgetLightTextSecondary">#5F5F5F</color>
-  <color name="widgetLightAccent">#005EB2</color>
-  <color name="widgetLightAccentText">#005EB2</color>
-  <color name="widgetLightBadge">#EBEBEB</color>
-  <color name="widgetLightPlaceholderInk">#9E9E9E</color>
-  <color name="widgetLightSearchBackground">#FFFFFF</color>
+  <color name="widgetLightBackground">#EFF1F5</color>
+  <color name="widgetLightTextPrimary">#4C4F69</color>
+  <color name="widgetLightTextSecondary">#8C8FA1</color>
+  <color name="widgetLightAccent">#DD7878</color>
+  <color name="widgetLightAccentText">#DD7878</color>
+  <color name="widgetLightBadge">#CCD0DA</color>
+  <color name="widgetLightPlaceholderInk">#7C7F93</color>
+  <color name="widgetLightSearchBackground">#E6E9EF</color>
   <!--
     The label bar is a scrim: the list scrolls under it rather than stopping at it.
     On a light widget that scrim inverts - translucent white over light content, with the label in the ordinary secondary text colour instead of white.
   -->
   <color name="widgetLightStatusBackground">#B2FFFFFF</color>
-  <color name="widgetLightStatusText">#5F5F5F</color>
+  <color name="widgetLightStatusText">#8C8FA1</color>
 
   <!-- Dark -->
-  <color name="widgetDarkBackground">#131313</color>
-  <color name="widgetDarkTextPrimary">#FFFFFF</color>
-  <color name="widgetDarkTextSecondary">#AAAAAA</color>
-  <color name="widgetDarkAccent">#005EB2</color>
-  <color name="widgetDarkAccentText">#005EB2</color>
-  <color name="widgetDarkBadge">#303030</color>
-  <color name="widgetDarkPlaceholderInk">#6A6A6A</color>
-  <color name="widgetDarkSearchBackground">#222327</color>
+  <color name="widgetDarkBackground">#24273A</color>
+  <color name="widgetDarkTextPrimary">#CAD3F5</color>
+  <color name="widgetDarkTextSecondary">#939AB7</color>
+  <color name="widgetDarkAccent">#EE99A0</color>
+  <color name="widgetDarkAccentText">#EE99A0</color>
+  <color name="widgetDarkBadge">#494D64</color>
+  <color name="widgetDarkPlaceholderInk">#8087A2</color>
+  <color name="widgetDarkSearchBackground">#1E2030</color>
   <color name="widgetDarkStatusBackground">#B2000000</color>
-  <color name="widgetDarkStatusText">#FFFFFF</color>
+  <color name="widgetDarkStatusText">#CAD3F5</color>
 
   <!-- Black, for the pure black switch -->
   <color name="widgetBlackBackground">#000000</color>
-  <color name="widgetBlackTextPrimary">#FFFFFF</color>
-  <color name="widgetBlackTextSecondary">#AAAAAA</color>
-  <color name="widgetBlackAccent">#005EB2</color>
-  <color name="widgetBlackAccentText">#005EB2</color>
+  <color name="widgetBlackTextPrimary">#CAD3F5</color>
+  <color name="widgetBlackTextSecondary">#939AB7</color>
+  <color name="widgetBlackAccent">#EE99A0</color>
+  <color name="widgetBlackAccentText">#EE99A0</color>
   <color name="widgetBlackBadge">#141414</color>
-  <color name="widgetBlackPlaceholderInk">#6A6A6A</color>
+  <color name="widgetBlackPlaceholderInk">#8087A2</color>
   <color name="widgetBlackSearchBackground">#000000</color>
   <color name="widgetBlackStatusBackground">#B2000000</color>
-  <color name="widgetBlackStatusText">#FFFFFF</color>
+  <color name="widgetBlackStatusText">#CAD3F5</color>
 
 </resources>
