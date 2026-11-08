@@ -11,6 +11,8 @@
 /ktlint
 /editorconfig-checker
 /shellcheck
+/editorconfig-checker.exe
+/shellcheck.exe
 /*.tmp
 /app/keystore.properties
 /app/keystore

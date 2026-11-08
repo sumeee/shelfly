@@ -37,7 +37,7 @@ ensure_shellcheck || exit 1
 # xmllint is the one thing that cannot be fetched this way - it is a system package rather than a single release binary.
 # A missing one is an error rather than a skip, because a check that quietly does nothing is worse than one that is absent.
 if ! command -v xmllint >/dev/null 2>&1; then
-  echo "error: xmllint not found. Install libxml2-utils (Debian/Ubuntu) or libxml2 (Arch)." >&2
+  echo "error: xmllint not found. Install libxml2-utils (Debian/Ubuntu) libxml2 (Arch) or, on Windows, any build that puts xmllint on PATH (Strawberry Perl ships one)." >&2
   exit 1
 fi
 
@@ -45,7 +45,10 @@ failed=0
 
 # editorconfig-checker reports but does not rewrite - it has no --fix, only --dry-run.
 # Saving the file in an editor that reads .editorconfig is the intended fix; .vscode/settings.json applies these rules on save.
-if ! git ls-files -z | xargs -0 ./editorconfig-checker; then
+# Symlinks are left out: git stores only their target, and Windows checks them out as plain files whose contents say nothing about the repository.
+if ! git ls-files -s -z | while IFS= read -r -d '' entry; do
+  [[ "$entry" == 120000* ]] || printf '%s\0' "${entry#*$'\t'}"
+done | xargs -0 "$EC_BIN"; then
   echo "" >&2
   echo "Open the file and save it - .vscode/settings.json applies these rules on save. In bulk:" >&2
   printf '%s\n' \
@@ -60,7 +63,7 @@ fi
 # -x so the sourced lib/tools.sh is read as part of whatever sources it, rather than its functions being treated as undefined.
 # The hooks have no extension, so git ls-files cannot glob them and they are named explicitly.
 mapfile -t sh_files < <(git ls-files -- '*.sh')
-if ! ./shellcheck -x "${sh_files[@]}" scripts/hooks/pre-commit scripts/hooks/commit-msg; then
+if ! "$SHELLCHECK_BIN" -x "${sh_files[@]}" scripts/hooks/pre-commit scripts/hooks/commit-msg; then
   failed=1
 fi
 
