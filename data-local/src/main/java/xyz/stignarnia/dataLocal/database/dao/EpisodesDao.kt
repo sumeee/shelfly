@@ -21,6 +21,28 @@ interface EpisodesDao : EpisodesLocalDataSource {
     chunks.forEach { chunk -> upsert(chunk) }
   }
 
+  @Transaction
+  override suspend fun setWatched(
+    episodesIds: List<Long>,
+    watchedAt: Long,
+  ) {
+    episodesIds.chunked(500).forEach { chunk -> setWatchedChunk(chunk, watchedAt) }
+  }
+
+  @Query("UPDATE episodes SET is_watched = 1, last_watched_at = :watchedAt, last_exported_at = NULL WHERE id_tmdb IN (:episodesIds)")
+  suspend fun setWatchedChunk(
+    episodesIds: List<Long>,
+    watchedAt: Long,
+  )
+
+  @Transaction
+  override suspend fun setUnwatched(episodesIds: List<Long>) {
+    episodesIds.chunked(500).forEach { chunk -> setUnwatchedChunk(chunk) }
+  }
+
+  @Query("UPDATE episodes SET is_watched = 0, last_watched_at = NULL, last_exported_at = NULL WHERE id_tmdb IN (:episodesIds)")
+  suspend fun setUnwatchedChunk(episodesIds: List<Long>)
+
   @Query("SELECT * FROM episodes WHERE id_show_tmdb = :showTmdbId AND id_tmdb = :episodeTmdbId")
   override suspend fun getById(
     showTmdbId: Long,

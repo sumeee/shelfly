@@ -7,9 +7,14 @@ import kotlinx.coroutines.runBlocking
 import org.junit.Test
 import org.junit.runner.RunWith
 import xyz.stignarnia.dataLocal.database.dao.helpers.TestData
+import java.time.Instant
+import java.time.ZoneId
+import java.time.ZonedDateTime
 
 @RunWith(AndroidJUnit4::class)
 class EpisodesDaoTest : BaseDaoTest() {
+  private val UTC = ZoneId.of("UTC")
+
   @Test
   fun shouldStoreEpisodesForSeason() {
     runBlocking {
@@ -143,6 +148,60 @@ class EpisodesDaoTest : BaseDaoTest() {
 
       val result2 = database.episodesDao().getAllByShowId(show.idTmdb)
       assertThat(result2).containsExactlyElementsIn(listOf(episode1))
+    }
+  }
+
+  @Test
+  fun shouldFlagEpisodesWatchedWithoutTouchingAnyOtherColumn() {
+    runBlocking {
+      val aired = ZonedDateTime.of(2024, 5, 1, 21, 30, 0, 0, UTC)
+      val episode1 = TestData.createEpisode().copy(idTmdb = 1, title = "One", firstAired = aired, hasAirTime = true, lastExportedAt = aired)
+      val episode2 = TestData.createEpisode().copy(idTmdb = 2, title = "Two")
+
+      database.seasonsDao().upsert(listOf(TestData.createSeason()))
+      database.episodesDao().upsert(listOf(episode1, episode2))
+
+      database.episodesDao().setWatched(listOf(1, 99), watchedAt = 1_000)
+
+      val result = database.episodesDao().getAllForSeason(1).associateBy { it.idTmdb }
+      assertThat(result.getValue(1)).isEqualTo(
+        episode1.copy(isWatched = true, lastWatchedAt = ZonedDateTime.ofInstant(Instant.ofEpochMilli(1_000), UTC), lastExportedAt = null),
+      )
+      assertThat(result.getValue(2)).isEqualTo(episode2)
+    }
+  }
+
+  @Test
+  fun shouldClearWatchStateWithoutTouchingAnyOtherColumn() {
+    runBlocking {
+      val aired = ZonedDateTime.of(2024, 5, 1, 21, 30, 0, 0, UTC)
+      val watched = TestData.createEpisode().copy(idTmdb = 1, title = "One", firstAired = aired, hasAirTime = true, isWatched = true, lastWatchedAt = aired, lastExportedAt = aired)
+
+      database.seasonsDao().upsert(listOf(TestData.createSeason()))
+      database.episodesDao().upsert(listOf(watched))
+
+      database.episodesDao().setUnwatched(listOf(1))
+
+      val result = database.episodesDao().getAllForSeason(1)
+      assertThat(result).containsExactly(watched.copy(isWatched = false, lastWatchedAt = null, lastExportedAt = null))
+    }
+  }
+
+  @Test
+  fun shouldFlagMoreEpisodesThanOneQueryCanBind() {
+    runBlocking {
+      val episodes = (1L..1200L).map { TestData.createEpisode().copy(idTmdb = it) }
+
+      database.seasonsDao().upsert(listOf(TestData.createSeason()))
+      database.episodesDao().upsertChunked(episodes)
+
+      database.episodesDao().setWatched(episodes.map { it.idTmdb }, watchedAt = 1_000)
+
+      assertThat(database.episodesDao().getAllWatched()).hasSize(1200)
+
+      database.episodesDao().setUnwatched(episodes.map { it.idTmdb })
+
+      assertThat(database.episodesDao().getAllWatched()).isEmpty()
     }
   }
 }

@@ -13,6 +13,20 @@ interface EpisodesLocalDataSource {
     exportedAt: Long,
   )
 
+  /**
+   * Marks episodes watched without rewriting the rest of their rows, so no other column can be changed by a watch action.
+   * An id with no row is ignored.
+   */
+  suspend fun setWatched(
+    episodesIds: List<Long>,
+    watchedAt: Long,
+  )
+
+  /**
+   * The reverse of [setWatched]: clears the watched flag, the watch time and the export time.
+   */
+  suspend fun setUnwatched(episodesIds: List<Long>)
+
   suspend fun isEpisodeWatched(
     showTmdbId: Long,
     episodeTmdbId: Long,
