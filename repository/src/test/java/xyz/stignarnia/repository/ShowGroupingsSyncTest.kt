@@ -46,7 +46,7 @@ class ShowGroupingsSyncTest : BaseMockTest() {
     every { cloud.tmdb } returns tmdb
     every { database.episodes } returns episodes
     every { database.showGroupings } returns groupingsSource
-    coEvery { episodes.getTotalCount(100) } returns 85
+    coEvery { episodes.countForShow(100) } returns 85
     coEvery { repository.load(show) } returns null
     coEvery { repository.hasEpisodesToRegroup(show) } returns false
     sync = ShowGroupingsSync(cloud, database, repository)
@@ -189,7 +189,7 @@ class ShowGroupingsSyncTest : BaseMockTest() {
   @Test
   fun `Should leave a show alone that has no episodes to attach a grouping to`() {
     runBlocking {
-      coEvery { episodes.getTotalCount(100) } returns 0
+      coEvery { episodes.countForShow(100) } returns 0
 
       assertThat(sync.refresh(show, now)).isEqualTo(Result.SKIPPED)
       coVerify(exactly = 0) { tmdb.fetchEpisodeGroups(any()) }

@@ -42,7 +42,7 @@ class ShowGroupingsSync
       showId: IdTmdb,
       now: Long = nowUtcMillis(),
     ): Result {
-      if (localSource.episodes.getTotalCount(showId.id) == 0) {
+      if (localSource.episodes.countForShow(showId.id) == 0) {
         return Result.SKIPPED
       }
       if (!isDue(showId, now)) {

@@ -186,8 +186,7 @@ class ProgressItemsCase
             else -> {
               localSource.episodes.getFirstUnwatchedAfterEpisode(
                 showId,
-                lastWatchedEpisode.seasonNumber,
-                lastWatchedEpisode.episodeNumber,
+                lastWatchedEpisode.idTmdb,
                 upcomingLimit,
               )
             }

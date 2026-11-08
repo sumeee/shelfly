@@ -13,6 +13,9 @@ import xyz.stignarnia.dataLocal.database.model.EpisodeAltNumbers
 import xyz.stignarnia.dataLocal.database.model.EpisodeEffective
 import xyz.stignarnia.dataLocal.sources.EpisodesLocalDataSource
 
+// Every episode next to the numbers its show is read under.
+private const val EFFECTIVE = "episodes e JOIN episodes_effective v ON v.id_tmdb = e.id_tmdb"
+
 @Dao
 interface EpisodesDao : EpisodesLocalDataSource {
   @Insert(onConflict = REPLACE)
@@ -101,8 +104,11 @@ interface EpisodesDao : EpisodesLocalDataSource {
   @Query("SELECT * FROM episodes WHERE id_show_tmdb IN (:showTmdbIds)")
   override suspend fun getAllByShowsIdsChunk(showTmdbIds: List<Long>): List<Episode>
 
+  // Progress reads the numbers through episodes_effective, so a show using its alternative grouping is ordered and counted by that grouping.
+  // "eff_season != 0" keeps meaning "not a special", and also drops an episode the chosen group does not list, whose effective numbers are null.
   @Query(
-    "SELECT * from episodes where id_show_tmdb = :showTmdbId AND is_watched = 0 AND season_number != 0 AND first_aired <= :toTime ORDER BY season_number ASC, episode_number ASC LIMIT 1",
+    "SELECT e.* FROM $EFFECTIVE WHERE e.id_show_tmdb = :showTmdbId AND e.is_watched = 0 AND v.eff_season != 0 " +
+      "AND e.first_aired <= :toTime ORDER BY v.eff_season ASC, v.eff_episode ASC LIMIT 1",
   )
   override suspend fun getFirstUnwatched(
     showTmdbId: Long,
@@ -110,7 +116,8 @@ interface EpisodesDao : EpisodesLocalDataSource {
   ): Episode?
 
   @Query(
-    "SELECT * from episodes where id_show_tmdb = :showTmdbId AND is_watched = 0 AND season_number != 0 AND first_aired > :fromTime AND first_aired <= :toTime ORDER BY season_number ASC, episode_number ASC LIMIT 1",
+    "SELECT e.* FROM $EFFECTIVE WHERE e.id_show_tmdb = :showTmdbId AND e.is_watched = 0 AND v.eff_season != 0 " +
+      "AND e.first_aired > :fromTime AND e.first_aired <= :toTime ORDER BY v.eff_season ASC, v.eff_episode ASC LIMIT 1",
   )
   override suspend fun getFirstUnwatched(
     showTmdbId: Long,
@@ -118,48 +125,47 @@ interface EpisodesDao : EpisodesLocalDataSource {
     toTime: Long,
   ): Episode?
 
+  // The episode to continue from is named by id, because the caller cannot know which numbering the show is read in.
   @Query(
-    "SELECT * from episodes where id_show_tmdb = :showTmdbId " +
-      "AND is_watched = 0 " +
-      "AND season_number != 0 " +
-      "AND ((season_number * 10000) + episode_number) > ((:seasonNumber * 10000) + :episodeNumber) " +
-      "AND first_aired <= :toTime " +
-      "ORDER BY season_number ASC, episode_number ASC LIMIT 1",
+    "SELECT e.* FROM $EFFECTIVE JOIN episodes_effective r ON r.id_tmdb = :afterEpisodeTmdbId " +
+      "WHERE e.id_show_tmdb = :showTmdbId AND e.is_watched = 0 AND v.eff_season != 0 " +
+      "AND ((v.eff_season * 10000) + v.eff_episode) > ((r.eff_season * 10000) + r.eff_episode) " +
+      "AND e.first_aired <= :toTime " +
+      "ORDER BY v.eff_season ASC, v.eff_episode ASC LIMIT 1",
   )
   override suspend fun getFirstUnwatchedAfterEpisode(
     showTmdbId: Long,
-    seasonNumber: Int,
-    episodeNumber: Int,
+    afterEpisodeTmdbId: Long,
     toTime: Long,
   ): Episode?
 
   @Query(
-    "SELECT * from episodes where id_show_tmdb = :showTmdbId AND is_watched = 1 AND season_number != 0 ORDER BY last_watched_at DESC LIMIT 1",
+    "SELECT e.* FROM $EFFECTIVE WHERE e.id_show_tmdb = :showTmdbId AND e.is_watched = 1 AND v.eff_season != 0 " +
+      "ORDER BY e.last_watched_at DESC LIMIT 1",
   )
   override suspend fun getLastWatched(showTmdbId: Long): Episode?
 
   @Query(
-    "SELECT COUNT(id_tmdb) FROM episodes WHERE id_show_tmdb = :showTmdbId AND first_aired < :toTime AND season_number != 0",
+    "SELECT COUNT(e.id_tmdb) FROM $EFFECTIVE WHERE e.id_show_tmdb = :showTmdbId AND e.first_aired < :toTime AND v.eff_season != 0",
   )
   override suspend fun getTotalCount(
     showTmdbId: Long,
     toTime: Long,
   ): Int
 
-  @Query("SELECT COUNT(id_tmdb) FROM episodes WHERE id_show_tmdb = :showTmdbId AND season_number != 0")
+  @Query("SELECT COUNT(e.id_tmdb) FROM $EFFECTIVE WHERE e.id_show_tmdb = :showTmdbId AND v.eff_season != 0")
   override suspend fun getTotalCount(showTmdbId: Long): Int
 
   @Query(
-    "SELECT COUNT(id_tmdb) FROM episodes WHERE id_show_tmdb = :showTmdbId AND is_watched = 1 AND first_aired < :toTime AND season_number != 0",
+    "SELECT COUNT(e.id_tmdb) FROM $EFFECTIVE WHERE e.id_show_tmdb = :showTmdbId AND e.is_watched = 1 " +
+      "AND e.first_aired < :toTime AND v.eff_season != 0",
   )
   override suspend fun getWatchedCount(
     showTmdbId: Long,
     toTime: Long,
   ): Int
 
-  @Query(
-    "SELECT COUNT(id_tmdb) FROM episodes WHERE id_show_tmdb = :showTmdbId AND is_watched = 1 AND season_number != 0",
-  )
+  @Query("SELECT COUNT(e.id_tmdb) FROM $EFFECTIVE WHERE e.id_show_tmdb = :showTmdbId AND e.is_watched = 1 AND v.eff_season != 0")
   override suspend fun getWatchedCount(showTmdbId: Long): Int
 
   @Query("SELECT * FROM episodes WHERE is_watched = 1")

@@ -83,10 +83,13 @@ interface EpisodesLocalDataSource {
     toTime: Long,
   ): Episode?
 
+  /**
+   * The first unwatched episode that comes after [afterEpisodeTmdbId] in the numbering the show is read in.
+   * Null when there is none, or when the reference episode is not part of that numbering.
+   */
   suspend fun getFirstUnwatchedAfterEpisode(
     showTmdbId: Long,
-    seasonNumber: Int,
-    episodeNumber: Int,
+    afterEpisodeTmdbId: Long,
     toTime: Long,
   ): Episode?
 

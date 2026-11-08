@@ -20,6 +20,7 @@ import xyz.stignarnia.uiModel.EpisodeBundle
 import xyz.stignarnia.uiModel.IdTmdb
 import xyz.stignarnia.uiModel.Ids
 import xyz.stignarnia.uiModel.Season
+import xyz.stignarnia.uiModel.SeasonBundle
 import xyz.stignarnia.uiModel.Show
 import xyz.stignarnia.dataLocal.database.model.Episode as EpisodeDb
 import xyz.stignarnia.dataLocal.database.model.Season as SeasonDb
@@ -141,6 +142,88 @@ class EpisodesManagerTest : BaseMockTest() {
       manager.setEpisodeWatched(EpisodeBundle(episode, standardSeason, show), customDate = null)
 
       coVerify { seasonsSource.update(match { it.single().seasonTitle == "Fresh" && it.single().isWatched }) }
+    }
+  }
+
+  private fun groupingSeason(vararg ids: Long) =
+    Season.EMPTY.copy(
+      ids = Ids.EMPTY,
+      number = 2,
+      episodeCount = ids.size,
+      episodes = ids.map { Episode.EMPTY.copy(ids = Ids.EMPTY.copy(tmdb = IdTmdb(it)), seasonId = IdTmdb(500)) },
+    )
+
+  @Test
+  fun `Should mark the episodes of an alternative season watched by their own ids`() {
+    runBlocking {
+      coEvery { episodesSource.getAll(listOf(1, 2)) } returns listOf(episodeDb(1), episodeDb(2))
+      coEvery { episodesSource.getAllForSeason(500) } returns listOf(episodeDb(1, isWatched = true), episodeDb(2, isWatched = true))
+      coEvery { seasonsSource.getById(500) } returns seasonDb(episodesCount = 2)
+
+      val added = manager.setSeasonWatched(SeasonBundle(groupingSeason(1, 2), show), customDate = null)
+
+      assertThat(added.map { it.ids.tmdb.id }).containsExactly(1L, 2L)
+      coVerify { episodesSource.setWatched(listOf(1, 2), any()) }
+      // The standard season is finished because its stored episodes are, not because the screen said so.
+      coVerify(exactly = 1) { seasonsSource.update(listOf(seasonDb(2).copy(isWatched = true))) }
+      // The alternative season has no id of its own to look anything up by or to store.
+      coVerify(exactly = 0) { episodesSource.getAllForSeason(-1) }
+      coVerify(exactly = 0) { seasonsSource.upsert(any()) }
+    }
+  }
+
+  @Test
+  fun `Should leave the standard season unfinished when an alternative season covers only part of it`() {
+    runBlocking {
+      coEvery { episodesSource.getAll(listOf(1)) } returns listOf(episodeDb(1))
+      coEvery { episodesSource.getAllForSeason(500) } returns listOf(episodeDb(1, isWatched = true), episodeDb(2))
+      coEvery { seasonsSource.getById(500) } returns seasonDb(episodesCount = 2)
+
+      manager.setSeasonWatched(SeasonBundle(groupingSeason(1), show), customDate = null)
+
+      // It was not finished before either, so there is nothing to write.
+      coVerify(exactly = 0) { seasonsSource.update(any()) }
+    }
+  }
+
+  @Test
+  fun `Should not build an episode for an alternative season when its standard season is not stored`() {
+    runBlocking {
+      coEvery { episodesSource.getAll(listOf(1)) } returns emptyList()
+      coEvery { seasonsSource.getById(500) } returns null
+
+      val added = manager.setSeasonWatched(SeasonBundle(groupingSeason(1), show), customDate = null)
+
+      assertThat(added).isEmpty()
+      coVerify { episodesSource.upsert(emptyList()) }
+    }
+  }
+
+  @Test
+  fun `Should clear the watched episodes of an alternative season and reopen the standard season`() {
+    runBlocking {
+      coEvery { episodesSource.getAll(listOf(1, 2)) } returns listOf(episodeDb(1, isWatched = true), episodeDb(2))
+      coEvery { episodesSource.getAllForSeason(500) } returns listOf(episodeDb(1), episodeDb(2))
+      coEvery { seasonsSource.getById(500) } returns seasonDb(episodesCount = 2).copy(isWatched = true)
+
+      manager.setSeasonUnwatched(SeasonBundle(groupingSeason(1, 2), show))
+
+      coVerify { episodesSource.setUnwatched(listOf(1)) }
+      coVerify { seasonsSource.update(listOf(seasonDb(2).copy(isWatched = false))) }
+      coVerify(exactly = 0) { seasonsSource.delete(any()) }
+    }
+  }
+
+  @Test
+  fun `Should keep looking a standard season up by its id`() {
+    runBlocking {
+      val standard = Season.EMPTY.copy(ids = Ids.EMPTY.copy(tmdb = IdTmdb(500)), number = 1, episodeCount = 2, episodes = listOf(altEpisode))
+      coEvery { episodesSource.getAllForSeason(500) } returns listOf(episodeDb(2))
+
+      manager.setSeasonWatched(SeasonBundle(standard, show), customDate = null)
+
+      coVerify { episodesSource.getAllForSeason(500) }
+      coVerify(exactly = 0) { episodesSource.getAll(any()) }
     }
   }
 

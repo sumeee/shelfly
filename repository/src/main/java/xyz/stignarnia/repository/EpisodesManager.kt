@@ -49,6 +49,10 @@ class EpisodesManager
       customDate: ZonedDateTime?,
     ): List<Episode> {
       val date = customDate?.toUtcZone() ?: nowUtc()
+      if (seasonBundle.season.isGroupingSeason()) {
+        return setGroupingSeasonWatched(seasonBundle, date)
+      }
+
       val added = mutableListOf<EpisodeDb>()
       transactions.withTransaction {
         val (season, show) = seasonBundle
@@ -86,7 +90,88 @@ class EpisodesManager
       return added.map { mappers.episode.fromDatabase(it) }
     }
 
+    /**
+     * A season of the alternative grouping is not a row of the seasons table, so its episodes are found by their own ids.
+     * Each one is flagged where it is stored, and the standard seasons they belong to are brought up to date afterwards, because backups and sync still read those.
+     *
+     * An episode with no row is only built when its standard season is stored, since the row needs one to belong to.
+     */
+    private suspend fun setGroupingSeasonWatched(
+      seasonBundle: SeasonBundle,
+      date: ZonedDateTime,
+    ): List<Episode> {
+      val added = mutableListOf<EpisodeDb>()
+      transactions.withTransaction {
+        val (season, show) = seasonBundle
+
+        val localById = episodesLocalSource.getAll(season.episodes.map { it.ids.tmdb.id }).associateBy { it.idTmdb }
+        val toFlag = mutableListOf<Long>()
+        val toInsert = mutableListOf<EpisodeDb>()
+        season.episodes
+          .filterNot { localById[it.ids.tmdb.id]?.isWatched == true }
+          .forEach { ep ->
+            val local = localById[ep.ids.tmdb.id]
+            when {
+              local != null -> {
+                toFlag.add(local.idTmdb)
+                added.add(local.copy(isWatched = true, lastExportedAt = null, lastWatchedAt = date))
+              }
+
+              seasonsLocalSource.getById(ep.seasonId.id) != null -> {
+                val dbEpisode = mappers.episode.toDatabase(ep, season, show.ids.tmdb, true, null, date)
+                toInsert.add(dbEpisode)
+                added.add(dbEpisode)
+              }
+            }
+          }
+
+        episodesLocalSource.upsert(toInsert)
+        episodesLocalSource.setWatched(toFlag, date.toMillis())
+        refreshStandardSeasons(season.episodes.map { it.seasonId.id }.toSet())
+        showsRepository.myShows.updateWatchedAt(show.tmdbId, date.toMillis())
+      }
+      return added.map { mappers.episode.fromDatabase(it) }
+    }
+
+    private suspend fun setGroupingSeasonUnwatched(seasonBundle: SeasonBundle) {
+      transactions.withTransaction {
+        val (season, show) = seasonBundle
+
+        val watched = episodesLocalSource.getAll(season.episodes.map { it.ids.tmdb.id }).filter { it.isWatched }
+        if (showsRepository.myShows.load(show.ids.tmdb) != null) {
+          episodesLocalSource.setUnwatched(watched.map { it.idTmdb })
+        } else {
+          episodesLocalSource.delete(watched)
+        }
+        refreshStandardSeasons(watched.map { it.idSeason }.toSet())
+      }
+    }
+
+    /**
+     * A standard season is watched when all of its stored episodes are, whichever grouping the screen showed them in.
+     */
+    private suspend fun refreshStandardSeasons(seasonIds: Set<Long>) {
+      seasonIds.forEach { seasonId ->
+        val stored = seasonsLocalSource.getById(seasonId) ?: return@forEach
+        val watchedCount = episodesLocalSource.getAllForSeason(seasonId).count { it.isWatched }
+        val isWatched = watchedCount == stored.episodesCount
+        if (stored.isWatched != isWatched) {
+          seasonsLocalSource.update(listOf(stored.copy(isWatched = isWatched)))
+        }
+      }
+    }
+
+    /**
+     * A season has a TMDB id and holds the episodes that name it as theirs; one of the alternative grouping has neither.
+     */
+    private fun Season.isGroupingSeason() = ids.tmdb.id < 0 || episodes.any { it.seasonId.id >= 0 && it.seasonId.id != ids.tmdb.id }
+
     suspend fun setSeasonUnwatched(seasonBundle: SeasonBundle) {
+      if (seasonBundle.season.isGroupingSeason()) {
+        setGroupingSeasonUnwatched(seasonBundle)
+        return
+      }
+
       transactions.withTransaction {
         val (season, show) = seasonBundle
 
