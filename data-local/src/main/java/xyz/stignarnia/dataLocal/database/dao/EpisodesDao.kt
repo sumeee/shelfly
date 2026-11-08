@@ -7,7 +7,10 @@ import androidx.room.Insert
 import androidx.room.OnConflictStrategy.Companion.REPLACE
 import androidx.room.Query
 import androidx.room.Transaction
+import androidx.room.Update
 import xyz.stignarnia.dataLocal.database.model.Episode
+import xyz.stignarnia.dataLocal.database.model.EpisodeAltNumbers
+import xyz.stignarnia.dataLocal.database.model.EpisodeEffective
 import xyz.stignarnia.dataLocal.sources.EpisodesLocalDataSource
 
 @Dao
@@ -42,6 +45,20 @@ interface EpisodesDao : EpisodesLocalDataSource {
 
   @Query("UPDATE episodes SET is_watched = 0, last_watched_at = NULL, last_exported_at = NULL WHERE id_tmdb IN (:episodesIds)")
   suspend fun setUnwatchedChunk(episodesIds: List<Long>)
+
+  @Update(entity = Episode::class)
+  override suspend fun updateAltNumbers(items: List<EpisodeAltNumbers>)
+
+  @Query("UPDATE episodes SET alt_season_number = NULL, alt_episode_number = NULL WHERE id_show_tmdb = :showTmdbId")
+  override suspend fun clearAltNumbers(showTmdbId: Long)
+
+  @Query(
+    "SELECT COUNT(*) FROM episodes WHERE id_show_tmdb = :showTmdbId AND (alt_season_number IS NULL OR alt_episode_number IS NULL)",
+  )
+  override suspend fun countWithoutAltNumbers(showTmdbId: Long): Int
+
+  @Query("SELECT * FROM episodes_effective WHERE id_show_tmdb = :showTmdbId")
+  override suspend fun getEffectiveNumbers(showTmdbId: Long): List<EpisodeEffective>
 
   @Query("SELECT * FROM episodes WHERE id_show_tmdb = :showTmdbId AND id_tmdb = :episodeTmdbId")
   override suspend fun getById(

@@ -73,6 +73,7 @@ class ShowDetailsRepository
           seasons.deleteAllForShow(idTmdb.id)
           episodes.deleteAllForShow(idTmdb.id)
           traktSyncLog.delete(idTmdb.id)
+          showGroupings.deleteForShow(idTmdb.id)
         }
       }
     }

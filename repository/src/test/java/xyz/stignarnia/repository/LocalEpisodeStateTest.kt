@@ -66,6 +66,8 @@ class LocalEpisodeStateTest {
         lastWatchedAt = date.plusDays(1),
         firstAired = airTime,
         hasAirTime = true,
+        altSeasonNumber = 3,
+        altEpisodeNumber = 4,
       )
     val rebuilt = db(1, season = 2, number = 5).copy(title = "New title", firstAired = date)
 
@@ -76,8 +78,30 @@ class LocalEpisodeStateTest {
     assertThat(result.lastWatchedAt).isEqualTo(date.plusDays(1))
     assertThat(result.firstAired).isEqualTo(airTime)
     assertThat(result.hasAirTime).isTrue()
-    assertThat(result.copy(isWatched = false, lastExportedAt = null, lastWatchedAt = null, firstAired = date, hasAirTime = false))
-      .isEqualTo(rebuilt)
+    assertThat(result.altSeasonNumber).isEqualTo(3)
+    assertThat(result.altEpisodeNumber).isEqualTo(4)
+    assertThat(
+      result.copy(
+        isWatched = false,
+        lastExportedAt = null,
+        lastWatchedAt = null,
+        firstAired = date,
+        hasAirTime = false,
+        altSeasonNumber = null,
+        altEpisodeNumber = null,
+      ),
+    ).isEqualTo(rebuilt)
+  }
+
+  @Test
+  fun `Should not give a replacement episode the alternative numbers of the one it replaced`() {
+    val old = db(1).copy(altSeasonNumber = 3, altEpisodeNumber = 4)
+    val replacement = db(2)
+
+    val result = replacement.carryingOverLocalState(old)
+
+    assertThat(result.altSeasonNumber).isNull()
+    assertThat(result.altEpisodeNumber).isNull()
   }
 
   @Test
@@ -157,6 +181,8 @@ class LocalEpisodeStateTest {
         "isWatched",
         "lastExportedAt",
         "lastWatchedAt",
+        "altSeasonNumber",
+        "altEpisodeNumber",
       )
   }
 }

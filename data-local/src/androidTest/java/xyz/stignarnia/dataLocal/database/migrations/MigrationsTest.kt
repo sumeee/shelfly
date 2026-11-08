@@ -214,7 +214,69 @@ class MigrationsTest {
   }
 
   @Test
-  fun migrationsRunAsAChainFrom43To46() {
+  fun migration46To47KeepsEveryEpisodeAndLeavesTheAlternativeNumbersEmpty() {
+    helper.createDatabase(TEST_DB, 46).use { db ->
+      db.insertShow(100)
+      db.insertSeason(id = 500, showId = 100, number = 1)
+      db.insertEpisode(id = 900, seasonId = 500, showId = 100, seasonNumber = 1, episodeNumber = 26)
+      db.insertEpisode(id = 901, seasonId = 500, showId = 100, seasonNumber = 1, episodeNumber = 27)
+      db.execSQL("UPDATE episodes SET is_watched = 1, last_watched_at = 5000, has_air_time = 1 WHERE id_tmdb = 900")
+    }
+
+    val db = helper.runMigrationsAndValidate(TEST_DB, 47, true, MIGRATION_46_47)
+
+    db
+      .query(
+        "SELECT id_tmdb, season_number, episode_number, is_watched, last_watched_at, has_air_time, alt_season_number, alt_episode_number " +
+          "FROM episodes ORDER BY id_tmdb",
+      ).use { cursor ->
+        assertThat(cursor.count).isEqualTo(2)
+        cursor.moveToFirst()
+        assertThat(listOf(cursor.getLong(0), cursor.getLong(1), cursor.getLong(2), cursor.getLong(3), cursor.getLong(4), cursor.getLong(5)))
+          .containsExactly(900L, 1L, 26L, 1L, 5000L, 1L)
+          .inOrder()
+        assertThat(cursor.isNull(6)).isTrue()
+        assertThat(cursor.isNull(7)).isTrue()
+        cursor.moveToNext()
+        assertThat(cursor.getLong(3)).isEqualTo(0)
+        assertThat(cursor.isNull(6)).isTrue()
+      }
+  }
+
+  @Test
+  fun migration46To47ReadsMigratedEpisodesUnderTheirStandardNumbersUntilAGroupingIsChosen() {
+    helper.createDatabase(TEST_DB, 46).use { db ->
+      db.insertShow(100)
+      db.insertSeason(id = 500, showId = 100, number = 1)
+      db.insertEpisode(id = 900, seasonId = 500, showId = 100, seasonNumber = 1, episodeNumber = 26)
+    }
+
+    val db = helper.runMigrationsAndValidate(TEST_DB, 47, true, MIGRATION_46_47)
+
+    assertThat(db.readEffectiveNumbers()).containsExactly("900|1|26")
+
+    db.execSQL("UPDATE episodes SET alt_season_number = 2, alt_episode_number = 1 WHERE id_tmdb = 900")
+    assertThat(db.readEffectiveNumbers()).containsExactly("900|1|26")
+
+    db.execSQL("INSERT INTO show_groupings (id_show_tmdb, status, selected_group_id, checked_at) VALUES (100, 'STANDARD', '', 1)")
+    assertThat(db.readEffectiveNumbers()).containsExactly("900|1|26")
+
+    db.execSQL("UPDATE show_groupings SET status = 'ALT', selected_group_id = 'abc' WHERE id_show_tmdb = 100")
+    assertThat(db.readEffectiveNumbers()).containsExactly("900|2|1")
+  }
+
+  private fun SupportSQLiteDatabase.readEffectiveNumbers(): List<String> {
+    val rows = mutableListOf<String>()
+    query("SELECT id_tmdb, eff_season, eff_episode FROM episodes_effective ORDER BY id_tmdb").use { cursor ->
+      while (cursor.moveToNext()) {
+        rows += "${cursor.getLong(0)}|${cursor.getInt(1)}|${cursor.getInt(2)}"
+      }
+    }
+    return rows
+  }
+
+  @Test
+  fun migrationsRunAsAChainFrom43To47() {
     helper.createDatabase(TEST_DB, 43).use { db ->
       db.insertShow(100)
       db.insertSeason(id = 500, showId = 100, number = 2)
@@ -222,7 +284,15 @@ class MigrationsTest {
     }
 
     val db =
-      helper.runMigrationsAndValidate(TEST_DB, 46, true, MIGRATION_43_44, MIGRATION_44_45, MIGRATION_45_46)
+      helper.runMigrationsAndValidate(
+        TEST_DB,
+        47,
+        true,
+        MIGRATION_43_44,
+        MIGRATION_44_45,
+        MIGRATION_45_46,
+        MIGRATION_46_47,
+      )
 
     assertThat(db.readRatings()).containsExactly("100|season|8|2|-1")
   }

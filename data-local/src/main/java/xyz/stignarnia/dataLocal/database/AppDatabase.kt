@@ -31,6 +31,7 @@ import xyz.stignarnia.dataLocal.database.dao.RelatedMoviesDao
 import xyz.stignarnia.dataLocal.database.dao.RelatedShowsDao
 import xyz.stignarnia.dataLocal.database.dao.SeasonsDao
 import xyz.stignarnia.dataLocal.database.dao.SettingsDao
+import xyz.stignarnia.dataLocal.database.dao.ShowGroupingsDao
 import xyz.stignarnia.dataLocal.database.dao.ShowImagesDao
 import xyz.stignarnia.dataLocal.database.dao.ShowRatingsDao
 import xyz.stignarnia.dataLocal.database.dao.ShowStreamingsDao
@@ -50,8 +51,10 @@ import xyz.stignarnia.dataLocal.database.model.CustomListItem
 import xyz.stignarnia.dataLocal.database.model.DiscoverMovie
 import xyz.stignarnia.dataLocal.database.model.DiscoverShow
 import xyz.stignarnia.dataLocal.database.model.Episode
+import xyz.stignarnia.dataLocal.database.model.EpisodeEffective
 import xyz.stignarnia.dataLocal.database.model.EpisodeTranslation
 import xyz.stignarnia.dataLocal.database.model.EpisodesSyncLog
+import xyz.stignarnia.dataLocal.database.model.GroupingSeason
 import xyz.stignarnia.dataLocal.database.model.Movie
 import xyz.stignarnia.dataLocal.database.model.MovieCollection
 import xyz.stignarnia.dataLocal.database.model.MovieCollectionItem
@@ -73,6 +76,7 @@ import xyz.stignarnia.dataLocal.database.model.RelatedShow
 import xyz.stignarnia.dataLocal.database.model.Season
 import xyz.stignarnia.dataLocal.database.model.Settings
 import xyz.stignarnia.dataLocal.database.model.Show
+import xyz.stignarnia.dataLocal.database.model.ShowGrouping
 import xyz.stignarnia.dataLocal.database.model.ShowImage
 import xyz.stignarnia.dataLocal.database.model.ShowRatings
 import xyz.stignarnia.dataLocal.database.model.ShowStreaming
@@ -127,6 +131,11 @@ import xyz.stignarnia.dataLocal.database.model.WatchlistShow
     MovieStreaming::class,
     MovieCollection::class,
     MovieCollectionItem::class,
+    ShowGrouping::class,
+    GroupingSeason::class,
+  ],
+  views = [
+    EpisodeEffective::class,
   ],
   exportSchema = true,
 )
@@ -180,6 +189,8 @@ abstract class AppDatabase : RoomDatabase() {
   abstract fun episodesSyncLogDao(): EpisodesSyncLogDao
 
   abstract fun traktSyncLogDao(): TraktSyncLogDao
+
+  abstract fun showGroupingsDao(): ShowGroupingsDao
 
   abstract fun translationsSyncLogDao(): TranslationsSyncLogDao
 

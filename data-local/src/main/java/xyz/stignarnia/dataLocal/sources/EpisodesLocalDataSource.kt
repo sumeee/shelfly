@@ -2,6 +2,8 @@
 package xyz.stignarnia.dataLocal.sources
 
 import xyz.stignarnia.dataLocal.database.model.Episode
+import xyz.stignarnia.dataLocal.database.model.EpisodeAltNumbers
+import xyz.stignarnia.dataLocal.database.model.EpisodeEffective
 
 interface EpisodesLocalDataSource {
   suspend fun upsert(episodes: List<Episode>)
@@ -26,6 +28,24 @@ interface EpisodesLocalDataSource {
    * The reverse of [setWatched]: clears the watched flag, the watch time and the export time.
    */
   suspend fun setUnwatched(episodesIds: List<Long>)
+
+  /**
+   * Stores alternative numbers on existing episodes and nothing else.
+   * An id with no row is ignored.
+   */
+  suspend fun updateAltNumbers(items: List<EpisodeAltNumbers>)
+
+  /**
+   * Forgets every alternative number of a show, for when it goes back to the standard numbering.
+   */
+  suspend fun clearAltNumbers(showTmdbId: Long)
+
+  /**
+   * How many of a show's episodes have no alternative number, which is how a refresh finds episodes TMDB added after the grouping was read.
+   */
+  suspend fun countWithoutAltNumbers(showTmdbId: Long): Int
+
+  suspend fun getEffectiveNumbers(showTmdbId: Long): List<EpisodeEffective>
 
   suspend fun isEpisodeWatched(
     showTmdbId: Long,

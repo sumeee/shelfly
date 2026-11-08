@@ -34,6 +34,7 @@ import xyz.stignarnia.dataLocal.sources.RelatedMoviesLocalDataSource
 import xyz.stignarnia.dataLocal.sources.RelatedShowsLocalDataSource
 import xyz.stignarnia.dataLocal.sources.SeasonsLocalDataSource
 import xyz.stignarnia.dataLocal.sources.SettingsLocalDataSource
+import xyz.stignarnia.dataLocal.sources.ShowGroupingsLocalDataSource
 import xyz.stignarnia.dataLocal.sources.ShowImagesLocalDataSource
 import xyz.stignarnia.dataLocal.sources.ShowRatingsLocalDataSource
 import xyz.stignarnia.dataLocal.sources.ShowStreamingsLocalDataSource
@@ -96,6 +97,10 @@ class SourcesModule {
   @Provides
   @Singleton
   internal fun providesTraktSyncLog(database: AppDatabase): TraktSyncLogLocalDataSource = database.traktSyncLogDao()
+
+  @Provides
+  @Singleton
+  internal fun providesShowGroupings(database: AppDatabase): ShowGroupingsLocalDataSource = database.showGroupingsDao()
 
   @Provides
   @Singleton

@@ -23,6 +23,7 @@ import java.time.ZonedDateTime
   indices = [
     Index("id_season"),
     Index("id_show_tmdb"),
+    Index("id_show_tmdb", "alt_season_number", "alt_episode_number"),
   ],
 )
 @TypeConverters(DateConverter::class)
@@ -47,4 +48,9 @@ data class Episode(
   @ColumnInfo(name = "last_watched_at") val lastWatchedAt: ZonedDateTime?,
   // Whether first_aired carries a real time of day from Trakt, rather than the bare date TMDB provides.
   @ColumnInfo(name = "has_air_time", defaultValue = "0") val hasAirTime: Boolean = false,
+  // The season and episode number in the show's alternative grouping.
+  // Null when the show has none, or when its chosen group does not list this episode.
+  // season_number and episode_number stay the standard TMDB numbers either way, and are the only ones that sync and backups use.
+  @ColumnInfo(name = "alt_season_number") val altSeasonNumber: Int? = null,
+  @ColumnInfo(name = "alt_episode_number") val altEpisodeNumber: Int? = null,
 )

@@ -4,7 +4,7 @@ import androidx.room.migration.Migration
 import androidx.sqlite.SQLiteConnection
 import androidx.sqlite.execSQL
 
-const val DATABASE_VERSION = 46
+const val DATABASE_VERSION = 47
 const val DATABASE_NAME = "SHELFLY_DB"
 
 /**
@@ -118,6 +118,41 @@ val MIGRATION_45_46 =
       connection.execSQL("ALTER TABLE `episodes` ADD COLUMN `has_air_time` INTEGER NOT NULL DEFAULT 0")
       connection.execSQL(
         "CREATE TABLE IF NOT EXISTS `sync_trakt_log` (`id_show_tmdb` INTEGER NOT NULL, `id_trakt` INTEGER, `synced_at` INTEGER NOT NULL, PRIMARY KEY(`id_show_tmdb`))",
+      )
+    }
+  }
+
+/**
+ * Adds the storage for alternative season groupings.
+ *
+ * Purely additive, so every episode keeps its standard numbers and its watch state, and starts with no alternative numbers.
+ * A show with no row in `show_groupings` has never been looked at and reads exactly as it did before.
+ *
+ * The view is what the progress queries will read the numbers through.
+ * Its SQL has to match what Room generates character for character, because Room compares it against the schema when the database opens.
+ */
+val MIGRATION_46_47 =
+  object : Migration(46, 47) {
+    override fun migrate(connection: SQLiteConnection) {
+      connection.execSQL("ALTER TABLE `episodes` ADD COLUMN `alt_season_number` INTEGER")
+      connection.execSQL("ALTER TABLE `episodes` ADD COLUMN `alt_episode_number` INTEGER")
+      connection.execSQL(
+        "CREATE INDEX IF NOT EXISTS `index_episodes_id_show_tmdb_alt_season_number_alt_episode_number` " +
+          "ON `episodes` (`id_show_tmdb`, `alt_season_number`, `alt_episode_number`)",
+      )
+      connection.execSQL(
+        "CREATE TABLE IF NOT EXISTS `show_groupings` (`id_show_tmdb` INTEGER NOT NULL, `status` TEXT NOT NULL, " +
+          "`selected_group_id` TEXT NOT NULL DEFAULT '', `checked_at` INTEGER NOT NULL, PRIMARY KEY(`id_show_tmdb`))",
+      )
+      connection.execSQL(
+        "CREATE TABLE IF NOT EXISTS `grouping_seasons` (`id_show_tmdb` INTEGER NOT NULL, `alt_season_number` INTEGER NOT NULL, " +
+          "`title` TEXT NOT NULL DEFAULT '', PRIMARY KEY(`id_show_tmdb`, `alt_season_number`))",
+      )
+      connection.execSQL(
+        "CREATE VIEW `episodes_effective` AS SELECT e.id_tmdb AS id_tmdb, e.id_show_tmdb AS id_show_tmdb, " +
+          "CASE WHEN g.status = 'ALT' THEN e.alt_season_number ELSE e.season_number END AS eff_season, " +
+          "CASE WHEN g.status = 'ALT' THEN e.alt_episode_number ELSE e.episode_number END AS eff_episode " +
+          "FROM episodes e LEFT JOIN show_groupings g ON g.id_show_tmdb = e.id_show_tmdb",
       )
     }
   }

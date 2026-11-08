@@ -28,14 +28,19 @@ internal class LocalEpisodeMatcher(
  * A rebuild from TMDB replaces the whole row, so a column that TMDB does not provide is lost unless it is copied here.
  * Every such column belongs in this function, and `LocalEpisodeStateTest` fails when a column is added to the entity without being decided on.
  *
- * An air time is the one conditional case: Trakt supplies it on its own schedule, so it survives only while TMDB offers no time of day of its own.
+ * Two cases are conditional.
+ * An air time is supplied by Trakt on its own schedule, so it survives only while TMDB offers no time of day of its own.
+ * Alternative numbers describe one specific episode, so they are kept only when [local] is that same episode - a row found by position is a replacement under a new id, and its numbers would belong to the old one.
  */
 internal fun EpisodeDb.carryingOverLocalState(local: EpisodeDb?): EpisodeDb {
   if (local == null) {
     return this
   }
   val keepsAirTime = local.hasAirTime && !hasAirTime
+  val isSameEpisode = local.idTmdb == idTmdb
   return copy(
+    altSeasonNumber = if (isSameEpisode) local.altSeasonNumber else null,
+    altEpisodeNumber = if (isSameEpisode) local.altEpisodeNumber else null,
     isWatched = local.isWatched,
     lastExportedAt = local.lastExportedAt,
     lastWatchedAt = local.lastWatchedAt,
