@@ -15,9 +15,10 @@ class SeasonMapper
     private val idsMapper: IdsMapper,
     private val episodeMapper: EpisodeMapper,
   ) {
-    fun fromNetwork(season: SeasonNetwork) =
-      Season(
-        idsMapper.fromNetwork(season.ids),
+    fun fromNetwork(season: SeasonNetwork): Season {
+      val ids = idsMapper.fromNetwork(season.ids)
+      return Season(
+        ids,
         season.number ?: -1,
         season.episode_count ?: -1,
         season.aired_episodes ?: -1,
@@ -25,8 +26,9 @@ class SeasonMapper
         if (season.first_aired.isNullOrBlank()) null else ZonedDateTime.parse(season.first_aired),
         season.overview ?: "",
         season.rating ?: -1F,
-        season.episodes?.map { episodeMapper.fromNetwork(it) } ?: emptyList(),
+        season.episodes?.map { episodeMapper.fromNetwork(it).copy(seasonId = ids.tmdb) } ?: emptyList(),
       )
+    }
 
     fun toNetwork(season: Season) =
       SeasonNetwork(

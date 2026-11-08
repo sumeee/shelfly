@@ -59,11 +59,13 @@ class EpisodeMapper
     ): EpisodeDb =
       EpisodeDb(
         idTmdb = episode.ids.tmdb.id,
-        idSeason = season.ids.tmdb.id,
+        // The episode knows its own standard season.
+        // [season] is only the fallback, because it may be a season of the alternative grouping, which is not a row of the seasons table and would overwrite the standard numbers.
+        idSeason = episode.seasonId.id.takeIf { it >= 0 } ?: season.ids.tmdb.id,
         idShowTmdb = showId.id,
         idShowTvdb = episode.ids.tvdb.id,
         idShowImdb = episode.ids.imdb.id,
-        seasonNumber = season.number,
+        seasonNumber = episode.season.takeIf { it >= 0 } ?: season.number,
         episodeNumber = episode.number,
         episodeNumberAbs = episode.numberAbs,
         episodeOverview = episode.overview,
@@ -77,6 +79,8 @@ class EpisodeMapper
         lastExportedAt = lastExportedAt,
         lastWatchedAt = lastWatchedAt,
         hasAirTime = episode.hasAirTime,
+        altSeasonNumber = episode.altSeason,
+        altEpisodeNumber = episode.altNumber,
       )
 
     fun fromDatabase(episodeDb: EpisodeDb) =
@@ -99,5 +103,8 @@ class EpisodeMapper
         votes = episodeDb.votesCount,
         lastWatchedAt = episodeDb.lastWatchedAt,
         hasAirTime = episodeDb.hasAirTime,
+        seasonId = IdTmdb(episodeDb.idSeason),
+        altSeason = episodeDb.altSeasonNumber,
+        altNumber = episodeDb.altEpisodeNumber,
       )
   }

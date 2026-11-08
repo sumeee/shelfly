@@ -1,0 +1,106 @@
+package xyz.stignarnia.repository.shows
+
+import xyz.stignarnia.common.extensions.nowUtcMillis
+import xyz.stignarnia.dataLocal.LocalDataSource
+import xyz.stignarnia.dataLocal.database.model.EpisodeAltNumbers
+import xyz.stignarnia.dataLocal.database.model.GroupingSeason
+import xyz.stignarnia.dataLocal.database.model.ShowGrouping
+import xyz.stignarnia.dataLocal.utilities.TransactionsProvider
+import xyz.stignarnia.uiModel.EpisodeGrouping
+import xyz.stignarnia.uiModel.IdTmdb
+import xyz.stignarnia.uiModel.ShowGroupingState
+import javax.inject.Inject
+import javax.inject.Singleton
+
+/**
+ * Stores which numbering each show is read in.
+ *
+ * It only stores: where a grouping comes from, and which of a show's groups to use, is decided elsewhere.
+ * Every write that changes the numbers is one transaction, so a reader sees the numbers and the status agree.
+ */
+@Singleton
+class ShowGroupingsRepository
+  @Inject
+  constructor(
+    private val localSource: LocalDataSource,
+    private val transactions: TransactionsProvider,
+  ) {
+    /**
+     * Null when the show has never been looked at.
+     */
+    suspend fun load(showId: IdTmdb): ShowGroupingState? = localSource.showGroupings.getByShow(showId.id)?.toState()
+
+    suspend fun loadSeasonTitles(showId: IdTmdb): Map<Int, String> =
+      localSource.showGroupings.getSeasons(showId.id).associate { it.altSeasonNumber to it.title }
+
+    /**
+     * Whether the show reads in its alternative numbering but has episodes that numbering does not cover, which is what TMDB adding an episode looks like after the grouping was read.
+     * Such an episode is left out of progress until the grouping is read again.
+     */
+    suspend fun hasEpisodesToRegroup(showId: IdTmdb): Boolean {
+      val state = load(showId) ?: return false
+      return state.usesAlternative && localSource.episodes.countWithoutAltNumbers(showId.id) > 0
+    }
+
+    /**
+     * Makes [grouping] the numbering the show is read in.
+     *
+     * Numbers from an earlier grouping are cleared first, so an episode the new group does not list ends up with none rather than with a stale one.
+     * An episode of the grouping that is not stored is ignored: its numbers arrive with the episode.
+     */
+    suspend fun saveAlternative(
+      showId: IdTmdb,
+      grouping: EpisodeGrouping,
+    ) {
+      val numbers =
+        grouping.seasons.flatMap { season ->
+          season.episodes.map { EpisodeAltNumbers(it.episodeTmdbId, season.number, it.number) }
+        }
+      val titles = grouping.seasons.map { GroupingSeason(showId.id, it.number, it.title) }
+
+      transactions.withTransaction {
+        localSource.episodes.clearAltNumbers(showId.id)
+        localSource.episodes.updateAltNumbers(numbers)
+        localSource.showGroupings.replaceSeasons(showId.id, titles)
+        localSource.showGroupings.upsert(
+          ShowGrouping(showId.id, ShowGrouping.STATUS_ALT, grouping.groupId, nowUtcMillis()),
+        )
+      }
+    }
+
+    /**
+     * Records that the show has no grouping to use and goes back to the standard numbering.
+     */
+    suspend fun saveStandard(showId: IdTmdb) {
+      transactions.withTransaction {
+        localSource.episodes.clearAltNumbers(showId.id)
+        localSource.showGroupings.replaceSeasons(showId.id, emptyList())
+        localSource.showGroupings.upsert(
+          ShowGrouping(showId.id, ShowGrouping.STATUS_STANDARD, "", nowUtcMillis()),
+        )
+      }
+    }
+
+    /**
+     * Records that looking for a grouping failed, so it can be tried again.
+     * An earlier definitive answer is kept: one failed attempt is no reason to drop a numbering the show was already read in.
+     */
+    suspend fun saveFailed(showId: IdTmdb) {
+      transactions.withTransaction {
+        val existing = localSource.showGroupings.getByShow(showId.id)
+        if (existing == null || existing.status == ShowGrouping.STATUS_FAILED || existing.status == ShowGrouping.STATUS_NOT_CHECKED) {
+          localSource.showGroupings.upsert(
+            ShowGrouping(showId.id, ShowGrouping.STATUS_FAILED, existing?.selectedGroupId.orEmpty(), nowUtcMillis()),
+          )
+        }
+      }
+    }
+
+    private fun ShowGrouping.toState() =
+      ShowGroupingState(
+        showId = IdTmdb(idTmdb),
+        status = ShowGroupingState.Status.valueOf(status),
+        groupId = selectedGroupId,
+        checkedAt = checkedAt,
+      )
+  }

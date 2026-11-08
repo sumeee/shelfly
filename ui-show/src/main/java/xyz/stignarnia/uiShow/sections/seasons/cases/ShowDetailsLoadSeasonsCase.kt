@@ -61,7 +61,7 @@ class ShowDetailsLoadSeasonsCase
             episodesManager.invalidateSeasons(show, remoteSeasons)
           }
 
-          val seasonsItems = mapToSeasonItems(episodesManager.withStoredAirTimes(show.tmdbId, remoteSeasons), show)
+          val seasonsItems = mapToSeasonItems(episodesManager.withStoredData(show.tmdbId, remoteSeasons), show)
           SeasonsBundle(seasonsItems, isLocal = false)
         } catch (error: Throwable) {
           loadLocalSeasons(show, showSpecialSeasons)

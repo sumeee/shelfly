@@ -1,0 +1,178 @@
+package xyz.stignarnia.repository
+
+import com.google.common.truth.Truth.assertThat
+import io.mockk.coEvery
+import io.mockk.coVerify
+import io.mockk.every
+import io.mockk.impl.annotations.RelaxedMockK
+import kotlinx.coroutines.runBlocking
+import org.junit.Before
+import org.junit.Test
+import xyz.stignarnia.dataLocal.sources.EpisodesLocalDataSource
+import xyz.stignarnia.dataLocal.sources.EpisodesSyncLogLocalDataSource
+import xyz.stignarnia.dataLocal.sources.SeasonsLocalDataSource
+import xyz.stignarnia.repository.common.BaseMockTest
+import xyz.stignarnia.repository.shows.MyShowsRepository
+import xyz.stignarnia.repository.shows.ShowsRepository
+import xyz.stignarnia.repository.trakt.TraktAirTimesProvider
+import xyz.stignarnia.uiModel.Episode
+import xyz.stignarnia.uiModel.EpisodeBundle
+import xyz.stignarnia.uiModel.IdTmdb
+import xyz.stignarnia.uiModel.Ids
+import xyz.stignarnia.uiModel.Season
+import xyz.stignarnia.uiModel.Show
+import xyz.stignarnia.dataLocal.database.model.Episode as EpisodeDb
+import xyz.stignarnia.dataLocal.database.model.Season as SeasonDb
+
+class EpisodesManagerTest : BaseMockTest() {
+  @RelaxedMockK lateinit var showsRepository: ShowsRepository
+
+  @RelaxedMockK lateinit var myShows: MyShowsRepository
+
+  @RelaxedMockK lateinit var episodesSource: EpisodesLocalDataSource
+
+  @RelaxedMockK lateinit var seasonsSource: SeasonsLocalDataSource
+
+  @RelaxedMockK lateinit var syncLogSource: EpisodesSyncLogLocalDataSource
+
+  @RelaxedMockK lateinit var traktAirTimes: TraktAirTimesProvider
+
+  private lateinit var manager: EpisodesManager
+
+  private val show = Show.EMPTY.copy(ids = Ids.EMPTY.copy(tmdb = IdTmdb(100)))
+
+  @Before
+  override fun setUp() {
+    super.setUp()
+    every { showsRepository.myShows } returns myShows
+    coEvery { traktAirTimes.load(any()) } returns null
+    manager = EpisodesManager(showsRepository, episodesSource, seasonsSource, syncLogSource, transactions, mappers, traktAirTimes)
+  }
+
+  private fun episodeDb(
+    id: Long,
+    isWatched: Boolean = false,
+  ) = EpisodeDb(
+    idTmdb = id,
+    idSeason = 500,
+    idShowTmdb = 100,
+    idShowTvdb = -1,
+    idShowImdb = "",
+    seasonNumber = 1,
+    episodeNumber = id.toInt(),
+    episodeNumberAbs = null,
+    episodeOverview = "",
+    title = "",
+    firstAired = null,
+    commentsCount = 0,
+    rating = 0F,
+    runtime = 0,
+    votesCount = 0,
+    isWatched = isWatched,
+    lastExportedAt = null,
+    lastWatchedAt = null,
+  )
+
+  private fun seasonDb(episodesCount: Int) =
+    SeasonDb(
+      idTmdb = 500,
+      idShowTmdb = 100,
+      seasonNumber = 1,
+      seasonTitle = "",
+      seasonOverview = "",
+      seasonFirstAired = null,
+      episodesCount = episodesCount,
+      episodesAiredCount = episodesCount,
+      rating = null,
+      isWatched = false,
+    )
+
+  // An episode of standard season 500, shown inside season 2 of an alternative grouping.
+  private val altEpisode =
+    Episode.EMPTY.copy(
+      ids = Ids.EMPTY.copy(tmdb = IdTmdb(2)),
+      season = 1,
+      number = 2,
+      seasonId = IdTmdb(500),
+      altSeason = 2,
+      altNumber = 1,
+    )
+
+  private val altSeason = Season.EMPTY.copy(ids = Ids.EMPTY, number = 2, episodeCount = 5, episodes = listOf(altEpisode))
+
+  @Test
+  fun `Should flag the standard season of an episode watched from an alternative season`() {
+    runBlocking {
+      coEvery { episodesSource.getById(100, 2) } returns episodeDb(2)
+      coEvery { episodesSource.getAllForSeason(500) } returns listOf(episodeDb(1, isWatched = true), episodeDb(2, isWatched = true))
+      coEvery { seasonsSource.getById(500) } returns seasonDb(episodesCount = 2)
+
+      manager.setEpisodeWatched(EpisodeBundle(altEpisode, altSeason, show), customDate = null)
+
+      coVerify { episodesSource.setWatched(listOf(2), any()) }
+      coVerify(exactly = 1) { seasonsSource.update(listOf(seasonDb(2).copy(isWatched = true))) }
+      // The alternative season is not a row, so nothing may be written under its number.
+      coVerify(exactly = 0) { seasonsSource.upsert(any()) }
+    }
+  }
+
+  @Test
+  fun `Should leave the standard season unfinished while an episode of it is unwatched`() {
+    runBlocking {
+      coEvery { episodesSource.getById(100, 2) } returns episodeDb(2)
+      coEvery { episodesSource.getAllForSeason(500) } returns listOf(episodeDb(1), episodeDb(2, isWatched = true))
+      coEvery { seasonsSource.getById(500) } returns seasonDb(episodesCount = 2)
+
+      manager.setEpisodeWatched(EpisodeBundle(altEpisode, altSeason, show), customDate = null)
+
+      coVerify { seasonsSource.update(listOf(seasonDb(2).copy(isWatched = false))) }
+    }
+  }
+
+  @Test
+  fun `Should keep rewriting the season it is shown in when that is the standard one`() {
+    runBlocking {
+      val standardSeason = Season.EMPTY.copy(ids = Ids.EMPTY.copy(tmdb = IdTmdb(500)), number = 1, episodeCount = 2, title = "Fresh")
+      val episode = altEpisode.copy(altSeason = null, altNumber = null)
+      coEvery { episodesSource.getById(100, 2) } returns episodeDb(2)
+      coEvery { episodesSource.getAllForSeason(500) } returns listOf(episodeDb(1, isWatched = true), episodeDb(2, isWatched = true))
+      coEvery { seasonsSource.getById(500) } returns seasonDb(episodesCount = 2)
+
+      manager.setEpisodeWatched(EpisodeBundle(episode, standardSeason, show), customDate = null)
+
+      coVerify { seasonsSource.update(match { it.single().seasonTitle == "Fresh" && it.single().isWatched }) }
+    }
+  }
+
+  @Test
+  fun `Should lay the stored alternative numbers and standard season over fetched episodes`() {
+    runBlocking {
+      val fetched = Episode.EMPTY.copy(ids = Ids.EMPTY.copy(tmdb = IdTmdb(2)), season = 1, number = 2)
+      val untouched = Episode.EMPTY.copy(ids = Ids.EMPTY.copy(tmdb = IdTmdb(3)), season = 1, number = 3)
+      val season = Season.EMPTY.copy(episodes = listOf(fetched, untouched))
+      coEvery { episodesSource.getAllByShowId(100) } returns listOf(episodeDb(2).copy(altSeasonNumber = 2, altEpisodeNumber = 1))
+
+      val result = manager.withStoredData(100, listOf(season)).single().episodes
+
+      assertThat(result[0].altSeason).isEqualTo(2)
+      assertThat(result[0].altNumber).isEqualTo(1)
+      assertThat(result[0].seasonId).isEqualTo(IdTmdb(500))
+      // The standard numbers are the fetched ones, whatever the overlay says.
+      assertThat(result[0].season).isEqualTo(1)
+      assertThat(result[0].number).isEqualTo(2)
+      assertThat(result[1]).isEqualTo(untouched)
+    }
+  }
+
+  @Test
+  fun `Should still look up air times on Trakt when only alternative numbers are stored`() {
+    runBlocking {
+      val fetched = Episode.EMPTY.copy(ids = Ids.EMPTY.copy(tmdb = IdTmdb(2)), season = 1, number = 2)
+      coEvery { episodesSource.getAllByShowId(100) } returns listOf(episodeDb(2).copy(altSeasonNumber = 2, altEpisodeNumber = 1))
+
+      manager.withStoredData(100, listOf(Season.EMPTY.copy(episodes = listOf(fetched))))
+
+      coVerify { traktAirTimes.load(100) }
+    }
+  }
+}

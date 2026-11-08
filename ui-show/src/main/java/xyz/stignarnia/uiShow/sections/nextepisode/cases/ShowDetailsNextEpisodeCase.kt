@@ -22,6 +22,6 @@ class ShowDetailsNextEpisodeCase
     suspend fun loadNextEpisode(tmdbId: IdTmdb): Episode? =
       withContext(dispatchers.IO) {
         val episode = remoteSource.tmdb.fetchNextEpisode(tmdbId.id) ?: return@withContext null
-        return@withContext episodesManager.withStoredAirTime(tmdbId.id, mappers.episode.fromNetwork(episode))
+        return@withContext episodesManager.withStoredData(tmdbId.id, mappers.episode.fromNetwork(episode))
       }
   }

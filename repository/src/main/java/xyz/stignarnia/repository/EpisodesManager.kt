@@ -139,8 +139,9 @@ class EpisodesManager
 
         val dbSeason = mappers.season.toDatabase(season, show.ids.tmdb, false)
 
-        val localSeason = seasonsLocalSource.getById(season.ids.tmdb.id)
-        if (localSeason == null) {
+        // A season of the alternative grouping has no row to create, and the standard one it maps onto is already stored.
+        val standardSeasonId = standardSeasonIdOf(episode, season)
+        if (season.ids.tmdb.id == standardSeasonId && seasonsLocalSource.getById(standardSeasonId) == null) {
           seasonsLocalSource.upsert(listOf(dbSeason))
         }
 
@@ -151,7 +152,7 @@ class EpisodesManager
           episodesLocalSource.upsert(listOf(mappers.episode.toDatabase(episode, season, show.ids.tmdb, true, null, date)))
         }
         showsRepository.myShows.updateWatchedAt(show.tmdbId, date.toMillis())
-        onEpisodeSet(season, show)
+        onEpisodeSet(episode, season, show)
       }
     }
 
@@ -176,7 +177,7 @@ class EpisodesManager
           }
         }
 
-        onEpisodeSet(season, show)
+        onEpisodeSet(episode, season, show)
       }
     }
 
@@ -203,44 +204,64 @@ class EpisodesManager
     }
 
     /**
-     * Seasons and episodes fetched from TMDB only know the air date.
-     * This puts back the air times Trakt supplied, which live in the database, so a screen showing fresh TMDB data prints the same time as one showing stored data.
+     * Seasons and episodes fetched from TMDB only know the air date and the standard numbers.
+     * This puts back what the database holds on top of that, so a screen showing fresh TMDB data agrees with one showing stored data.
+     *
+     * The air times Trakt supplied replace the bare dates.
      * A show without stored times, such as one the user does not follow, is looked up on Trakt instead.
+     *
+     * The alternative grouping numbers are laid over by TMDB episode id.
+     * Which numbering a show is read in is its grouping's status, not whether these are set.
      */
-    suspend fun withStoredAirTimes(
+    suspend fun withStoredData(
       showTmdbId: Long,
       seasons: List<Season>,
     ): List<Season> {
-      val stored = storedAirTimes(showTmdbId)
-      if (stored.isEmpty()) {
-        return traktAirTimesProvider.load(showTmdbId)?.apply(seasons) ?: seasons
-      }
-      return seasons.map { season ->
-        season.copy(episodes = season.episodes.map { it.withAirTime(stored[it.ids.tmdb.id]) })
+      val stored = storedEpisodes(showTmdbId)
+      val timed = withAirTimes(showTmdbId, stored, seasons)
+      return timed.map { season ->
+        season.copy(episodes = season.episodes.map { it.withGroupingOf(stored[it.ids.tmdb.id]) })
       }
     }
 
-    suspend fun withStoredAirTime(
+    suspend fun withStoredData(
       showTmdbId: Long,
       episode: Episode,
     ): Episode {
-      val stored = storedAirTimes(showTmdbId)
-      if (stored.isEmpty()) {
-        return traktAirTimesProvider.load(showTmdbId)?.apply(episode) ?: episode
-      }
-      return episode.withAirTime(stored[episode.ids.tmdb.id])
+      val stored = storedEpisodes(showTmdbId)
+      val timed =
+        when {
+          stored.values.none { it.hasAirTime } -> traktAirTimesProvider.load(showTmdbId)?.apply(episode) ?: episode
+          else -> episode.withAirTimeOf(stored[episode.ids.tmdb.id])
+        }
+      return timed.withGroupingOf(stored[episode.ids.tmdb.id])
     }
 
-    private suspend fun storedAirTimes(showTmdbId: Long) =
-      episodesLocalSource
-        .getAllByShowId(showTmdbId)
-        .filter { it.hasAirTime }
-        .associateBy { it.idTmdb }
+    private suspend fun withAirTimes(
+      showTmdbId: Long,
+      stored: Map<Long, EpisodeDb>,
+      seasons: List<Season>,
+    ): List<Season> {
+      if (stored.values.none { it.hasAirTime }) {
+        return traktAirTimesProvider.load(showTmdbId)?.apply(seasons) ?: seasons
+      }
+      return seasons.map { season ->
+        season.copy(episodes = season.episodes.map { it.withAirTimeOf(stored[it.ids.tmdb.id]) })
+      }
+    }
 
-    private fun Episode.withAirTime(stored: EpisodeDb?) =
+    private suspend fun storedEpisodes(showTmdbId: Long) = episodesLocalSource.getAllByShowId(showTmdbId).associateBy { it.idTmdb }
+
+    private fun Episode.withAirTimeOf(stored: EpisodeDb?) =
+      when {
+        stored == null || !stored.hasAirTime -> this
+        else -> copy(firstAired = stored.firstAired, hasAirTime = true)
+      }
+
+    private fun Episode.withGroupingOf(stored: EpisodeDb?) =
       when (stored) {
         null -> this
-        else -> copy(firstAired = stored.firstAired, hasAirTime = true)
+        else -> copy(seasonId = IdTmdb(stored.idSeason), altSeason = stored.altSeasonNumber, altNumber = stored.altEpisodeNumber)
       }
 
     suspend fun invalidateSeasons(
@@ -307,13 +328,30 @@ class EpisodesManager
       }
     }
 
+    /**
+     * The standard season's watched flag follows its episodes, whichever numbering the screen groups them by.
+     * Backups and sync read this flag by standard season number, so it cannot be left to whatever season object the screen holds.
+     */
     private suspend fun onEpisodeSet(
+      episode: Episode,
       season: Season,
       show: Show,
     ) {
-      val localEpisodes = episodesLocalSource.getAllForSeason(season.ids.tmdb.id)
-      val isWatched = localEpisodes.count { it.isWatched } == season.episodeCount
-      val dbSeason = mappers.season.toDatabase(season, show.ids.tmdb, isWatched)
-      seasonsLocalSource.update(listOf(dbSeason))
+      val standardSeasonId = standardSeasonIdOf(episode, season)
+      val watchedCount = episodesLocalSource.getAllForSeason(standardSeasonId).count { it.isWatched }
+
+      if (season.ids.tmdb.id == standardSeasonId) {
+        val dbSeason = mappers.season.toDatabase(season, show.ids.tmdb, watchedCount == season.episodeCount)
+        seasonsLocalSource.update(listOf(dbSeason))
+        return
+      }
+
+      val stored = seasonsLocalSource.getById(standardSeasonId) ?: return
+      seasonsLocalSource.update(listOf(stored.copy(isWatched = watchedCount == stored.episodesCount)))
     }
+
+    private fun standardSeasonIdOf(
+      episode: Episode,
+      season: Season,
+    ) = episode.seasonId.id.takeIf { it >= 0 } ?: season.ids.tmdb.id
   }
