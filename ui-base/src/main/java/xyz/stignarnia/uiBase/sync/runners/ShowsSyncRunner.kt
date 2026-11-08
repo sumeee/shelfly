@@ -9,6 +9,7 @@ import xyz.stignarnia.dataLocal.database.model.EpisodesSyncLog
 import xyz.stignarnia.dataRemote.RemoteDataSource
 import xyz.stignarnia.repository.EpisodesManager
 import xyz.stignarnia.repository.mappers.Mappers
+import xyz.stignarnia.repository.shows.ShowGroupingsSync
 import xyz.stignarnia.repository.shows.ShowsRepository
 import xyz.stignarnia.uiModel.ShowStatus.CANCELED
 import xyz.stignarnia.uiModel.ShowStatus.ENDED
@@ -28,6 +29,7 @@ class ShowsSyncRunner
     private val mappers: Mappers,
     private val episodesManager: EpisodesManager,
     private val showsRepository: ShowsRepository,
+    private val groupingsSync: ShowGroupingsSync,
     private val traktAirTimesSyncRunner: TraktAirTimesSyncRunner,
   ) {
     companion object {
@@ -36,9 +38,18 @@ class ShowsSyncRunner
 
     suspend fun run(): Int {
       val syncCount = syncShows()
-      // Runs after the episodes are in place, and for followed shows that have ended too.
+      // Both run after the episodes are in place, and for followed shows that have ended too.
+      // The groupings go first: they attach to the standard episodes only, and Trakt matches the standard numbers and TMDB ids either way.
+      syncGroupings()
       traktAirTimesSyncRunner.run()
       return syncCount
+    }
+
+    private suspend fun syncGroupings() {
+      showsRepository.myShows.loadAll().forEach { show ->
+        groupingsSync.refresh(show.ids.tmdb)
+        delay(DELAY_MS)
+      }
     }
 
     private suspend fun syncShows(): Int {

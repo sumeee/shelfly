@@ -34,12 +34,14 @@ class ShowGroupingsRepository
       localSource.showGroupings.getSeasons(showId.id).associate { it.altSeasonNumber to it.title }
 
     /**
-     * Whether the show reads in its alternative numbering but has episodes that numbering does not cover, which is what TMDB adding an episode looks like after the grouping was read.
+     * Whether the show reads in its alternative numbering but has a different number of episodes than when the grouping was read, which is what TMDB adding an episode looks like.
      * Such an episode is left out of progress until the grouping is read again.
+     *
+     * The count is compared rather than the episodes without alternative numbers, because a group does not have to list every episode.
      */
     suspend fun hasEpisodesToRegroup(showId: IdTmdb): Boolean {
-      val state = load(showId) ?: return false
-      return state.usesAlternative && localSource.episodes.countWithoutAltNumbers(showId.id) > 0
+      val stored = localSource.showGroupings.getByShow(showId.id) ?: return false
+      return stored.status == ShowGrouping.STATUS_ALT && stored.episodesCount != localSource.episodes.countForShow(showId.id)
     }
 
     /**
@@ -63,7 +65,13 @@ class ShowGroupingsRepository
         localSource.episodes.updateAltNumbers(numbers)
         localSource.showGroupings.replaceSeasons(showId.id, titles)
         localSource.showGroupings.upsert(
-          ShowGrouping(showId.id, ShowGrouping.STATUS_ALT, grouping.groupId, nowUtcMillis()),
+          ShowGrouping(
+            idTmdb = showId.id,
+            status = ShowGrouping.STATUS_ALT,
+            selectedGroupId = grouping.groupId,
+            checkedAt = nowUtcMillis(),
+            episodesCount = localSource.episodes.countForShow(showId.id),
+          ),
         )
       }
     }

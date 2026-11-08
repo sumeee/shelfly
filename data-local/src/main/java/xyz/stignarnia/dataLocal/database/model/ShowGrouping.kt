@@ -21,6 +21,9 @@ data class ShowGrouping(
   @ColumnInfo(name = "status") val status: String,
   @ColumnInfo(name = "selected_group_id", defaultValue = "") val selectedGroupId: String,
   @ColumnInfo(name = "checked_at") val checkedAt: Long,
+  // How many episodes the show had stored when its grouping was read.
+  // A group never lists every episode, so the episodes without alternative numbers cannot tell a new episode from one the group leaves out; a different count can.
+  @ColumnInfo(name = "episodes_count", defaultValue = "0") val episodesCount: Int = 0,
 ) {
   companion object {
     const val STATUS_NOT_CHECKED = "NOT_CHECKED"

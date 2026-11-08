@@ -145,10 +145,10 @@ class ShowGroupingsRepositoryTest : BaseMockTest() {
   }
 
   @Test
-  fun `Should ask for a regroup only when the alternative numbering has gaps`() {
+  fun `Should ask for a regroup only when the number of episodes changed since it was read`() {
     runBlocking {
-      coEvery { groupings.getByShow(100) } returns ShowGrouping(100, ShowGrouping.STATUS_ALT, "abc", 5)
-      coEvery { episodes.countWithoutAltNumbers(100) } returnsMany listOf(2, 0)
+      coEvery { groupings.getByShow(100) } returns ShowGrouping(100, ShowGrouping.STATUS_ALT, "abc", 5, episodesCount = 175)
+      coEvery { episodes.countForShow(100) } returnsMany listOf(176, 175)
 
       assertThat(repository.hasEpisodesToRegroup(show)).isTrue()
       assertThat(repository.hasEpisodesToRegroup(show)).isFalse()
@@ -158,10 +158,21 @@ class ShowGroupingsRepositoryTest : BaseMockTest() {
   @Test
   fun `Should not ask for a regroup under the standard numbering whatever the counts`() {
     runBlocking {
-      coEvery { groupings.getByShow(100) } returns ShowGrouping(100, ShowGrouping.STATUS_STANDARD, "", 5)
-      coEvery { episodes.countWithoutAltNumbers(100) } returns 40
+      coEvery { groupings.getByShow(100) } returns ShowGrouping(100, ShowGrouping.STATUS_STANDARD, "", 5, episodesCount = 0)
+      coEvery { episodes.countForShow(100) } returns 40
 
       assertThat(repository.hasEpisodesToRegroup(show)).isFalse()
+    }
+  }
+
+  @Test
+  fun `Should remember how many episodes the show had when the grouping was read`() {
+    runBlocking {
+      coEvery { episodes.countForShow(100) } returns 175
+
+      repository.saveAlternative(show, EpisodeGrouping("abc", listOf(EpisodeGrouping.Season(1, "S", listOf(EpisodeGrouping.Episode(10, 1))))))
+
+      coVerify { groupings.upsert(match { it.status == ShowGrouping.STATUS_ALT && it.episodesCount == 175 }) }
     }
   }
 }

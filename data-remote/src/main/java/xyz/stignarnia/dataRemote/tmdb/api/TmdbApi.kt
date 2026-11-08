@@ -4,6 +4,8 @@ import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
 import kotlinx.coroutines.coroutineScope
 import xyz.stignarnia.dataRemote.catalog.model.Episode
+import xyz.stignarnia.dataRemote.catalog.model.EpisodeGroup
+import xyz.stignarnia.dataRemote.catalog.model.EpisodeGroupSummary
 import xyz.stignarnia.dataRemote.catalog.model.Ids
 import xyz.stignarnia.dataRemote.catalog.model.Movie
 import xyz.stignarnia.dataRemote.catalog.model.MovieCollection
@@ -22,6 +24,8 @@ import xyz.stignarnia.dataRemote.tmdb.model.TmdbStreamingCountry
 import xyz.stignarnia.dataRemote.tmdb.model.TmdbTranslation
 import xyz.stignarnia.dataRemote.tmdb.model.TmdbWatchProvider
 import xyz.stignarnia.dataRemote.tmdb.toEpisode
+import xyz.stignarnia.dataRemote.tmdb.toEpisodeGroup
+import xyz.stignarnia.dataRemote.tmdb.toEpisodeGroupSummary
 import xyz.stignarnia.dataRemote.tmdb.toMovie
 import xyz.stignarnia.dataRemote.tmdb.toSeason
 import xyz.stignarnia.dataRemote.tmdb.toShow
@@ -164,6 +168,15 @@ internal class TmdbApi(
           async { service.fetchSeason(tmdbId, number).toSeason() }
         }.awaitAll()
     }
+
+  override suspend fun fetchEpisodeGroups(tmdbId: Long): List<EpisodeGroupSummary> =
+    service
+      .fetchEpisodeGroups(tmdbId)
+      .results
+      .orEmpty()
+      .mapNotNull { it.toEpisodeGroupSummary() }
+
+  override suspend fun fetchEpisodeGroup(groupId: String): EpisodeGroup? = service.fetchEpisodeGroup(groupId).toEpisodeGroup()
 
   // Trending and popular accept no filters, so an active genre or streaming filter routes the request through discover instead.
 

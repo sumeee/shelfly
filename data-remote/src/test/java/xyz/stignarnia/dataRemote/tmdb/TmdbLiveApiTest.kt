@@ -170,7 +170,31 @@ class TmdbLiveApiTest {
       assertThat(show?.ids?.tmdb).isEqualTo(BREAKING_BAD_TMDB_ID)
     }
 
+  @Test
+  fun `reads a real show's seasons group and finds its episodes among the standard ones`() =
+    runTest {
+      // Re:ZERO keeps its whole story in standard season 1 and splits it into seasons in a group named "Seasons".
+      val summaries = api.fetchEpisodeGroups(RE_ZERO_TMDB_ID)
+      val seasonsGroup = summaries.first { it.name == "Seasons" && it.episodeCount > 0 }
+
+      val group = api.fetchEpisodeGroup(seasonsGroup.id)!!
+      val standardIds =
+        api
+          .fetchSeasons(RE_ZERO_TMDB_ID)
+          .flatMap { it.episodes.orEmpty() }
+          .mapNotNull { it.ids?.tmdb }
+          .toSet()
+      val groupedIds = group.seasons.flatMap { season -> season.episodes.map { it.tmdbId } }
+
+      assertThat(group.seasons.size).isGreaterThan(1)
+      assertThat(group.seasons.map { it.order }).contains(1)
+      assertThat(groupedIds).isNotEmpty()
+      // The ids are the only thing tying the two together, so they have to be the same ids.
+      assertThat(groupedIds.count { it in standardIds }.toDouble() / groupedIds.size).isGreaterThan(0.95)
+    }
+
   companion object {
     private const val BREAKING_BAD_TMDB_ID = 1396L
+    private const val RE_ZERO_TMDB_ID = 65942L
   }
 }

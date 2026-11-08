@@ -181,7 +181,92 @@ class TmdbApiTest {
     return """{"page":$page,"total_pages":$totalPages,"total_results":99,"results":[$results]}"""
   }
 
+  @Test
+  fun `maps the episode groups of a show and drops entries without an id`() =
+    runTest {
+      server.enqueue(MockResponse().setBody(EPISODE_GROUPS_JSON))
+
+      val groups = api.fetchEpisodeGroups(65942)
+
+      assertThat(server.takeRequest().path).startsWith("/tv/65942/episode_groups")
+      assertThat(groups.map { it.name }).containsExactly("Story Arc", "Seasons", "Empty").inOrder()
+      val seasons = groups[1]
+      assertThat(seasons.id).isEqualTo("641eb9d6b234b9007ac67063")
+      assertThat(seasons.type).isEqualTo(6)
+      assertThat(seasons.episodeCount).isEqualTo(170)
+      assertThat(groups[2].episodeCount).isEqualTo(0)
+    }
+
+  @Test
+  fun `yields no groups for a show that has none`() =
+    runTest {
+      server.enqueue(MockResponse().setBody("""{"results": [], "id": 1}"""))
+
+      assertThat(api.fetchEpisodeGroups(1)).isEmpty()
+    }
+
+  @Test
+  fun `maps an episode group onto seasons keyed by order and episodes keyed by id`() =
+    runTest {
+      server.enqueue(MockResponse().setBody(EPISODE_GROUP_JSON))
+
+      val group = api.fetchEpisodeGroup("641eb9d6b234b9007ac67063")!!
+
+      assertThat(server.takeRequest().path).startsWith("/tv/episode_group/641eb9d6b234b9007ac67063")
+      assertThat(group.id).isEqualTo("641eb9d6b234b9007ac67063")
+      assertThat(group.seasons.map { it.order to it.name }).containsExactly(1 to "Season 1", 0 to "Specials").inOrder()
+      // The entry with no id or no order cannot be placed, so it is dropped rather than guessed at.
+      assertThat(group.seasons[0].episodes.map { it.tmdbId to it.order }).containsExactly(1001L to 0, 1002L to 1).inOrder()
+      assertThat(group.seasons[1].episodes.map { it.tmdbId }).containsExactly(2001L)
+    }
+
+  @Test
+  fun `ignores a group that cannot be identified`() =
+    runTest {
+      server.enqueue(MockResponse().setBody("""{"name": "Seasons", "groups": []}"""))
+
+      assertThat(api.fetchEpisodeGroup("x")).isNull()
+    }
+
   companion object {
+    private val EPISODE_GROUPS_JSON =
+      """
+      {
+        "id": 65942,
+        "results": [
+          {"id": "69ec40bc75c2e8fbcd17cb5f", "name": "Story Arc", "type": 5, "episode_count": 66, "group_count": 5, "description": ""},
+          {"id": "641eb9d6b234b9007ac67063", "name": "Seasons", "type": 6, "episode_count": 170, "group_count": 5, "description": ""},
+          {"id": "6a9add8948d8b9797da30a8a", "name": "Empty", "type": 6, "episode_count": 0, "group_count": 1},
+          {"name": "No id", "type": 6, "episode_count": 3, "group_count": 1}
+        ]
+      }
+      """.trimIndent()
+
+    private val EPISODE_GROUP_JSON =
+      """
+      {
+        "id": "641eb9d6b234b9007ac67063",
+        "name": "Seasons",
+        "type": 6,
+        "groups": [
+          {
+            "id": "a", "name": "Season 1", "order": 1,
+            "episodes": [
+              {"id": 1001, "order": 0, "season_number": 1, "episode_number": 1},
+              {"id": 1002, "order": 1, "season_number": 1, "episode_number": 2},
+              {"order": 2, "season_number": 1, "episode_number": 3},
+              {"id": 1004, "season_number": 1, "episode_number": 4}
+            ]
+          },
+          {
+            "id": "b", "name": "Specials", "order": 0,
+            "episodes": [{"id": 2001, "order": 0, "season_number": 0, "episode_number": 1}]
+          },
+          {"id": "c", "name": "Unordered", "episodes": [{"id": 3001, "order": 0}]}
+        ]
+      }
+      """.trimIndent()
+
     private val SHOW_JSON =
       """
       {

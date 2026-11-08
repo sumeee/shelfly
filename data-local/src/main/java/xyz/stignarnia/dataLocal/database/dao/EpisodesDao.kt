@@ -52,10 +52,8 @@ interface EpisodesDao : EpisodesLocalDataSource {
   @Query("UPDATE episodes SET alt_season_number = NULL, alt_episode_number = NULL WHERE id_show_tmdb = :showTmdbId")
   override suspend fun clearAltNumbers(showTmdbId: Long)
 
-  @Query(
-    "SELECT COUNT(*) FROM episodes WHERE id_show_tmdb = :showTmdbId AND (alt_season_number IS NULL OR alt_episode_number IS NULL)",
-  )
-  override suspend fun countWithoutAltNumbers(showTmdbId: Long): Int
+  @Query("SELECT COUNT(*) FROM episodes WHERE id_show_tmdb = :showTmdbId")
+  override suspend fun countForShow(showTmdbId: Long): Int
 
   @Query("SELECT * FROM episodes_effective WHERE id_show_tmdb = :showTmdbId")
   override suspend fun getEffectiveNumbers(showTmdbId: Long): List<EpisodeEffective>

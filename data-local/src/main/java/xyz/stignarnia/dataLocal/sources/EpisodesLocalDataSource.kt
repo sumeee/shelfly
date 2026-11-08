@@ -41,9 +41,9 @@ interface EpisodesLocalDataSource {
   suspend fun clearAltNumbers(showTmdbId: Long)
 
   /**
-   * How many of a show's episodes have no alternative number, which is how a refresh finds episodes TMDB added after the grouping was read.
+   * How many episodes of the show are stored, specials included.
    */
-  suspend fun countWithoutAltNumbers(showTmdbId: Long): Int
+  suspend fun countForShow(showTmdbId: Long): Int
 
   suspend fun getEffectiveNumbers(showTmdbId: Long): List<EpisodeEffective>
 

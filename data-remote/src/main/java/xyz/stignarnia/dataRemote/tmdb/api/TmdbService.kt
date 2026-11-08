@@ -4,6 +4,8 @@ import retrofit2.http.GET
 import retrofit2.http.Path
 import retrofit2.http.Query
 import xyz.stignarnia.dataRemote.tmdb.model.TmdbCollection
+import xyz.stignarnia.dataRemote.tmdb.model.TmdbEpisodeGroup
+import xyz.stignarnia.dataRemote.tmdb.model.TmdbEpisodeGroupList
 import xyz.stignarnia.dataRemote.tmdb.model.TmdbFindResult
 import xyz.stignarnia.dataRemote.tmdb.model.TmdbImages
 import xyz.stignarnia.dataRemote.tmdb.model.TmdbMovie
@@ -104,6 +106,16 @@ interface TmdbService {
     @Path("seasonNumber") seasonNumber: Int,
     @Query("language") language: String? = null,
   ): TmdbSeason
+
+  @GET("tv/{tmdbId}/episode_groups")
+  suspend fun fetchEpisodeGroups(
+    @Path("tmdbId") tmdbId: Long,
+  ): TmdbEpisodeGroupList
+
+  @GET("tv/episode_group/{groupId}")
+  suspend fun fetchEpisodeGroup(
+    @Path("groupId") groupId: String,
+  ): TmdbEpisodeGroup
 
   @GET("trending/tv/week")
   suspend fun fetchTrendingShows(

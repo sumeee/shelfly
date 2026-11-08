@@ -276,7 +276,24 @@ class MigrationsTest {
   }
 
   @Test
-  fun migrationsRunAsAChainFrom43To47() {
+  fun migration47To48KeepsGroupingStateAndStartsItsEpisodeCountAtZero() {
+    helper.createDatabase(TEST_DB, 47).use { db ->
+      db.execSQL("INSERT INTO show_groupings (id_show_tmdb, status, selected_group_id, checked_at) VALUES (100, 'ALT', 'abc', 5)")
+    }
+
+    val db = helper.runMigrationsAndValidate(TEST_DB, 48, true, MIGRATION_47_48)
+
+    db.query("SELECT status, selected_group_id, checked_at, episodes_count FROM show_groupings WHERE id_show_tmdb = 100").use { cursor ->
+      assertThat(cursor.moveToFirst()).isTrue()
+      assertThat(cursor.getString(0)).isEqualTo("ALT")
+      assertThat(cursor.getString(1)).isEqualTo("abc")
+      assertThat(cursor.getLong(2)).isEqualTo(5)
+      assertThat(cursor.getInt(3)).isEqualTo(0)
+    }
+  }
+
+  @Test
+  fun migrationsRunAsAChainFrom43To48() {
     helper.createDatabase(TEST_DB, 43).use { db ->
       db.insertShow(100)
       db.insertSeason(id = 500, showId = 100, number = 2)
@@ -286,12 +303,13 @@ class MigrationsTest {
     val db =
       helper.runMigrationsAndValidate(
         TEST_DB,
-        47,
+        48,
         true,
         MIGRATION_43_44,
         MIGRATION_44_45,
         MIGRATION_45_46,
         MIGRATION_46_47,
+        MIGRATION_47_48,
       )
 
     assertThat(db.readRatings()).containsExactly("100|season|8|2|-1")

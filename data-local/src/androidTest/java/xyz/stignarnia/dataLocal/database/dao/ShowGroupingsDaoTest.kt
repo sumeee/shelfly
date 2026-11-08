@@ -84,19 +84,25 @@ class ShowGroupingsDaoTest : BaseDaoTest() {
   }
 
   @Test
-  fun shouldCountEpisodesTheGroupingDoesNotListAndForgetAllNumbersOnRequest() {
+  fun shouldCountAShowsEpisodesAndForgetAllItsAlternativeNumbersOnRequest() {
     runBlocking {
       database.seasonsDao().upsert(listOf(TestData.createSeason()))
       database.episodesDao().upsert(
-        listOf(TestData.createEpisode().copy(idTmdb = 1), TestData.createEpisode().copy(idTmdb = 2)),
+        listOf(
+          TestData.createEpisode().copy(idTmdb = 1),
+          TestData.createEpisode().copy(idTmdb = 2),
+          TestData.createEpisode().copy(idTmdb = 3, idShowTmdb = 2),
+        ),
       )
-      database.episodesDao().updateAltNumbers(listOf(EpisodeAltNumbers(1, 1, 1)))
+      database.episodesDao().updateAltNumbers(listOf(EpisodeAltNumbers(1, 1, 1), EpisodeAltNumbers(3, 4, 4)))
 
-      assertThat(database.episodesDao().countWithoutAltNumbers(1)).isEqualTo(1)
+      assertThat(database.episodesDao().countForShow(1)).isEqualTo(2)
 
       database.episodesDao().clearAltNumbers(1)
 
-      assertThat(database.episodesDao().countWithoutAltNumbers(1)).isEqualTo(2)
+      val numbers = database.episodesDao().getAllByShowsIds(listOf(1, 2)).associate { it.idTmdb to it.altSeasonNumber }
+      // Only the show asked about is cleared.
+      assertThat(numbers).containsExactly(1L, null, 2L, null, 3L, 4)
     }
   }
 

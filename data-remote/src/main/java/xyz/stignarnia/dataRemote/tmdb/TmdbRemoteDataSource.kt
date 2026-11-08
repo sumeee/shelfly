@@ -1,6 +1,8 @@
 package xyz.stignarnia.dataRemote.tmdb
 
 import xyz.stignarnia.dataRemote.catalog.model.Episode
+import xyz.stignarnia.dataRemote.catalog.model.EpisodeGroup
+import xyz.stignarnia.dataRemote.catalog.model.EpisodeGroupSummary
 import xyz.stignarnia.dataRemote.catalog.model.Movie
 import xyz.stignarnia.dataRemote.catalog.model.MovieCollection
 import xyz.stignarnia.dataRemote.catalog.model.PersonCredit
@@ -72,6 +74,17 @@ interface TmdbRemoteDataSource {
   ): Movie
 
   suspend fun fetchSeasons(tmdbId: Long): List<Season>
+
+  /**
+   * The episode groups TMDB lists for a show, without their episodes.
+   * A show with none yields an empty list.
+   */
+  suspend fun fetchEpisodeGroups(tmdbId: Long): List<EpisodeGroupSummary>
+
+  /**
+   * One episode group with the episodes of each of its seasons, or null when TMDB returned one that cannot be identified.
+   */
+  suspend fun fetchEpisodeGroup(groupId: String): EpisodeGroup?
 
   suspend fun fetchTrendingShows(
     genres: List<String>,

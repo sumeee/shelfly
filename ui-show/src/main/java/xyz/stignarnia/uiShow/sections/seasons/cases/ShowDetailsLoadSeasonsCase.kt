@@ -14,6 +14,7 @@ import xyz.stignarnia.repository.RatingsRepository
 import xyz.stignarnia.repository.TranslationsRepository
 import xyz.stignarnia.repository.mappers.Mappers
 import xyz.stignarnia.repository.settings.SettingsRepository
+import xyz.stignarnia.repository.shows.ShowGroupingsSync
 import xyz.stignarnia.repository.shows.ShowsRepository
 import xyz.stignarnia.uiBase.dates.DateFormatProvider
 import xyz.stignarnia.uiBase.network.NetworkStatusProvider
@@ -38,6 +39,7 @@ class ShowDetailsLoadSeasonsCase
     private val ratingsRepository: RatingsRepository,
     private val translationsRepository: TranslationsRepository,
     private val episodesManager: EpisodesManager,
+    private val groupingsSync: ShowGroupingsSync,
     private val dateFormatProvider: DateFormatProvider,
     private val networkStatusProvider: NetworkStatusProvider,
   ) {
@@ -59,6 +61,8 @@ class ShowDetailsLoadSeasonsCase
           val isFollowed = showsRepository.myShows.load(show.ids.tmdb) != null
           if (isFollowed) {
             episodesManager.invalidateSeasons(show, remoteSeasons)
+            // After the standard seasons are stored, since the grouping only attaches to them.
+            groupingsSync.refresh(show.ids.tmdb)
           }
 
           val seasonsItems = mapToSeasonItems(episodesManager.withStoredData(show.tmdbId, remoteSeasons), show)

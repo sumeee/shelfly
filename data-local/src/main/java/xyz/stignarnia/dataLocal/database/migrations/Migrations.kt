@@ -4,7 +4,7 @@ import androidx.room.migration.Migration
 import androidx.sqlite.SQLiteConnection
 import androidx.sqlite.execSQL
 
-const val DATABASE_VERSION = 47
+const val DATABASE_VERSION = 48
 const val DATABASE_NAME = "SHELFLY_DB"
 
 /**
@@ -154,5 +154,20 @@ val MIGRATION_46_47 =
           "CASE WHEN g.status = 'ALT' THEN e.alt_episode_number ELSE e.episode_number END AS eff_episode " +
           "FROM episodes e LEFT JOIN show_groupings g ON g.id_show_tmdb = e.id_show_tmdb",
       )
+    }
+  }
+
+/**
+ * Remembers how many episodes a show had when its grouping was read.
+ *
+ * A group never lists every episode - Re:Zero's leaves out five specials - so counting the episodes without alternative numbers cannot tell an episode TMDB added later from one the group never covered.
+ * A different count can, and it is what decides that the grouping has to be read again.
+ *
+ * Purely additive, and no show has a grouping yet, so the default of 0 is never read as an answer.
+ */
+val MIGRATION_47_48 =
+  object : Migration(47, 48) {
+    override fun migrate(connection: SQLiteConnection) {
+      connection.execSQL("ALTER TABLE `show_groupings` ADD COLUMN `episodes_count` INTEGER NOT NULL DEFAULT 0")
     }
   }

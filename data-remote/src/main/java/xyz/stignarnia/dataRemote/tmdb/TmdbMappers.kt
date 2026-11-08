@@ -2,11 +2,17 @@ package xyz.stignarnia.dataRemote.tmdb
 
 import xyz.stignarnia.dataRemote.catalog.model.AirTime
 import xyz.stignarnia.dataRemote.catalog.model.Episode
+import xyz.stignarnia.dataRemote.catalog.model.EpisodeGroup
+import xyz.stignarnia.dataRemote.catalog.model.EpisodeGroupEpisode
+import xyz.stignarnia.dataRemote.catalog.model.EpisodeGroupSeason
+import xyz.stignarnia.dataRemote.catalog.model.EpisodeGroupSummary
 import xyz.stignarnia.dataRemote.catalog.model.Ids
 import xyz.stignarnia.dataRemote.catalog.model.Movie
 import xyz.stignarnia.dataRemote.catalog.model.Season
 import xyz.stignarnia.dataRemote.catalog.model.Show
 import xyz.stignarnia.dataRemote.tmdb.model.TmdbEpisode
+import xyz.stignarnia.dataRemote.tmdb.model.TmdbEpisodeGroup
+import xyz.stignarnia.dataRemote.tmdb.model.TmdbEpisodeGroupSummary
 import xyz.stignarnia.dataRemote.tmdb.model.TmdbMovie
 import xyz.stignarnia.dataRemote.tmdb.model.TmdbSearchItem
 import xyz.stignarnia.dataRemote.tmdb.model.TmdbSeason
@@ -88,6 +94,31 @@ internal fun TmdbMovie.toMovie(): Movie =
         ?: TmdbGenres.movieSlugs(genre_ids.orEmpty()),
     language = original_language,
   )
+
+/**
+ * An entry missing what identifies it is dropped rather than guessed at.
+ */
+internal fun TmdbEpisodeGroupSummary.toEpisodeGroupSummary(): EpisodeGroupSummary? {
+  val id = id ?: return null
+  return EpisodeGroupSummary(id = id, name = name.orEmpty(), type = type, episodeCount = episode_count ?: 0)
+}
+
+internal fun TmdbEpisodeGroup.toEpisodeGroup(): EpisodeGroup? {
+  val id = id ?: return null
+  val seasons =
+    groups.orEmpty().mapNotNull { group ->
+      val order = group.order ?: return@mapNotNull null
+      EpisodeGroupSeason(
+        order = order,
+        name = group.name.orEmpty(),
+        episodes =
+          group.episodes.orEmpty().mapNotNull { episode ->
+            EpisodeGroupEpisode(tmdbId = episode.id ?: return@mapNotNull null, order = episode.order ?: return@mapNotNull null)
+          },
+      )
+    }
+  return EpisodeGroup(id = id, name = name.orEmpty(), seasons = seasons)
+}
 
 internal fun TmdbSeason.toSeason(): Season =
   Season(
