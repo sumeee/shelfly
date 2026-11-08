@@ -258,4 +258,20 @@ class EpisodesManagerTest : BaseMockTest() {
       coVerify { traktAirTimes.load(100) }
     }
   }
+
+  @Test
+  fun `Should keep the specials of the alternative numbering watched when unwatching all but specials`() {
+    runBlocking {
+      val special = episodeDb(1, isWatched = true).copy(altSeasonNumber = 0, altEpisodeNumber = 1)
+      val regular = episodeDb(2, isWatched = true).copy(altSeasonNumber = 1, altEpisodeNumber = 1)
+      coEvery { episodesSource.getAllByShowId(100) } returns listOf(special, regular)
+      coEvery { seasonsSource.getAllByShowId(100) } returns listOf(seasonDb(2).copy(isWatched = true))
+      coEvery { seasonsSource.getById(500) } returns seasonDb(2).copy(isWatched = false)
+      coEvery { episodesSource.getAllForSeason(500) } returns listOf(special, regular.copy(isWatched = false))
+
+      manager.setAllUnwatched(IdTmdb(100), skipSpecials = true)
+
+      coVerify { episodesSource.setUnwatched(listOf(2L)) }
+    }
+  }
 }

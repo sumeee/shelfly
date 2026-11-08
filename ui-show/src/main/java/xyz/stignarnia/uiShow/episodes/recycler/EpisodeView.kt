@@ -72,7 +72,7 @@ class EpisodeView : ConstraintLayout {
       if (!hasAired) {
         val displayDate = item.episode.formatAirDate(item.dateFormat, item.airTimeFormat) ?: context.getString(R.string.textTba)
         episodeTitle.text =
-          String.format(ENGLISH, context.getString(R.string.textEpisodeDate), item.episode.number, displayDate)
+          String.format(ENGLISH, context.getString(R.string.textEpisodeDate), item.episode.displayNumber, displayDate)
       }
 
       episodeCheckbox.setOnClickListener {
@@ -90,7 +90,7 @@ class EpisodeView : ConstraintLayout {
     with(binding) {
       val titleText =
         String
-          .format(ENGLISH, context.getString(R.string.textEpisode), item.episode.number)
+          .format(ENGLISH, context.getString(R.string.textEpisode), item.episode.displayNumber)
           .plus(item.episode.numberAbs?.let { if (it > 0 && item.isAnime) " ($it)" else "" } ?: "")
 
       var overviewText =

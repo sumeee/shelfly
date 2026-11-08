@@ -48,7 +48,7 @@ class ShowDetailsQuickProgressCase
       val season = seasons.find { it.number == selectedItem.season.number }
       season
         ?.episodes
-        ?.filter { it.number <= selectedItem.episode.number }
+        ?.filter { it.displayNumber <= selectedItem.episode.displayNumber }
         ?.forEach { episode ->
           val bundle = EpisodeBundle(episode, season, show)
           episodesManager.setEpisodeWatched(bundle, customDate)

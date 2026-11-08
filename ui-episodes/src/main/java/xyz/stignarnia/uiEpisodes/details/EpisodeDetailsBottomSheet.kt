@@ -122,7 +122,7 @@ class EpisodeDetailsBottomSheet : BaseBottomSheetFragment(R.layout.view_episode_
             String.format(
               ENGLISH,
               requireContext().getString(R.string.textEpisode),
-              episode.number,
+              episode.displayNumber,
             )
           }
 
@@ -155,8 +155,8 @@ class EpisodeDetailsBottomSheet : BaseBottomSheetFragment(R.layout.view_episode_
             String.format(
               ENGLISH,
               getString(R.string.textSeasonEpisodeDate),
-              episode.season,
-              episode.number,
+              episode.displaySeason,
+              episode.displayNumber,
               date,
             )
           val runtime = "${episode.runtime} ${getString(R.string.textMinutesShort)}"
@@ -195,7 +195,7 @@ class EpisodeDetailsBottomSheet : BaseBottomSheetFragment(R.layout.view_episode_
         } else if (episodeDetailsTitle.text.isBlank()) {
           when (options.episode.title) {
             "Episode ${options.episode.number}" -> {
-              String.format(ENGLISH, requireContext().getString(R.string.textEpisode), options.episode.number)
+              String.format(ENGLISH, requireContext().getString(R.string.textEpisode), options.episode.displayNumber)
             }
 
             else -> {
@@ -336,11 +336,11 @@ class EpisodeDetailsBottomSheet : BaseBottomSheetFragment(R.layout.view_episode_
       episodes.forEach {
         addTab(
           newTab()
-            .setText("${options.episode.season}x${it.number.toString().padStart(2, '0')}")
+            .setText("${options.episode.displaySeason}x${it.displayNumber.toString().padStart(2, '0')}")
             .setTag(it),
         )
       }
-      val index = episodes.indexOfFirst { it.number == options.episode.number }
+      val index = episodes.indexOfFirst { it.displayNumber == options.episode.displayNumber }
       // Small trick to avoid UI tab change flick
       getTabAt(index)?.select()
       post {

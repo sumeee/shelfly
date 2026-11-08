@@ -11,8 +11,8 @@ import androidx.core.widget.ImageViewCompat
 import xyz.stignarnia.uiBase.utilities.extensions.colorFromAttr
 import xyz.stignarnia.uiBase.utilities.extensions.expandTouch
 import xyz.stignarnia.uiBase.utilities.extensions.onClick
-import xyz.stignarnia.uiShow.R
 import xyz.stignarnia.uiShow.databinding.ViewSeasonBinding
+import xyz.stignarnia.uiShow.sections.seasons.helpers.displayTitle
 import java.util.Locale.ENGLISH
 import kotlin.math.floor
 
@@ -38,12 +38,7 @@ class SeasonView : FrameLayout {
     clear()
     setOnClickListener { clickListener(item) }
     with(binding) {
-      seasonViewTitle.text =
-        if (item.season.isSpecial()) {
-          context.getString(R.string.textSpecials)
-        } else {
-          String.format(ENGLISH, context.getString(R.string.textSeason), item.season.number)
-        }
+      seasonViewTitle.text = item.season.displayTitle(context)
 
       val progressCount = item.episodes.count { it.isWatched }
       val episodesCount = item.episodes.size

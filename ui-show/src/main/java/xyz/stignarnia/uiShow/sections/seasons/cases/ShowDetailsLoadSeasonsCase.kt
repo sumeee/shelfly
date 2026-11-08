@@ -14,6 +14,7 @@ import xyz.stignarnia.repository.RatingsRepository
 import xyz.stignarnia.repository.TranslationsRepository
 import xyz.stignarnia.repository.mappers.Mappers
 import xyz.stignarnia.repository.settings.SettingsRepository
+import xyz.stignarnia.repository.shows.SeasonsRegrouper
 import xyz.stignarnia.repository.shows.ShowGroupingsSync
 import xyz.stignarnia.repository.shows.ShowsRepository
 import xyz.stignarnia.uiBase.dates.DateFormatProvider
@@ -40,6 +41,7 @@ class ShowDetailsLoadSeasonsCase
     private val translationsRepository: TranslationsRepository,
     private val episodesManager: EpisodesManager,
     private val groupingsSync: ShowGroupingsSync,
+    private val seasonsRegrouper: SeasonsRegrouper,
     private val dateFormatProvider: DateFormatProvider,
     private val networkStatusProvider: NetworkStatusProvider,
   ) {
@@ -65,7 +67,8 @@ class ShowDetailsLoadSeasonsCase
             groupingsSync.refresh(show.ids.tmdb)
           }
 
-          val seasonsItems = mapToSeasonItems(episodesManager.withStoredData(show.tmdbId, remoteSeasons), show)
+          val stored = episodesManager.withStoredData(show.tmdbId, remoteSeasons)
+          val seasonsItems = mapToSeasonItems(regroup(show, stored, showSpecialSeasons), show)
           SeasonsBundle(seasonsItems, isLocal = false)
         } catch (error: Throwable) {
           loadLocalSeasons(show, showSpecialSeasons)
@@ -86,9 +89,18 @@ class ShowDetailsLoadSeasonsCase
           }.filter { it.episodes.isNotEmpty() }
           .filter { if (!showSpecials) !it.isSpecial() else true }
 
-      val seasonsItems = mapToSeasonItems(localSeasons, show)
+      val seasonsItems = mapToSeasonItems(regroup(show, localSeasons, showSpecials), show)
       return SeasonsBundle(seasonsItems, isLocal = true)
     }
+
+    /**
+     * The special seasons setting applies to the numbering the show is read in, so it is applied again to the regrouped seasons.
+     */
+    private suspend fun regroup(
+      show: Show,
+      seasons: List<Season>,
+      showSpecials: Boolean,
+    ) = seasonsRegrouper.regroup(show.ids.tmdb, seasons).filter { showSpecials || !it.isSpecial() }
 
     private suspend fun mapToSeasonItems(
       remoteSeasons: List<Season>,
@@ -100,9 +112,10 @@ class ShowDetailsLoadSeasonsCase
       val spoilers = settingsRepository.spoilers.getAll()
       remoteSeasons
         .map {
+          // Ratings are kept by standard season number, which a season of the alternative grouping does not have.
           val userRating =
             RatingState(
-              userRating = seasonsRatings[it.number],
+              userRating = if (it.ids.tmdb.id < 0) null else seasonsRatings[it.number],
             )
           val episodes =
             it.episodes

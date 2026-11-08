@@ -27,6 +27,7 @@ class EpisodesRatingCase
       showId: IdTmdb,
       season: Season,
     ) = withContext(dispatchers.IO) {
-      ratingsRepository.shows.loadRating(showId, season)
+      // A season of the alternative grouping has no standard number to look a rating up by.
+      if (season.ids.tmdb.id < 0) null else ratingsRepository.shows.loadRating(showId, season)
     }
   }

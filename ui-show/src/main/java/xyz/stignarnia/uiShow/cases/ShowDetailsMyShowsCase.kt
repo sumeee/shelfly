@@ -61,15 +61,18 @@ class ShowDetailsMyShowsCase
         val seasonsToAdd = mutableListOf<SeasonDb>()
         val episodesToAdd = mutableListOf<EpisodeDb>()
 
-        seasons.forEach { season ->
+        // A season of the alternative grouping is not a stored season, and its episodes are stored under their standard one.
+        seasons.filter { it.ids.tmdb.id >= 0 }.forEach { season ->
           if (localSeasons.none { it.idTmdb == season.ids.tmdb.id }) {
             seasonsToAdd.add(mappers.season.toDatabase(season, show.ids.tmdb, false))
           }
         }
         episodes.forEach { episode ->
           if (localEpisodes.none { it.idTmdb == episode.ids.tmdb.id }) {
-            val season = seasons.find { it.number == episode.season }!!
-            episodesToAdd.add(mappers.episode.toDatabase(episode, season, show.ids.tmdb, false, null, null))
+            val season = seasons.find { it.ids.tmdb == episode.seasonId } ?: seasons.find { it.number == episode.season }
+            if (season != null && season.ids.tmdb.id >= 0) {
+              episodesToAdd.add(mappers.episode.toDatabase(episode, season, show.ids.tmdb, false, null, null))
+            }
           }
         }
 

@@ -28,11 +28,24 @@ class EpisodeDetailsSeasonCase
         } ?: emptyList()
       }
 
+      // The episodes shown beside this one are those of its season in the numbering the show is read in.
       val episodes =
-        episodesDataSource
-          .getAllByShowId(showId.id, episode.season)
-          .map { mappers.episode.fromDatabase(it) }
-          .sortedBy { it.number }
+        when (episode.altSeason) {
+          null -> {
+            episodesDataSource
+              .getAllByShowId(showId.id, episode.season)
+              .map { mappers.episode.fromDatabase(it) }
+              .sortedBy { it.number }
+          }
+
+          else -> {
+            episodesDataSource
+              .getAllByShowId(showId.id)
+              .filter { it.altSeasonNumber == episode.altSeason && it.altEpisodeNumber != null }
+              .map { mappers.episode.fromDatabase(it) }
+              .sortedBy { it.displayNumber }
+          }
+        }
 
       if (episodes.isNotEmpty()) return episodes
       return seasonEpisodes?.map {

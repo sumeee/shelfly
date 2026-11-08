@@ -7,6 +7,7 @@ import kotlinx.coroutines.withContext
 import xyz.stignarnia.common.dispatchers.CoroutineDispatchers
 import xyz.stignarnia.repository.EpisodesManager
 import xyz.stignarnia.uiModel.Show
+import xyz.stignarnia.uiShow.episodes.recycler.EpisodeListItem
 import xyz.stignarnia.uiShow.sections.seasons.recycler.SeasonListItem
 import javax.inject.Inject
 
@@ -28,14 +29,13 @@ class EpisodesMarkWatchedCase
             async { episodesManager.getWatchedEpisodesIds(show) },
           )
 
-        val isSeasonWatched = watchedSeasonsIds.any { id -> id == season.id }
         val episodes =
           season.episodes.map { episodeItem ->
             val isEpisodeWatched = watchedEpisodesIds.any { id -> id == episodeItem.id }
             episodeItem.copy(season = season.season, isWatched = isEpisodeWatched)
           }
 
-        season.copy(episodes = episodes, isWatched = isSeasonWatched)
+        season.copy(episodes = episodes, isWatched = isSeasonWatched(season, episodes, watchedSeasonsIds))
       }
 
     suspend fun markWatchedEpisodes(
@@ -52,16 +52,27 @@ class EpisodesMarkWatchedCase
           )
 
         seasonsList?.forEach { item ->
-          val isSeasonWatched = watchedSeasonsIds.any { id -> id == item.id }
           val episodes =
             item.episodes.map { episodeItem ->
               val isEpisodeWatched = watchedEpisodesIds.any { id -> id == episodeItem.id }
               episodeItem.copy(season = item.season, isWatched = isEpisodeWatched)
             }
-          val updated = item.copy(episodes = episodes, isWatched = isSeasonWatched)
+          val updated = item.copy(episodes = episodes, isWatched = isSeasonWatched(item, episodes, watchedSeasonsIds))
           items.add(updated)
         }
 
         items
       }
+
+    /**
+     * A season of the alternative grouping is not stored, so it counts as watched when all of its episodes are.
+     */
+    private fun isSeasonWatched(
+      item: SeasonListItem,
+      episodes: List<EpisodeListItem>,
+      watchedSeasonsIds: List<Long>,
+    ) = when {
+      item.id < 0 -> episodes.isNotEmpty() && episodes.all { it.isWatched }
+      else -> watchedSeasonsIds.any { id -> id == item.id }
+    }
   }

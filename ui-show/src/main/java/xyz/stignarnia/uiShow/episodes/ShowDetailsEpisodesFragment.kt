@@ -45,6 +45,7 @@ import xyz.stignarnia.uiShow.episodes.ShowDetailsEpisodesEvent.OpenRateSeason
 import xyz.stignarnia.uiShow.episodes.ShowDetailsEpisodesEvent.OpenSeasonDateSelection
 import xyz.stignarnia.uiShow.episodes.ShowDetailsEpisodesEvent.RequestWidgetsUpdate
 import xyz.stignarnia.uiShow.episodes.recycler.EpisodesAdapter
+import xyz.stignarnia.uiShow.sections.seasons.helpers.displayTitle
 import xyz.stignarnia.uiShow.sections.seasons.recycler.SeasonListItem
 import java.util.Locale
 
@@ -135,12 +136,7 @@ class ShowDetailsEpisodesFragment :
     with(uiState) {
       with(binding) {
         season?.let {
-          episodesTitle.text =
-            if (it.season.isSpecial()) {
-              getString(R.string.textSpecials)
-            } else {
-              String.format(Locale.ENGLISH, getString(R.string.textSeason), it.season.number)
-            }
+          episodesTitle.text = it.season.displayTitle(requireContext())
           episodesOverview.text = it.season.overview
           episodesOverview.visibleIf(it.season.overview.isNotBlank())
           episodesCheckbox.run {
@@ -195,7 +191,9 @@ class ShowDetailsEpisodesFragment :
       }
 
       val ratingState = season.userRating
-      episodesSeasonRateButton.visibleIf(ratingState.userRating == null)
+      // Season ratings are kept by standard season number, which a season of the alternative grouping does not have.
+      val isRatable = season.season.ids.tmdb.id >= 0
+      episodesSeasonRateButton.visibleIf(isRatable && ratingState.userRating == null)
       episodesSeasonMyStarIcon.visibleIf(ratingState.userRating != null)
       episodesSeasonMyRating.visibleIf(ratingState.userRating != null)
       ratingState.userRating?.let {

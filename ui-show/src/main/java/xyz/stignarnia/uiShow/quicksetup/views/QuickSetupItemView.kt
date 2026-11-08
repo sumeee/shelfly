@@ -35,7 +35,7 @@ class QuickSetupItemView : FrameLayout {
     with(binding) {
       viewQuickSetupItemRadio.isChecked = isChecked
       viewQuickSetupItemTitle.run {
-        text = String.format(ENGLISH, context.getString(R.string.textEpisode), item.number)
+        text = String.format(ENGLISH, context.getString(R.string.textEpisode), item.displayNumber)
         setTextColor(context.colorFromAttr(titleColor))
       }
       viewQuickSetupItemSubtitle.run {

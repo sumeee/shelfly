@@ -237,7 +237,7 @@ class ShowDetailsEpisodesViewModel
     fun openEpisodeDetails(episode: Episode) {
       val currentEpisode =
         episodesState.value?.find {
-          it.season.number == episode.season && it.episode.number == episode.number
+          it.episode.ids.tmdb == episode.ids.tmdb
         }!!
       openEpisodeDetails(episode, currentEpisode.isWatched)
     }
@@ -249,7 +249,7 @@ class ShowDetailsEpisodesViewModel
       val currentSeason = seasonState.value?.season
       val currentEpisode =
         episodesState.value
-          ?.find { it.season.number == episode.season && it.episode.number == episode.number }
+          ?.find { it.episode.ids.tmdb == episode.ids.tmdb }
 
       if (currentSeason == null || currentEpisode == null) {
         return

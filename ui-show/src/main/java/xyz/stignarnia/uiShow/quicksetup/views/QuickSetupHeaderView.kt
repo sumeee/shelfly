@@ -7,9 +7,8 @@ import android.view.ViewGroup.LayoutParams.MATCH_PARENT
 import android.view.ViewGroup.LayoutParams.WRAP_CONTENT
 import android.widget.FrameLayout
 import xyz.stignarnia.uiModel.Season
-import xyz.stignarnia.uiShow.R
 import xyz.stignarnia.uiShow.databinding.ViewQuickSetupHeaderBinding
-import java.util.Locale
+import xyz.stignarnia.uiShow.sections.seasons.helpers.displayTitle
 
 class QuickSetupHeaderView : FrameLayout {
   constructor(context: Context) : super(context)
@@ -23,7 +22,6 @@ class QuickSetupHeaderView : FrameLayout {
   }
 
   fun bind(season: Season) {
-    binding.viewQuickSetupHeaderTitle.text =
-      String.format(Locale.ENGLISH, context.getString(R.string.textSeason), season.number)
+    binding.viewQuickSetupHeaderTitle.text = season.displayTitle(context)
   }
 }

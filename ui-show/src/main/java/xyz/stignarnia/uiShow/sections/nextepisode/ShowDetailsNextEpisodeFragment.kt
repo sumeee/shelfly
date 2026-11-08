@@ -62,8 +62,8 @@ class ShowDetailsNextEpisodeFragment :
                     String.format(
                       Locale.ENGLISH,
                       getString(R.string.textEpisodeTitle),
-                      episode.season,
-                      episode.number,
+                      episode.displaySeason,
+                      episode.displayNumber,
                       it.toString(),
                     )
                 }
@@ -76,8 +76,8 @@ class ShowDetailsNextEpisodeFragment :
             String.format(
               Locale.ENGLISH,
               getString(R.string.textEpisodeTitle),
-              episode.season,
-              episode.number,
+              episode.displaySeason,
+              episode.displayNumber,
               episodeTitle,
             )
 

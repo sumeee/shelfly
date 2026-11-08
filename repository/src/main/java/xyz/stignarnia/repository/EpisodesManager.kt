@@ -274,17 +274,17 @@ class EpisodesManager
         val watchedEpisodes = episodesLocalSource.getAllByShowId(showId.id)
         val watchedSeasons = seasonsLocalSource.getAllByShowId(showId.id)
 
-        val unwatchedIds =
-          watchedEpisodes
-            .filter { if (skipSpecials) it.seasonNumber > 0 else true }
-            .map { it.idTmdb }
+        // Specials are those of the numbering the show is read in.
+        val (toUnwatch, kept) = watchedEpisodes.partition { !skipSpecials || (it.altSeasonNumber ?: it.seasonNumber) > 0 }
         val updateSeasons =
           watchedSeasons
             .filter { if (skipSpecials) it.seasonNumber > 0 else true }
             .map { it.copy(isWatched = false) }
 
-        episodesLocalSource.setUnwatched(unwatchedIds)
+        episodesLocalSource.setUnwatched(toUnwatch.map { it.idTmdb })
         seasonsLocalSource.update(updateSeasons)
+        // A standard season can hold episodes that stay watched, so its flag follows them.
+        refreshStandardSeasons(kept.map { it.idSeason }.toSet())
       }
     }
 
