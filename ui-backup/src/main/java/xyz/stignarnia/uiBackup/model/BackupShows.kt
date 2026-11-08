@@ -31,6 +31,9 @@ data class BackupShow(
   @param:Json(name = "t") val title: String,
   @param:Json(name = "a") val addedAt: String,
   @param:Json(name = "u") val updatedAt: String,
+  // The TMDB episode group the show's alternative season numbering came from, when it uses one.
+  // Only a hint for the reader, which checks it before trusting it, and absent from files written before alternative groupings.
+  @param:Json(name = "gId") val groupId: String? = null,
 )
 
 @JsonClass(generateAdapter = true)
@@ -45,6 +48,10 @@ data class BackupEpisode(
   @param:Json(name = "eN") val episodeNumber: Int,
   @param:Json(name = "sN") val seasonNumber: Int,
   @param:Json(name = "a") val addedAt: String?,
+  // The TMDB id of the episode, which names it under any numbering.
+  // The numbers above are always the standard TMDB ones.
+  // Absent from files written before alternative groupings, which a reader falls back to numbers for.
+  @param:Json(name = "eId") val episodeTmdbId: Long? = null,
 )
 
 // Ratings

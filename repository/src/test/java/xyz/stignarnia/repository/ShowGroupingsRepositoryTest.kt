@@ -105,6 +105,37 @@ class ShowGroupingsRepositoryTest : BaseMockTest() {
   }
 
   @Test
+  fun `Should remember a hint for a show nothing is known about`() {
+    runBlocking {
+      coEvery { groupings.getByShow(100) } returns null
+
+      repository.seedHint(show, "abc")
+
+      coVerify { groupings.upsert(ShowGrouping(100, ShowGrouping.STATUS_NOT_CHECKED, "abc", 0)) }
+    }
+  }
+
+  @Test
+  fun `Should never let a hint replace what this device already knows`() {
+    runBlocking {
+      coEvery { groupings.getByShow(100) } returns ShowGrouping(100, ShowGrouping.STATUS_STANDARD, "", 5)
+
+      repository.seedHint(show, "abc")
+
+      coVerify(exactly = 0) { groupings.upsert(any()) }
+    }
+  }
+
+  @Test
+  fun `Should ignore a blank hint`() {
+    runBlocking {
+      repository.seedHint(show, " ")
+
+      coVerify(exactly = 0) { groupings.upsert(any()) }
+    }
+  }
+
+  @Test
   fun `Should read the stored state back`() {
     runBlocking {
       coEvery { groupings.getByShow(100) } returns ShowGrouping(100, ShowGrouping.STATUS_ALT, "abc", 5)

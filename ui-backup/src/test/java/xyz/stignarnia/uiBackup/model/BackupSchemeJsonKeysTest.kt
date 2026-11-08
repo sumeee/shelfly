@@ -95,6 +95,46 @@ class BackupSchemeJsonKeysTest {
   }
 
   @Test
+  fun `Should write the episode id and group id under their keys and omit them when absent`() {
+    fun json(
+      episodeId: Long?,
+      groupId: String?,
+    ) = adapter.toJson(
+      BackupScheme(
+        version = 3,
+        platform = "android",
+        createdAt = "c",
+        shows =
+          BackupShows(
+            collectionHistory = listOf(BackupShow(tmdbId = 1, title = "T", addedAt = "a", updatedAt = "u", groupId = groupId)),
+            progressEpisodes =
+              listOf(BackupEpisode(showTmdbId = 1, episodeNumber = 2, seasonNumber = 3, addedAt = "a", episodeTmdbId = episodeId)),
+          ),
+      ),
+    )
+
+    assertThat(keysOf(json(episodeId = 900, groupId = "abc"))).containsAtLeast("eId", "gId")
+    // A file without them is byte for byte what older versions wrote, so they read it as before.
+    assertThat(keysOf(json(episodeId = null, groupId = null))).containsNoneOf("eId", "gId")
+  }
+
+  @Test
+  fun `Should read the episode id and group id back and treat a file without them as unknown`() {
+    val with =
+      """{"version":3,"platform":"android","createdAt":"c","shows":{"cH":[{"tmId":7,"t":"S","a":"a","u":"u","gId":"abc"}],"pEp":[{"stmId":7,"eN":1,"sN":2,"a":null,"eId":900}]}}"""
+    val without =
+      """{"version":3,"platform":"android","createdAt":"c","shows":{"cH":[{"tmId":7,"t":"S","a":"a","u":"u"}],"pEp":[{"stmId":7,"eN":1,"sN":2,"a":null}]}}"""
+
+    val read = adapter.fromJson(with)!!.shows
+    val old = adapter.fromJson(without)!!.shows
+
+    assertThat(read.collectionHistory.single().groupId).isEqualTo("abc")
+    assertThat(read.progressEpisodes.single().episodeTmdbId).isEqualTo(900L)
+    assertThat(old.collectionHistory.single().groupId).isNull()
+    assertThat(old.progressEpisodes.single().episodeTmdbId).isNull()
+  }
+
+  @Test
   fun `Should read back a file written with the abbreviated keys`() {
     val json =
       """{"version":3,"platform":"android","createdAt":"c","shows":{"cH":[{"tmId":7,"t":"Show","a":"a","u":"u"}]}}"""

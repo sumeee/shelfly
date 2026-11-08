@@ -4,10 +4,12 @@ import xyz.stignarnia.repository.ListIdentity
 import xyz.stignarnia.uiBackup.features.sync.model.SyncEntity
 import xyz.stignarnia.uiBackup.features.sync.model.SyncPayload
 import xyz.stignarnia.uiBackup.features.sync.model.SyncTombstoneEntry
+import xyz.stignarnia.uiBackup.model.BackupEpisode
 import xyz.stignarnia.uiBackup.model.BackupList
 import xyz.stignarnia.uiBackup.model.BackupLists
 import xyz.stignarnia.uiBackup.model.BackupMovies
 import xyz.stignarnia.uiBackup.model.BackupScheme
+import xyz.stignarnia.uiBackup.model.BackupShow
 import xyz.stignarnia.uiBackup.model.BackupShows
 
 /**
@@ -66,29 +68,45 @@ internal object SyncMerge {
       return seenAt >= deletedAt
     }
 
+    // Entries written before alternative groupings carry no episode id or group, and the newest copy of an entry can be one of those.
+    // The facts it lacks are still true, so they are filled in from any other copy rather than lost.
+    val groupIds =
+      states
+        .flatMap { it.shows.collectionHistory + it.shows.collectionWatchlist + it.shows.collectionHidden }
+        .mapNotNull { show -> show.groupId?.let { show.tmdbId to it } }
+        .toMap()
+    val episodeIds =
+      states
+        .flatMap { it.shows.progressEpisodes }
+        .mapNotNull { episode -> episode.episodeTmdbId?.let { episode.watchedKey() to it } }
+        .toMap()
+
     val shows =
       BackupShows(
         collectionHistory =
           states
             .flatMap { it.shows.collectionHistory }
-            .mergeBy(SyncEntity.MY_SHOW, { it.tmdbId.toString() }, { it.addedAt.toEpochMillis() }, ::survives),
+            .mergeBy(SyncEntity.MY_SHOW, { it.tmdbId.toString() }, { it.addedAt.toEpochMillis() }, ::survives)
+            .map { it.withGroupFrom(groupIds) },
         collectionWatchlist =
           states
             .flatMap { it.shows.collectionWatchlist }
-            .mergeBy(SyncEntity.WATCHLIST_SHOW, { it.tmdbId.toString() }, { it.addedAt.toEpochMillis() }, ::survives),
+            .mergeBy(SyncEntity.WATCHLIST_SHOW, { it.tmdbId.toString() }, { it.addedAt.toEpochMillis() }, ::survives)
+            .map { it.withGroupFrom(groupIds) },
         collectionHidden =
           states
             .flatMap { it.shows.collectionHidden }
-            .mergeBy(SyncEntity.HIDDEN_SHOW, { it.tmdbId.toString() }, { it.addedAt.toEpochMillis() }, ::survives),
+            .mergeBy(SyncEntity.HIDDEN_SHOW, { it.tmdbId.toString() }, { it.addedAt.toEpochMillis() }, ::survives)
+            .map { it.withGroupFrom(groupIds) },
         progressEpisodes =
           states
             .flatMap { it.shows.progressEpisodes }
             .mergeBy(
               SyncEntity.EPISODE_WATCHED,
-              { SyncEntity.EPISODE_WATCHED.key(it.showTmdbId, it.seasonNumber, it.episodeNumber) },
+              { it.watchedKey() },
               { it.addedAt.toEpochMillis() },
               ::survives,
-            ),
+            ).map { it.withIdFrom(episodeIds) },
         progressSeasons =
           states
             .flatMap { it.shows.progressSeasons }
@@ -213,6 +231,14 @@ internal object SyncMerge {
       .values
       .toList()
   }
+
+  private fun BackupEpisode.watchedKey() = SyncEntity.EPISODE_WATCHED.key(showTmdbId, seasonNumber, episodeNumber)
+
+  private fun BackupEpisode.withIdFrom(ids: Map<String, Long>) =
+    if (episodeTmdbId != null) this else copy(episodeTmdbId = ids[watchedKey()])
+
+  private fun BackupShow.withGroupFrom(groups: Map<Long, String>) =
+    if (groupId != null) this else copy(groupId = groups[tmdbId])
 
   private fun SyncTombstoneEntry.isListDeletionWithoutIdentity() =
     when (entity) {

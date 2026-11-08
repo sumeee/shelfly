@@ -82,6 +82,26 @@ class ShowGroupingsRepository
     }
 
     /**
+     * Remembers the group a backup or another device named, until this device has looked for itself.
+     *
+     * It is only a hint: the show keeps reading in its standard numbering and counts as not yet checked.
+     * Anything this device already knows about the show wins, so a hint can never replace a result.
+     */
+    suspend fun seedHint(
+      showId: IdTmdb,
+      groupId: String,
+    ) {
+      if (groupId.isBlank()) {
+        return
+      }
+      transactions.withTransaction {
+        if (localSource.showGroupings.getByShow(showId.id) == null) {
+          localSource.showGroupings.upsert(ShowGrouping(showId.id, ShowGrouping.STATUS_NOT_CHECKED, groupId, 0))
+        }
+      }
+    }
+
+    /**
      * Records that looking for a grouping failed, so it can be tried again.
      * An earlier definitive answer is kept: one failed attempt is no reason to drop a numbering the show was already read in.
      */

@@ -7,6 +7,7 @@ import xyz.stignarnia.common.dispatchers.CoroutineDispatchers
 import xyz.stignarnia.common.extensions.dateIsoStringFromMillis
 import xyz.stignarnia.common.extensions.toMillis
 import xyz.stignarnia.dataLocal.LocalDataSource
+import xyz.stignarnia.dataLocal.database.model.ShowGrouping
 import xyz.stignarnia.repository.OnHoldItemsRepository
 import xyz.stignarnia.repository.PinnedItemsRepository
 import xyz.stignarnia.repository.shows.ratings.ShowsRatingsRepository
@@ -70,6 +71,13 @@ internal class BackupExportShowsRunner
         val watchlistShows = watchlistShowsAsync.await()
         val hiddenShows = hiddenShowsAsync.await()
 
+        // Only a grouping this device has verified is passed on: an unchecked hint is somebody else's claim.
+        val groupIds =
+          localSource.showGroupings
+            .getAll()
+            .filter { it.status == ShowGrouping.STATUS_ALT && it.selectedGroupId.isNotBlank() }
+            .associate { it.idTmdb to it.selectedGroupId }
+
         val collectionMyShows =
           myShows.map {
             BackupShow(
@@ -77,6 +85,7 @@ internal class BackupExportShowsRunner
               title = it.title,
               addedAt = dateIsoStringFromMillis(it.createdAt),
               updatedAt = dateIsoStringFromMillis(it.updatedAt),
+              groupId = groupIds[it.idTmdb],
             )
           }
         val collectionWatchlist =
@@ -86,6 +95,7 @@ internal class BackupExportShowsRunner
               title = it.title,
               addedAt = dateIsoStringFromMillis(it.createdAt),
               updatedAt = dateIsoStringFromMillis(it.updatedAt),
+              groupId = groupIds[it.idTmdb],
             )
           }
         val collectionHidden =
@@ -95,6 +105,7 @@ internal class BackupExportShowsRunner
               title = it.title,
               addedAt = dateIsoStringFromMillis(it.createdAt),
               updatedAt = dateIsoStringFromMillis(it.updatedAt),
+              groupId = groupIds[it.idTmdb],
             )
           }
 
@@ -131,6 +142,7 @@ internal class BackupExportShowsRunner
               episodeNumber = episode.episodeNumber,
               seasonNumber = episode.seasonNumber,
               addedAt = episode.lastWatchedAt?.let { dateIsoStringFromMillis(it.toMillis()) },
+              episodeTmdbId = episode.idTmdb,
             )
           }
 

@@ -23,8 +23,11 @@ import xyz.stignarnia.repository.EpisodesManager
 import xyz.stignarnia.repository.OnHoldItemsRepository
 import xyz.stignarnia.repository.PinnedItemsRepository
 import xyz.stignarnia.repository.mappers.Mappers
+import xyz.stignarnia.repository.shows.ShowGroupingsRepository
 import xyz.stignarnia.repository.shows.ShowsRepository
 import xyz.stignarnia.repository.shows.ratings.ShowsRatingsRepository
+import xyz.stignarnia.uiBackup.features.imports.BackupEpisodeIndex
+import xyz.stignarnia.uiBackup.features.imports.findIn
 import xyz.stignarnia.uiBackup.features.imports.model.BackupImportStatus.Importing
 import xyz.stignarnia.uiBackup.features.imports.model.BackupImportText
 import xyz.stignarnia.uiBackup.features.imports.model.BackupUnmatchedEpisode
@@ -50,6 +53,7 @@ internal class BackupImportShowsRunner
     private val onHoldItemsRepository: OnHoldItemsRepository,
     private val ratingsRepository: ShowsRatingsRepository,
     private val episodesManager: EpisodesManager,
+    private val groupingsRepository: ShowGroupingsRepository,
     private val mappers: Mappers,
     private val transactions: TransactionsProvider,
   ) : BackupImportRunner<BackupShows>() {
@@ -152,6 +156,7 @@ internal class BackupImportShowsRunner
           localSource.episodes.upsert(episodes)
           localSource.myShows.insert(listOf(myShows))
         }
+        groupingsRepository.seedHint(IdTmdb(show.tmdbId), show.groupId.orEmpty())
 
         localCollection.add(show.tmdbId)
         Timber.d("Added to My Shows ${show.tmdbId} ...")
@@ -234,6 +239,7 @@ internal class BackupImportShowsRunner
           localSource.episodes.upsert(episodes)
           localSource.archiveShows.insert(hiddenShow)
         }
+        groupingsRepository.seedHint(IdTmdb(show.tmdbId), show.groupId.orEmpty())
 
         localCollection.add(show.tmdbId)
         Timber.d("Added to Hidden ${show.tmdbId} ...")
@@ -359,6 +365,7 @@ internal class BackupImportShowsRunner
       Timber.d("Show already in collection. Importing episodes ...")
       withContext(dispatchers.IO) {
         val showEntity = localSource.shows.getById(show.tmdbId) ?: return@withContext
+        groupingsRepository.seedHint(IdTmdb(show.tmdbId), show.groupId.orEmpty())
         val importEpisodes =
           backup.progressEpisodes
             .filter { it.showTmdbId == show.tmdbId }
@@ -379,10 +386,7 @@ internal class BackupImportShowsRunner
 
         for (importEpisode in importEpisodes) {
           val localEpisode =
-            localEpisodes
-              .firstOrNull {
-                it.seasonNumber == importEpisode.seasonNumber && it.episodeNumber == importEpisode.episodeNumber
-              }
+            importEpisode.findIn(localEpisodes, { it.idTmdb }, { it.seasonNumber }, { it.episodeNumber })
 
           if (localEpisode != null) {
             if (!localEpisode.isWatched) {
@@ -482,6 +486,11 @@ internal class BackupImportShowsRunner
         val backupSeason = backupShows.progressSeasons.filter { it.showTmdbId == show.tmdbId }
         val backupEpisodes = backupShows.progressEpisodes.filter { it.showTmdbId == show.tmdbId }
 
+        val remoteIds = remoteSeasons.flatMap { season -> season.episodes.orEmpty().mapNotNull { it.ids?.tmdb } }.toSet()
+        val episodeIndex = BackupEpisodeIndex(backupEpisodes, remoteIds)
+        // An entry that names an episode TMDB still lists is matched whatever numbers it carries, so only the rest are checked against the numbers.
+        val unresolvedEpisodes = backupEpisodes.filterNot { it.episodeTmdbId != null && it.episodeTmdbId in remoteIds }
+
         val unmatchedSeasonsList = mutableListOf<BackupUnmatchedSeason>()
         val remoteSeasonNumbers = remoteSeasons.mapNotNull { it.number }.toSet()
 
@@ -495,7 +504,7 @@ internal class BackupImportShowsRunner
           }
         }
 
-        val episodesBySeason = backupEpisodes.groupBy { it.seasonNumber }
+        val episodesBySeason = unresolvedEpisodes.groupBy { it.seasonNumber }
         for ((seasonNum, episodesInSeason) in episodesBySeason) {
           val remoteSeason = remoteSeasons.find { it.number == seasonNum }
           if (remoteSeason == null) {
@@ -552,8 +561,7 @@ internal class BackupImportShowsRunner
                   .any { it.seasonNumber == remoteSeason.number }
 
               val isWatchedSize =
-                backupEpisodes
-                  .count { it.seasonNumber == remoteSeason.number } == remoteSeason.episodes.size
+                remoteSeason.episodes.all { episodeIndex.find(it.ids.tmdb.id, it.season, it.number) != null }
 
               mappers.season.toDatabase(
                 season = remoteSeason,
@@ -567,12 +575,7 @@ internal class BackupImportShowsRunner
             season.episodes
               ?.filterNot { localEpisodesIds.contains(it.ids?.tmdb) }
               ?.map { episode ->
-                val importEpisode =
-                  backupEpisodes
-                    .find {
-                      it.seasonNumber == episode.season &&
-                        it.episodeNumber == episode.number
-                    }
+                val importEpisode = episodeIndex.find(episode.ids?.tmdb, episode.season, episode.number)
 
                 val watchedAt = importEpisode?.addedAt?.toUtcDateTime()
                 val exportedAt =

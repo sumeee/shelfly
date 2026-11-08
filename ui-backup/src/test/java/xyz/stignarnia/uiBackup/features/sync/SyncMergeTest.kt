@@ -5,6 +5,7 @@ import org.junit.Test
 import xyz.stignarnia.uiBackup.features.sync.model.SyncEntity
 import xyz.stignarnia.uiBackup.features.sync.model.SyncPayload
 import xyz.stignarnia.uiBackup.features.sync.model.SyncTombstoneEntry
+import xyz.stignarnia.uiBackup.model.BackupEpisode
 import xyz.stignarnia.uiBackup.model.BackupList
 import xyz.stignarnia.uiBackup.model.BackupListItem
 import xyz.stignarnia.uiBackup.model.BackupLists
@@ -264,6 +265,65 @@ class SyncMergeTest {
         .map { it.tmdbId },
     )
   }
+
+  @Test
+  fun `Should keep the episode id when the newest copy comes from a version that does not write it`() {
+    val oldCopy = BackupEpisode(showTmdbId = 1, episodeNumber = 26, seasonNumber = 1, addedAt = iso(MAR))
+    val newCopy = oldCopy.copy(addedAt = iso(JAN), episodeTmdbId = 900)
+    val local = scheme().withEpisodes(oldCopy)
+    val peer = payload("tablet", scheme().withEpisodes(newCopy))
+
+    val merged = SyncMerge.merge(local, emptyList(), listOf(peer))
+
+    val episode =
+      merged.state.shows.progressEpisodes
+        .single()
+    assertThat(episode.addedAt).isEqualTo(iso(MAR))
+    assertThat(episode.episodeTmdbId).isEqualTo(900L)
+  }
+
+  @Test
+  fun `Should not give an episode an id that another episode carries`() {
+    val first = BackupEpisode(showTmdbId = 1, episodeNumber = 1, seasonNumber = 1, addedAt = iso(JAN), episodeTmdbId = 900)
+    val second = BackupEpisode(showTmdbId = 1, episodeNumber = 2, seasonNumber = 1, addedAt = iso(JAN))
+
+    val merged = SyncMerge.merge(scheme().withEpisodes(first, second), emptyList(), emptyList())
+
+    assertThat(
+      merged.state.shows.progressEpisodes
+        .map { it.episodeTmdbId },
+    ).containsExactly(900L, null)
+  }
+
+  @Test
+  fun `Should keep the group of a show when the newest copy comes from a version that does not write it`() {
+    val peer = payload("tablet", scheme(myShows = listOf(show(1, JAN).copy(groupId = "abc"))))
+    val local = scheme(myShows = listOf(show(1, MAR)))
+
+    val merged = SyncMerge.merge(local, emptyList(), listOf(peer))
+
+    assertThat(
+      merged.state.shows.collectionHistory
+        .single()
+        .groupId,
+    ).isEqualTo("abc")
+  }
+
+  @Test
+  fun `Should prefer the group of the newest copy when both name one`() {
+    val peer = payload("tablet", scheme(myShows = listOf(show(1, JAN).copy(groupId = "old"))))
+    val local = scheme(myShows = listOf(show(1, MAR).copy(groupId = "new")))
+
+    val merged = SyncMerge.merge(local, emptyList(), listOf(peer))
+
+    assertThat(
+      merged.state.shows.collectionHistory
+        .single()
+        .groupId,
+    ).isEqualTo("new")
+  }
+
+  private fun BackupScheme.withEpisodes(vararg episodes: BackupEpisode) = copy(shows = shows.copy(progressEpisodes = episodes.toList()))
 
   private companion object {
     const val JAN = 1_700_000_000_000L
