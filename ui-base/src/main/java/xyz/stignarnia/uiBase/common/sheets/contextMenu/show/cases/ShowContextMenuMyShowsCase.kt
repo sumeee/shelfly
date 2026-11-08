@@ -94,6 +94,7 @@ class ShowContextMenuMyShowsCase
 
         if (removeLocalData) {
           localSource.episodes.deleteAllUnwatchedForShow(show.tmdbId)
+          localSource.traktSyncLog.delete(show.tmdbId)
           val seasons = localSource.seasons.getAllByShowId(show.tmdbId)
           val episodes = localSource.episodes.getAllByShowId(show.tmdbId)
           val toDelete = mutableListOf<SeasonDb>()

@@ -6,4 +6,6 @@ interface TraktSyncLogLocalDataSource {
   suspend fun getAll(): List<TraktSyncLog>
 
   suspend fun upsert(log: TraktSyncLog)
+
+  suspend fun delete(showTmdbId: Long)
 }

@@ -14,4 +14,7 @@ interface TraktSyncLogDao : TraktSyncLogLocalDataSource {
 
   @Insert(onConflict = OnConflictStrategy.REPLACE)
   override suspend fun upsert(log: TraktSyncLog)
+
+  @Query("DELETE FROM sync_trakt_log WHERE id_show_tmdb = :showTmdbId")
+  override suspend fun delete(showTmdbId: Long)
 }
