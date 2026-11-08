@@ -2,6 +2,8 @@ package xyz.stignarnia.uiProgress.calendar.helpers.filters
 
 import xyz.stignarnia.common.extensions.toLocalZone
 import xyz.stignarnia.dataLocal.database.model.Episode
+import xyz.stignarnia.dataLocal.database.model.effectiveEpisodeNumber
+import xyz.stignarnia.dataLocal.database.model.effectiveSeasonNumber
 import java.time.ZonedDateTime
 import java.time.temporal.ChronoUnit.DAYS
 import javax.inject.Inject
@@ -19,8 +21,8 @@ class CalendarRecentsFilter
       val dateDays = episode.firstAired?.toLocalZone()?.truncatedTo(DAYS)
       val isHistory = dateDays?.isBefore(now.truncatedTo(DAYS)) == true
       val isLast3Months = dateDays?.isAfter(now.truncatedTo(DAYS).minusMonths(3)) == true
-      val isPremiere = if (onlyPremieres) episode.episodeNumber == 1 else true
+      val isPremiere = if (onlyPremieres) episode.effectiveEpisodeNumber == 1 else true
 
-      return episode.seasonNumber != 0 && isPremiere && isHistory && isLast3Months
+      return episode.effectiveSeasonNumber != 0 && isPremiere && isHistory && isLast3Months
     }
   }

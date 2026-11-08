@@ -83,7 +83,7 @@ internal class HistoryItemView : ShowView<HistoryListItem.Episode> {
             String.format(
               ENGLISH,
               context.getString(R.string.textEpisode),
-              item.episode.number,
+              item.episode.displayNumber,
             )
           }
 
@@ -92,18 +92,18 @@ internal class HistoryItemView : ShowView<HistoryListItem.Episode> {
           }
         }
 
-      val isNewSeason = item.episode.number == 1
+      val isNewSeason = item.episode.displayNumber == 1
       if (isNewSeason) {
         itemSubtitle.text = context.getString(R.string.textNewSeason)
-        itemDescription.text = String.format(ENGLISH, context.getString(R.string.textSeason), item.episode.season)
+        itemDescription.text = String.format(ENGLISH, context.getString(R.string.textSeason), item.episode.displaySeason)
       } else {
         itemSubtitle.text =
           String
             .format(
               ENGLISH,
               context.getString(R.string.textSeasonEpisode),
-              item.episode.season,
-              item.episode.number,
+              item.episode.displaySeason,
+              item.episode.displayNumber,
             ).plus(
               item.episode.numberAbs?.let { if (it > 0 && item.show.isAnime) " ($it)" else "" } ?: "",
             )

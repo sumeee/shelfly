@@ -172,11 +172,11 @@ class CalendarWidgetRows(
             ?.let { item.dateFormat?.format(it)?.capitalizeWords() }
         setTextViewText(R.id.calendarWidgetItemDate, date)
 
-        val isNewSeason = item.episode.number == 1
+        val isNewSeason = item.episode.displayNumber == 1
         if (isNewSeason) {
           setTextViewText(
             R.id.calendarWidgetItemOverview,
-            String.format(Locale.ENGLISH, context.getString(R.string.textSeason), item.episode.season),
+            String.format(Locale.ENGLISH, context.getString(R.string.textSeason), item.episode.displaySeason),
           )
           setTextViewText(R.id.calendarWidgetItemBadge, context.getString(R.string.textNewSeason))
         } else {
@@ -197,7 +197,7 @@ class CalendarWidgetRows(
                 String.format(
                   Locale.ENGLISH,
                   context.getString(R.string.textEpisode),
-                  item.episode.number,
+                  item.episode.displayNumber,
                 )
               }
 
@@ -210,8 +210,8 @@ class CalendarWidgetRows(
               .format(
                 Locale.ENGLISH,
                 context.getString(xyz.stignarnia.uiProgress.R.string.textSeasonEpisode),
-                item.episode.season,
-                item.episode.number,
+                item.episode.displaySeason,
+                item.episode.displayNumber,
               ).plus(
                 item.episode.numberAbs?.let { if (it > 0 && item.show.isAnime) " ($it)" else "" } ?: "",
               )

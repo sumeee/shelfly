@@ -3,6 +3,7 @@ package xyz.stignarnia.uiProgress.calendar.cases.items
 import xyz.stignarnia.common.dispatchers.CoroutineDispatchers
 import xyz.stignarnia.dataLocal.LocalDataSource
 import xyz.stignarnia.dataLocal.database.model.Episode
+import xyz.stignarnia.dataLocal.database.model.effectiveEpisodeNumber
 import xyz.stignarnia.repository.TranslationsRepository
 import xyz.stignarnia.repository.images.ShowImagesProvider
 import xyz.stignarnia.repository.mappers.Mappers
@@ -47,7 +48,7 @@ class CalendarRecentsCase
     override fun sortEpisodes() =
       compareByDescending<Episode> { it.firstAired }
         .thenByDescending { it.idShowTmdb }
-        .thenByDescending { it.episodeNumber }
+        .thenByDescending { it.effectiveEpisodeNumber }
 
     override fun isWatched(episode: Episode) = episode.isWatched
 

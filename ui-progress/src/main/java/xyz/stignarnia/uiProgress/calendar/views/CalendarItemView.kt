@@ -85,7 +85,7 @@ class CalendarItemView : ShowView<CalendarListItem.Episode> {
             String.format(
               ENGLISH,
               context.getString(R.string.textEpisode),
-              item.episode.number,
+              item.episode.displayNumber,
             )
           }
 
@@ -94,9 +94,9 @@ class CalendarItemView : ShowView<CalendarListItem.Episode> {
           }
         }
 
-      val isNewSeason = item.episode.number == 1
+      val isNewSeason = item.episode.displayNumber == 1
       if (isNewSeason) {
-        val title = String.format(ENGLISH, context.getString(R.string.textSeason), item.episode.season)
+        val title = String.format(ENGLISH, context.getString(R.string.textSeason), item.episode.displaySeason)
         calendarItemSubtitle.text = context.getString(R.string.textNewSeason)
         calendarItemSubtitle2.text =
           if (item.isSpoilerHidden && item.spoilers?.isEpisodeTitleHidden == true) {
@@ -111,8 +111,8 @@ class CalendarItemView : ShowView<CalendarListItem.Episode> {
             .format(
               ENGLISH,
               context.getString(R.string.textSeasonEpisode),
-              item.episode.season,
-              item.episode.number,
+              item.episode.displaySeason,
+              item.episode.displayNumber,
             ).plus(
               item.episode.numberAbs?.let { if (it > 0 && item.show.isAnime) " ($it)" else "" } ?: "",
             )

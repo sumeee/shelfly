@@ -9,6 +9,8 @@ import xyz.stignarnia.common.extensions.nowUtcDay
 import xyz.stignarnia.common.extensions.toMillis
 import xyz.stignarnia.common.extensions.toZonedDateTime
 import xyz.stignarnia.dataLocal.LocalDataSource
+import xyz.stignarnia.dataLocal.database.model.effectiveEpisodeNumber
+import xyz.stignarnia.dataLocal.database.model.effectiveSeasonNumber
 import xyz.stignarnia.repository.OnHoldItemsRepository
 import xyz.stignarnia.repository.TranslationsRepository
 import xyz.stignarnia.repository.mappers.Mappers
@@ -97,8 +99,8 @@ class AnnouncementManager
                 if (airDate.toMillis() + delay.delayMs >= nowMillis) {
                   showAnnouncementScheduler.scheduleAnnouncement(
                     showDb = show,
-                    episodeNumber = episode.episodeNumber,
-                    episodeSeasonNumber = episode.seasonNumber,
+                    episodeNumber = episode.effectiveEpisodeNumber,
+                    episodeSeasonNumber = episode.effectiveSeasonNumber,
                     episodeDate = episode.firstAired!!,
                     delay = delay,
                     language = language,
@@ -111,8 +113,8 @@ class AnnouncementManager
               else -> {
                 showAnnouncementScheduler.scheduleAnnouncement(
                   showDb = show,
-                  episodeNumber = episode.episodeNumber,
-                  episodeSeasonNumber = episode.seasonNumber,
+                  episodeNumber = episode.effectiveEpisodeNumber,
+                  episodeSeasonNumber = episode.effectiveSeasonNumber,
                   episodeDate = episode.firstAired!!,
                   delay = delay,
                   language = language,

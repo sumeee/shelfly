@@ -34,8 +34,8 @@ internal class HistoryItemsGrouper
             addAll(
               entry.value.sortedWith(
                 compareByDescending<Episode> { it.episode.lastWatchedAt?.toMillis() }
-                  .thenByDescending { it.episode.season }
-                  .thenByDescending { it.episode.number },
+                  .thenByDescending { it.episode.displaySeason }
+                  .thenByDescending { it.episode.displayNumber },
               ),
             )
           }

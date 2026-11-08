@@ -11,6 +11,8 @@ import xyz.stignarnia.common.extensions.toLocalZone
 import xyz.stignarnia.dataLocal.LocalDataSource
 import xyz.stignarnia.dataLocal.database.model.Episode
 import xyz.stignarnia.dataLocal.database.model.Season
+import xyz.stignarnia.dataLocal.database.model.ShowGrouping
+import xyz.stignarnia.dataLocal.database.model.effectiveSeasonNumber
 import xyz.stignarnia.repository.TranslationsRepository
 import xyz.stignarnia.repository.images.ShowImagesProvider
 import xyz.stignarnia.repository.mappers.Mappers
@@ -89,11 +91,18 @@ abstract class CalendarItemsCase(
             acc
           }
         }
-      val episodes = episodesAsync.await()
+      // An episode the chosen group of a show does not list is not part of the show as it is read.
+      val altShowsIds =
+        localSource.showGroupings
+          .getAll()
+          .filter { it.status == ShowGrouping.STATUS_ALT }
+          .map { it.idTmdb }
+          .toSet()
+      val episodes = episodesAsync.await().filterNot { it.idShowTmdb in altShowsIds && it.altSeasonNumber == null }
       val seasons = seasonsAsync.await()
 
       val filteredSeasons = seasons.filter { it.seasonNumber != 0 }.toMutableList()
-      val filteredEpisodes = episodes.filter { it.seasonNumber != 0 }.toMutableList()
+      val filteredEpisodes = episodes.filter { it.effectiveSeasonNumber != 0 }.toMutableList()
 
       watchlistAppender.appendWatchlistShows(
         watchlistShows,

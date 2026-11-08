@@ -134,7 +134,7 @@ class ProgressWidgetRows(
 
     val subtitle =
       String
-        .format(ENGLISH, "S.%02d E.%02d", item.episode?.season, item.episode?.number)
+        .format(ENGLISH, "S.%02d E.%02d", item.episode?.displaySeason, item.episode?.displayNumber)
         .plus(item.episode?.numberAbs?.let { if (it > 0 && item.show.isAnime) " ($it)" else "" } ?: "")
 
     var percent = 0
@@ -159,7 +159,7 @@ class ProgressWidgetRows(
         }
 
         item.episode?.title == "Episode ${item.episode?.number}" -> {
-          String.format(ENGLISH, context.getString(R.string.textEpisode), item.episode?.number)
+          String.format(ENGLISH, context.getString(R.string.textEpisode), item.episode?.displayNumber)
         }
 
         else -> {

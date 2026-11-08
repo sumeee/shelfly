@@ -80,8 +80,8 @@ class ProgressItemView : ShowView<ProgressListItem.Episode> {
           .format(
             ENGLISH,
             context.getString(R.string.textSeasonEpisode),
-            item.episode?.season,
-            item.episode?.number,
+            item.episode?.displaySeason,
+            item.episode?.displayNumber,
           ).plus(
             item.episode?.numberAbs?.let { if (it > 0 && item.show.isAnime) " ($it)" else "" } ?: "",
           )
@@ -114,7 +114,7 @@ class ProgressItemView : ShowView<ProgressListItem.Episode> {
         }
 
         item.episode?.title == "Episode ${item.episode?.number}" -> {
-          String.format(ENGLISH, context.getString(R.string.textEpisode), item.episode.number)
+          String.format(ENGLISH, context.getString(R.string.textEpisode), item.episode.displayNumber)
         }
 
         else -> {

@@ -3,6 +3,8 @@ package xyz.stignarnia.uiProgress.calendar.helpers.filters
 import xyz.stignarnia.common.extensions.isSameDayOrAfter
 import xyz.stignarnia.common.extensions.toLocalZone
 import xyz.stignarnia.dataLocal.database.model.Episode
+import xyz.stignarnia.dataLocal.database.model.effectiveEpisodeNumber
+import xyz.stignarnia.dataLocal.database.model.effectiveSeasonNumber
 import java.time.ZonedDateTime
 import java.time.temporal.ChronoUnit.DAYS
 import javax.inject.Inject
@@ -18,9 +20,9 @@ class CalendarFutureFilter
       onlyPremieres: Boolean,
     ): Boolean {
       val dateDays = episode.firstAired?.toLocalZone()?.truncatedTo(DAYS)
-      val isPremiere = if (onlyPremieres) episode.episodeNumber == 1 else true
+      val isPremiere = if (onlyPremieres) episode.effectiveEpisodeNumber == 1 else true
 
-      return episode.seasonNumber != 0 &&
+      return episode.effectiveSeasonNumber != 0 &&
         isPremiere &&
         dateDays?.isSameDayOrAfter(now) == true
     }
