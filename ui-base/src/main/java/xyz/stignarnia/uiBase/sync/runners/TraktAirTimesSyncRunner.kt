@@ -12,6 +12,7 @@ import xyz.stignarnia.dataRemote.apikey.ApiKeyProvider
 import xyz.stignarnia.dataRemote.trakt.TraktRateLimitedException
 import xyz.stignarnia.repository.shows.ShowsRepository
 import xyz.stignarnia.repository.trakt.TraktAirTimes
+import xyz.stignarnia.uiBase.notifications.AnnouncementManager
 import xyz.stignarnia.uiModel.Show
 import xyz.stignarnia.uiModel.ShowStatus.CANCELED
 import xyz.stignarnia.uiModel.ShowStatus.ENDED
@@ -36,6 +37,7 @@ class TraktAirTimesSyncRunner
     private val localSource: LocalDataSource,
     private val showsRepository: ShowsRepository,
     private val transactions: TransactionsProvider,
+    private val announcementManager: AnnouncementManager,
   ) {
     companion object {
       private const val DELAY_MS = 100L
@@ -52,10 +54,12 @@ class TraktAirTimesSyncRunner
       Timber.i("Shows to look up on Trakt: ${shows.size}.")
 
       var syncCount = 0
+      var updatedCount = 0
       for (show in shows) {
         try {
-          if (sync(show, syncLog[show.tmdbId])) {
+          sync(show, syncLog[show.tmdbId])?.let {
             syncCount++
+            updatedCount += it
           }
         } catch (e: CancellationException) {
           throw e
@@ -69,6 +73,11 @@ class TraktAirTimesSyncRunner
           Timber.e("${show.title}(${show.tmdbId}) Trakt sync error. Skipping... \n$t")
         }
         delay(DELAY_MS)
+      }
+
+      if (updatedCount > 0) {
+        // Scheduled notifications keep the time they were created with, which until now was TMDB's bare date.
+        announcementManager.refreshShowsAnnouncements()
       }
 
       return syncCount
@@ -85,16 +94,16 @@ class TraktAirTimesSyncRunner
       }
 
     /**
-     * Returns whether the show was looked up, which is not the same as having found anything.
+     * Returns how many episodes got a new air time, or null when the show was not looked up at all.
      */
     private suspend fun sync(
       show: Show,
       log: TraktSyncLog?,
-    ): Boolean {
+    ): Int? {
       if (localSource.episodes.getAllByShowId(show.tmdbId).isEmpty()) {
         // Episodes are only stored for shows that were synced or opened.
         // Looking up now would use up the one attempt without anything to apply it to.
-        return false
+        return null
       }
 
       val traktId =
@@ -113,6 +122,6 @@ class TraktAirTimesSyncRunner
         updatedCount = updated.size
       }
       Timber.i("${show.title}(${show.tmdbId}) Trakt synced. Air times: $updatedCount.")
-      return true
+      return updatedCount
     }
   }
