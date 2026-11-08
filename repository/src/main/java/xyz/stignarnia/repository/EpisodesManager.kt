@@ -256,38 +256,27 @@ class EpisodesManager
         val seasonsToAdd = mutableListOf<SeasonDb>()
         val episodesToAdd = mutableListOf<EpisodeDb>()
 
+        val remoteIds = remoteSeasons.flatMap { season -> season.episodes.map { it.ids.tmdb.id } }.toSet()
+        val matcher = LocalEpisodeMatcher(localEpisodes, remoteIds)
+
         remoteSeasons.forEach { remoteSeason ->
           var isAnyEpisodeUnwatched = false
 
           remoteSeason.episodes.forEach { remoteEpisode ->
-            var localEpisode =
-              localEpisodes.find {
-                it.episodeNumber == remoteEpisode.number &&
-                  it.seasonNumber == remoteEpisode.season
-              }
-            if (localEpisode == null) {
-              // Double check by TMDB ID as season/episode combination might be old.
-              localEpisode =
-                localEpisodes.find {
-                  it.idTmdb == remoteEpisode.ids.tmdb.id
-                }
-            }
-
-            val isWatched = localEpisode?.isWatched ?: false
-            if (!isWatched) {
-              isAnyEpisodeUnwatched = true
-            }
-
             val episodeDb =
               mappers.episode
                 .toDatabase(
                   episode = remoteEpisode,
                   season = remoteSeason,
                   showId = show.ids.tmdb,
-                  isWatched = isWatched,
-                  lastExportedAt = localEpisode?.lastExportedAt,
-                  lastWatchedAt = localEpisode?.lastWatchedAt,
-                ).keepingAirTimeOf(localEpisode)
+                  isWatched = false,
+                  lastExportedAt = null,
+                  lastWatchedAt = null,
+                ).carryingOverLocalState(matcher.find(remoteEpisode))
+
+            if (!episodeDb.isWatched) {
+              isAnyEpisodeUnwatched = true
+            }
             episodesToAdd.add(episodeDb)
           }
 
