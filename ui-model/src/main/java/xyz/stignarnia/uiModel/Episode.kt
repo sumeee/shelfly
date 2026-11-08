@@ -32,12 +32,16 @@ data class Episode(
     val EMPTY = Episode(-1, -1, "", Ids.EMPTY, "", -1F, -1, -1, null, -1, -1, null)
   }
 
+  // The season and number the show is read under, which are the alternative ones when its grouping lists this episode.
+  val displaySeason get() = altSeason ?: season
+  val displayNumber get() = altNumber ?: number
+
   fun hasAired(season: Season): Boolean {
     val nowUtc = nowUtc()
     return when (firstAired) {
       null -> {
         season.episodes.any {
-          it.number > number && (it.firstAired != null && nowUtc.isAfter(it.firstAired))
+          it.displayNumber > displayNumber && (it.firstAired != null && nowUtc.isAfter(it.firstAired))
         }
       }
 
