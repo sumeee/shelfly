@@ -7,6 +7,7 @@ import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.stateIn
+import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import timber.log.Timber
 import xyz.stignarnia.common.Config
@@ -18,7 +19,6 @@ import xyz.stignarnia.uiBase.utilities.events.Event
 import xyz.stignarnia.uiBase.utilities.events.MessageEvent
 import xyz.stignarnia.uiBase.utilities.extensions.SUBSCRIBE_STOP_TIMEOUT
 import xyz.stignarnia.uiBase.utilities.extensions.combine
-import xyz.stignarnia.uiBase.utilities.extensions.findReplace
 import xyz.stignarnia.uiBase.viewmodel.ChannelsDelegate
 import xyz.stignarnia.uiBase.viewmodel.DefaultChannelsDelegate
 import xyz.stignarnia.uiModel.Image
@@ -267,17 +267,13 @@ class SearchViewModel
     }
 
     private fun updateItem(new: SearchListItem) {
-      val currentItems = uiState.value.searchItems?.toMutableList()
-      currentItems?.run {
-        findReplace(new) { it.isSameAs(new) }
-      }
-      searchItemsState.value = currentItems
+      // Updated from the source state, because uiState lags behind it and concurrent updates read from there overwrite each other.
+      searchItemsState.update { items -> items?.map { if (it.isSameAs(new)) new else it } }
     }
 
     private fun updateSuggestionsItem(new: SearchListItem) {
-      val currentItems = uiState.value.suggestionsItems?.toMutableList()
-      currentItems?.run { findReplace(new) { it.isSameAs(new) } }
-      suggestionsItemsState.value = currentItems
+      // Updated from the source state, because uiState lags behind it and concurrent updates read from there overwrite each other.
+      suggestionsItemsState.update { items -> items?.map { if (it.isSameAs(new)) new else it } }
     }
 
     private suspend fun onError() {

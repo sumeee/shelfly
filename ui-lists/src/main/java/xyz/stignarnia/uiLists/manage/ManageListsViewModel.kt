@@ -8,9 +8,9 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.stateIn
+import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import xyz.stignarnia.uiBase.utilities.extensions.SUBSCRIBE_STOP_TIMEOUT
-import xyz.stignarnia.uiBase.utilities.extensions.findReplace
 import xyz.stignarnia.uiLists.manage.cases.ManageListsCase
 import xyz.stignarnia.uiLists.manage.recycler.ManageListsItem
 import xyz.stignarnia.uiModel.IdTmdb
@@ -62,9 +62,8 @@ class ManageListsViewModel
     }
 
     private fun updateItem(listItem: ManageListsItem) {
-      val currentItems = uiState.value.items?.toMutableList()
-      currentItems?.findReplace(listItem) { it.list.id == listItem.list.id }
-      itemsState.value = currentItems
+      // Updated from the source state, because uiState lags behind it and concurrent updates read from there overwrite each other.
+      itemsState.update { items -> items?.map { if (it.list.id == listItem.list.id) listItem else it } }
     }
 
     val uiState =

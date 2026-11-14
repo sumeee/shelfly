@@ -11,6 +11,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.stateIn
+import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import timber.log.Timber
 import xyz.stignarnia.common.Config.DEFAULT_LANGUAGE
@@ -20,7 +21,6 @@ import xyz.stignarnia.uiBase.events.EventsManager
 import xyz.stignarnia.uiBase.events.ReloadData
 import xyz.stignarnia.uiBase.utilities.events.Event
 import xyz.stignarnia.uiBase.utilities.extensions.SUBSCRIBE_STOP_TIMEOUT
-import xyz.stignarnia.uiBase.utilities.extensions.findReplace
 import xyz.stignarnia.uiBase.viewmodel.ChannelsDelegate
 import xyz.stignarnia.uiBase.viewmodel.DefaultChannelsDelegate
 import xyz.stignarnia.uiModel.Image
@@ -195,9 +195,8 @@ class MyMoviesViewModel
     }
 
     private fun updateItem(new: MyMoviesItem) {
-      val items = uiState.value.items?.toMutableList()
-      items?.findReplace(new) { it isSameAs new }
-      itemsState.value = items
+      // Updated from the source state, because uiState lags behind it and concurrent updates read from there overwrite each other.
+      itemsState.update { items -> items?.map { if (it isSameAs new) new else it } }
     }
 
     private fun CoroutineScope.toListItemAsync(

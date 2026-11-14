@@ -8,6 +8,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.stateIn
+import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import xyz.stignarnia.repository.images.MovieImagesProvider
 import xyz.stignarnia.repository.images.ShowImagesProvider
@@ -101,9 +102,8 @@ class ListsViewModel
     }
 
     private fun updateItem(newItem: ListsItem) {
-      val currentItems = uiState.value.items?.toMutableList() ?: mutableListOf()
-      currentItems.findReplace(newItem) { it.list.id == newItem.list.id }
-      itemsState.value = currentItems
+      // Updated from the source state, because uiState lags behind it and concurrent updates read from there overwrite each other.
+      itemsState.update { items -> items.orEmpty().map { if (it.list.id == newItem.list.id) newItem else it } }
     }
 
     private fun onEvent(event: EventSync) {

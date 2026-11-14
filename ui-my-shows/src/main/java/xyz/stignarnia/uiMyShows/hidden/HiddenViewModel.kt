@@ -8,6 +8,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.stateIn
+import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import timber.log.Timber
 import xyz.stignarnia.common.Config
@@ -17,7 +18,6 @@ import xyz.stignarnia.uiBase.events.EventsManager
 import xyz.stignarnia.uiBase.events.ReloadData
 import xyz.stignarnia.uiBase.utilities.events.Event
 import xyz.stignarnia.uiBase.utilities.extensions.SUBSCRIBE_STOP_TIMEOUT
-import xyz.stignarnia.uiBase.utilities.extensions.findReplace
 import xyz.stignarnia.uiBase.viewmodel.ChannelsDelegate
 import xyz.stignarnia.uiBase.viewmodel.DefaultChannelsDelegate
 import xyz.stignarnia.uiModel.Image
@@ -114,9 +114,8 @@ class HiddenViewModel
     }
 
     private fun updateItem(new: CollectionListItem) {
-      val currentItems = uiState.value.items.toMutableList()
-      currentItems.findReplace(new) { it.isSameAs(new) }
-      itemsState.value = currentItems
+      // Updated from the source state, because uiState lags behind it and concurrent updates read from there overwrite each other.
+      itemsState.update { items -> items.map { if (it.isSameAs(new)) new else it } }
     }
 
     private fun onEvent(event: EventSync) =

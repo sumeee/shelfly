@@ -7,6 +7,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.stateIn
+import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import xyz.stignarnia.uiBase.utilities.events.Event
 import xyz.stignarnia.uiBase.utilities.extensions.SUBSCRIBE_STOP_TIMEOUT
@@ -55,11 +56,9 @@ class ArtGalleryViewModel
     ) {
       if (imageUrl.isBlank()) return
 
-      val currentImages = uiState.value.images?.toMutableList() ?: mutableListOf()
       val image = Image.createAvailable(Ids.EMPTY, type, family, imageUrl.trim(), CUSTOM)
-      currentImages.add(0, image)
-
-      imagesState.value = currentImages
+      // Updated from the source state, because uiState lags behind it and concurrent updates read from there overwrite each other.
+      imagesState.update { images -> listOf(image) + images.orEmpty() }
     }
 
     val uiState =

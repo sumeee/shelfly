@@ -7,11 +7,11 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.stateIn
+import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import timber.log.Timber
 import xyz.stignarnia.repository.images.MovieImagesProvider
 import xyz.stignarnia.uiBase.utilities.extensions.SUBSCRIBE_STOP_TIMEOUT
-import xyz.stignarnia.uiBase.utilities.extensions.findReplace
 import xyz.stignarnia.uiBase.utilities.extensions.rethrowCancellation
 import xyz.stignarnia.uiBase.viewmodel.ChannelsDelegate
 import xyz.stignarnia.uiBase.viewmodel.DefaultChannelsDelegate
@@ -75,9 +75,8 @@ class MovieDetailsRelatedViewModel
       force: Boolean,
     ) {
       fun updateItem(new: RelatedListItem) {
-        val currentItems = uiState.value.relatedMovies?.toMutableList()
-        currentItems?.findReplace(new) { it isSameAs new }
-        relatedItemsState.value = currentItems
+        // Updated from the source state, because uiState lags behind it and concurrent updates read from there overwrite each other.
+        relatedItemsState.update { items -> items?.map { if (it isSameAs new) new else it } }
       }
 
       viewModelScope.launch {
