@@ -9,7 +9,7 @@
 # Note the app must be running: the PID is resolved once, at startup.
 set -euo pipefail
 
-PACKAGE="${SHELFLY_PACKAGE:-xyz.stignarnia.shelfly.debugoss}"
+PACKAGE="${SHELFLY_PACKAGE:-io.github.sumeee.shelfly.debugoss}"
 
 pid="$(adb shell pidof "$PACKAGE" | tr -d '\r' | awk '{print $1}')"
 if [[ -z "$pid" ]]; then

@@ -14,7 +14,7 @@ param(
 
 $ErrorActionPreference = 'Stop'
 
-$package = if ($env:SHELFLY_PACKAGE) { $env:SHELFLY_PACKAGE } else { 'xyz.stignarnia.shelfly.debugoss' }
+$package = if ($env:SHELFLY_PACKAGE) { $env:SHELFLY_PACKAGE } else { 'io.github.sumeee.shelfly.debugoss' }
 
 # Android Studio on Windows does not put adb on PATH, so fall back to the SDK that Gradle itself uses.
 # The SDK is looked up in the same order Gradle does: the environment first, then sdk.dir in local.properties.

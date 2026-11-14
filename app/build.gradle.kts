@@ -64,7 +64,7 @@ android {
   }
 
   defaultConfig {
-    applicationId = "xyz.stignarnia.shelfly"
+    applicationId = "io.github.sumeee.shelfly"
     minSdk =
       libs.versions.minSdk
         .get()
