@@ -4,9 +4,7 @@
 
 Shelfly is a TV shows and movies tracker for Android that syncs to infrastructure you control.
 
-<a href="https://f-droid.org/packages/xyz.stignarnia.shelfly/"><img alt="Get it on F-Droid" height="80" src="https://fdroid.gitlab.io/artwork/badge/get-it-on.png" /></a>
-&nbsp;&nbsp;
-<a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%22xyz.stignarnia.shelfly%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2Fstignarnia%2Fshelfly%22%2C%22author%22%3A%22stignarnia%22%2C%22name%22%3A%22Shelfly%22%2C%22preferredApkIndex%22%3A0%2C%22additionalSettings%22%3A%22%7B%5C%22includePrereleases%5C%22%3Afalse%2C%5C%22fallbackToOlderReleases%5C%22%3Atrue%2C%5C%22verifyLatestTag%5C%22%3Afalse%2C%5C%22autoApkFilterByArch%5C%22%3Atrue%2C%5C%22appName%5C%22%3A%5C%22Shelfly%5C%22%7D%22%7D"><img alt="Get it on Obtainium" height="80" src="https://raw.githubusercontent.com/ImranR98/Obtainium/main/assets/graphics/badge_obtainium.png" /></a>
+<a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%22io.github.sumeee.shelfly%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2Fsumeee%2Fshelfly%22%2C%22author%22%3A%22sumeee%22%2C%22name%22%3A%22Shelfly%22%2C%22preferredApkIndex%22%3A0%2C%22additionalSettings%22%3A%22%7B%5C%22includePrereleases%5C%22%3Afalse%2C%5C%22fallbackToOlderReleases%5C%22%3Atrue%2C%5C%22verifyLatestTag%5C%22%3Afalse%2C%5C%22autoApkFilterByArch%5C%22%3Atrue%2C%5C%22appName%5C%22%3A%5C%22Shelfly%5C%22%7D%22%7D"><img alt="Get it on Obtainium" height="80" src="https://raw.githubusercontent.com/ImranR98/Obtainium/main/assets/graphics/badge_obtainium.png" /></a>
 &nbsp;&nbsp;
 
 <br clear="left" />
@@ -15,7 +13,18 @@ Shelfly is a TV shows and movies tracker for Android that syncs to infrastructur
 > [!WARNING]
 > **Heads up:** this fork was built almost entirely by an AI coding agent, with a human directing it and reviewing the results. Read the code before you trust it with anything you care about, and keep your own backups.
 
-Shelfly is a fork of [Showly](https://github.com/trakt/showly) (a TV shows and movies tracker for Android) that syncs to infrastructure you control. You can install it from [F-Droid](https://f-droid.org/packages/xyz.stignarnia.shelfly/), track releases with [Obtainium](https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%22xyz.stignarnia.shelfly%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2Fstignarnia%2Fshelfly%22%2C%22author%22%3A%22stignarnia%22%2C%22name%22%3A%22Shelfly%22%2C%22preferredApkIndex%22%3A0%2C%22additionalSettings%22%3A%22%7B%5C%22includePrereleases%5C%22%3Afalse%2C%5C%22fallbackToOlderReleases%5C%22%3Atrue%2C%5C%22verifyLatestTag%5C%22%3Afalse%2C%5C%22autoApkFilterByArch%5C%22%3Atrue%2C%5C%22appName%5C%22%3A%5C%22Shelfly%5C%22%7D%22%7D), or grab the APK straight from the [latest release](https://github.com/stignarnia/shelfly/releases/latest).
+Shelfly is a fork of [Showly](https://github.com/trakt/showly) (a TV shows and movies tracker for Android) that syncs to infrastructure you control. You can track releases with [Obtainium](https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%22io.github.sumeee.shelfly%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2Fsumeee%2Fshelfly%22%2C%22author%22%3A%22sumeee%22%2C%22name%22%3A%22Shelfly%22%2C%22preferredApkIndex%22%3A0%2C%22additionalSettings%22%3A%22%7B%5C%22includePrereleases%5C%22%3Afalse%2C%5C%22fallbackToOlderReleases%5C%22%3Atrue%2C%5C%22verifyLatestTag%5C%22%3Afalse%2C%5C%22autoApkFilterByArch%5C%22%3Atrue%2C%5C%22appName%5C%22%3A%5C%22Shelfly%5C%22%7D%22%7D), or grab the APK straight from the [latest release](https://github.com/sumeee/shelfly/releases/latest).
+
+## This fork
+
+This repository is a fork of [stignarnia/shelfly](https://github.com/stignarnia/shelfly). It adds the following on top of it:
+
+- **Trakt is back, for episode air times only.** TMDB knows the day an episode airs but not the time. With an optional Trakt client ID, set alongside the other API keys in Settings, the app looks up the time of day for each episode and shows it next to the air date. Nothing is synced to Trakt, and without a client ID episodes only show their air date.
+- **Alternative season groupings.** Some shows are split into seasons differently on TMDB than the way they aired, and TMDB keeps the other split as an episode group. For shows that have one, the app reads it and uses its seasons and episode numbers everywhere: show details, progress, calendar, history, widgets and notifications. Watched state is kept per episode, so nothing is lost when a show's grouping changes.
+- **Fixes and small tweaks.** Among them: the default light and dark themes use the Catppuccin palette, WebDAV servers can be reached over plain HTTP, and several scrolling and list-update bugs in Progress and Discover are fixed.
+
+The Obtainium and release links above point at this fork's GitHub releases.
+This fork installs under its own application ID, `io.github.sumeee.shelfly`, so Android treats it as a separate app from the original Shelfly and the two can be installed side by side. It does not see the original's data: to move over, export a backup in the original (Settings → Backup & Restore) and import it here.
 
 ## Screenshots
 
@@ -48,11 +57,11 @@ I think there is little chance this gets merged upstream given the repository's 
 
 ## Differences from upstream
 
-- **Trakt is gone entirely.** TMDB is the only catalog source and all tracking state is local.
+- **Trakt sync is gone.** TMDB is the only catalog source and all tracking state is local. Trakt is contacted for one thing only, episode air times, and only when you supply a Trakt client ID.
 - **WebDAV backup.** Scheduled backup and restore against your own server, alongside the existing local folder target.
 - **You supply the API keys**, at runtime, rather than the build shipping someone else's.
 - The paid tier has been removed, and I aim to reimplement what is possible from scratch and make it open source.
-- Episode notifications fire on the air date rather than at the exact airtime. TMDB exposes a date but no time of day, so the precision is not available.
+- Episode notifications fire on the air date rather than at the exact airtime, unless a Trakt client ID is set. TMDB exposes a date but no time of day, so the precision is only available when Trakt supplies it.
 - **Streaming service filters.** Filters across Discover and your collection use TMDB watch providers for your region rather than fixed TV networks, so availability matches what is actually streamable and works on shows and movies alike.
 - **Themes**, plus a pure-black switch. Light, dark and follow-system, each also available in Material You on Android 14 and later, and AMOLED backgrounds can be turned on for whichever of them ends up dark.
 - **Themed widgets.** The widgets follow the app's theme and pure-black switch instead of being fixed dark, and each one can be customized on its own from its settings on the home screen: hold the widget, tap the settings button to pick a theme or adjust background transparency for that widget alone.
@@ -73,9 +82,10 @@ You need a JDK (any recent one) and either Android Studio or the command-line SD
    ```ini
    tmdbApiKey="your tmdb api key (v3 auth)"
    omdbApiKey="your omdb api key"
+   traktApiKey="your trakt client id"
    ```
 
-   Get them from [TMDB](https://www.themoviedb.org/settings/api) and [OMDB](https://www.omdbapi.com/apikey.aspx). Both are free. OMDB is optional and only supplies IMDb ratings.
+   Get them from [TMDB](https://www.themoviedb.org/settings/api) and [OMDB](https://www.omdbapi.com/apikey.aspx). Both are free. OMDB is optional and only supplies IMDb ratings. `traktApiKey` is optional too: it is the client ID of an app you create at [trakt.tv/oauth/applications](https://trakt.tv/oauth/applications), and it only adds episode air times.
 
 3. Build it:
 
@@ -114,10 +124,12 @@ Streaming availability data is provided by JustWatch.
 
 ## Licence
 
-Shelfly is a fork of [Showly](https://github.com/trakt/showly), created by Michał Drabik and now maintained by Trakt. It is used here under the GNU General Public License v3.0, and Shelfly remains GPL-3.0. See [LICENSE](LICENSE).
+Shelfly is a fork of [Showly](https://github.com/trakt/showly), created by Michał Drabik and now maintained by Trakt. It is used here under the GNU General Public License v3.0, and Shelfly remains GPL-3.0. This repository is in turn a fork of [Shelfly](https://github.com/stignarnia/shelfly) by stignarnia, under the same licence. See [LICENSE](LICENSE).
 
 Copyright (C) Michał Drabik and Trakt — original Showly work.
 
-Copyright (C) 2026 stignarnia — modifications in this fork.
+Copyright (C) 2026 stignarnia — Shelfly modifications.
+
+Copyright (C) 2026 sumeee — modifications in this fork of Shelfly.
 
 This program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU General Public License for more details.
