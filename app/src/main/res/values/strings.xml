@@ -29,6 +29,10 @@
   <string name="textOnboardingOmdbKeyMessage">An OMDb key adds IMDb, Metascore and Rotten Tomatoes ratings to show and movie details. Everything else works without it.\n\nGet a free key at omdbapi.com/apikey.aspx and paste it below, or skip this and add it later in Settings.</string>
   <string name="textOnboardingOmdbKeyHint">OMDb API key</string>
 
+  <string name="textOnboardingTraktKeyTitle">Trakt client ID (optional)</string>
+  <string name="textOnboardingTraktKeyMessage">A Trakt client ID adds the time of day at which episodes air. Without it, episodes only show the air date from TMDB, which provides no time.\n\nCreate a free app at trakt.tv/oauth/applications and paste its client ID below, or skip this and add it later in Settings.</string>
+  <string name="textOnboardingTraktKeyHint">Trakt client ID</string>
+
   <string name="textOnboardingNotificationsTitle">Episode notifications</string>
   <string name="textOnboardingNotificationsMessage">Shelfly can tell you when a new episode of a show you follow airs, and when a film you are waiting for is released.\n\nYou can change this at any time in Settings.</string>
   <string name="textOnboardingNotificationsEnable">Enable</string>

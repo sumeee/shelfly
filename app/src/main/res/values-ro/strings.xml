@@ -30,6 +30,9 @@
   <string name="textOnboardingOmdbKeyTitle">Cheie API OMDb (opțional)</string>
   <string name="textOnboardingOmdbKeyMessage">O cheie OMDb adaugă notele IMDb, Metascore și Rotten Tomatoes la detaliile serialelor și filmelor. Restul funcționează și fără ea.\n\nObține o cheie gratuită de pe omdbapi.com/apikey.aspx și lipește-o mai jos sau sari peste și adaug-o mai târziu în Setări.</string>
   <string name="textOnboardingOmdbKeyHint">Cheie API OMDb</string>
+  <string name="textOnboardingTraktKeyTitle">ID client Trakt (opțional)</string>
+  <string name="textOnboardingTraktKeyMessage">Un ID de client Trakt adaugă ora la care sunt difuzate episoadele. Fără el, episoadele afișează doar data difuzării de la TMDB, care nu oferă și ora.\n\nCreează gratuit o aplicație pe trakt.tv/oauth/applications și lipește mai jos ID-ul ei de client sau sari peste și adaugă-l mai târziu în Setări.</string>
+  <string name="textOnboardingTraktKeyHint">ID client Trakt</string>
   <string name="textOnboardingNotificationsTitle">Notificări pentru episoade</string>
   <string name="textOnboardingNotificationsMessage">Shelfly te poate anunța când apare un episod nou dintr-un serial pe care îl urmărești și când se lansează un film pe care îl aștepți.\n\nPoți schimba asta oricând în Setări.</string>
   <string name="textOnboardingNotificationsEnable">Activează</string>

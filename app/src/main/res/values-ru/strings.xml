@@ -30,6 +30,9 @@
   <string name="textOnboardingOmdbKeyTitle">Ключ API OMDb (необязательно)</string>
   <string name="textOnboardingOmdbKeyMessage">Ключ OMDb добавляет оценки IMDb, Metascore и Rotten Tomatoes в описания сериалов и фильмов. Всё остальное работает и без него.\n\nПолучите бесплатный ключ на omdbapi.com/apikey.aspx и вставьте его ниже или пропустите этот шаг и добавьте ключ позже в настройках.</string>
   <string name="textOnboardingOmdbKeyHint">Ключ API OMDb</string>
+  <string name="textOnboardingTraktKeyTitle">Client ID Trakt (необязательно)</string>
+  <string name="textOnboardingTraktKeyMessage">Client ID Trakt добавляет время выхода эпизодов. Без него у эпизодов отображается только дата выхода из TMDB, где времени нет.\n\nСоздайте бесплатное приложение на trakt.tv/oauth/applications и вставьте ниже его Client ID или пропустите этот шаг и добавьте его позже в настройках.</string>
+  <string name="textOnboardingTraktKeyHint">Client ID Trakt</string>
   <string name="textOnboardingNotificationsTitle">Уведомления о сериях</string>
   <string name="textOnboardingNotificationsMessage">Shelfly может сообщать о выходе новой серии сериала, за которым вы следите, и о премьере фильма, которого вы ждёте.\n\nЭто можно изменить в любой момент в настройках.</string>
   <string name="textOnboardingNotificationsEnable">Включить</string>

@@ -30,6 +30,9 @@
   <string name="textOnboardingOmdbKeyTitle">OMDb API 密钥（可选）</string>
   <string name="textOnboardingOmdbKeyMessage">OMDb 密钥可为剧集和电影详情添加 IMDb、Metascore 和烂番茄评分。其余功能没有它也能正常使用。\n\n在 omdbapi.com/apikey.aspx 免费获取密钥并粘贴到下方，或跳过此步骤，稍后在设置中添加。</string>
   <string name="textOnboardingOmdbKeyHint">OMDb API 密钥</string>
+  <string name="textOnboardingTraktKeyTitle">Trakt 客户端 ID（可选）</string>
+  <string name="textOnboardingTraktKeyMessage">Trakt 客户端 ID 可添加剧集的播出时间。没有它时，剧集仅显示 TMDB 提供的播出日期，TMDB 不提供具体时间。\n\n在 trakt.tv/oauth/applications 免费创建应用并将其客户端 ID 粘贴到下方，或跳过此步骤，稍后在设置中添加。</string>
+  <string name="textOnboardingTraktKeyHint">Trakt 客户端 ID</string>
   <string name="textOnboardingNotificationsTitle">剧集通知</string>
   <string name="textOnboardingNotificationsMessage">Shelfly 可以在你关注的剧集播出新一集时，以及你期待的电影上映时通知你。\n\n你可以随时在设置中更改。</string>
   <string name="textOnboardingNotificationsEnable">启用</string>

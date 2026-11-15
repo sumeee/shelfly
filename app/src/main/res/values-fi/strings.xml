@@ -30,6 +30,9 @@
   <string name="textOnboardingOmdbKeyTitle">OMDb API-avain (valinnainen)</string>
   <string name="textOnboardingOmdbKeyMessage">OMDb-avain lisää IMDb-, Metascore- ja Rotten Tomatoes -arviot sarjojen ja elokuvien tietoihin. Kaikki muu toimii ilmankin.\n\nHanki ilmainen avain osoitteesta omdbapi.com/apikey.aspx ja liitä se alle, tai ohita tämä ja lisää avain myöhemmin asetuksista.</string>
   <string name="textOnboardingOmdbKeyHint">OMDb API-avain</string>
+  <string name="textOnboardingTraktKeyTitle">Trakt-asiakastunnus (valinnainen)</string>
+  <string name="textOnboardingTraktKeyMessage">Trakt-asiakastunnus lisää jaksojen esitysajat. Ilman sitä jaksoista näkyy vain TMDB:n esityspäivä, sillä TMDB ei kerro kellonaikaa.\n\nLuo ilmainen sovellus osoitteessa trakt.tv/oauth/applications ja liitä sen asiakastunnus alle, tai ohita tämä ja lisää tunnus myöhemmin asetuksista.</string>
+  <string name="textOnboardingTraktKeyHint">Trakt-asiakastunnus</string>
   <string name="textOnboardingNotificationsTitle">Jaksoilmoitukset</string>
   <string name="textOnboardingNotificationsMessage">Shelfly voi kertoa, kun seuraamastasi sarjasta tulee uusi jakso ja kun odottamasi elokuva julkaistaan.\n\nVoit muuttaa tätä milloin tahansa asetuksista.</string>
   <string name="textOnboardingNotificationsEnable">Ota käyttöön</string>

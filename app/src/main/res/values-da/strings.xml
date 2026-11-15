@@ -30,6 +30,9 @@
   <string name="textOnboardingOmdbKeyTitle">OMDb API-nøgle (valgfri)</string>
   <string name="textOnboardingOmdbKeyMessage">En OMDb-nøgle tilføjer bedømmelser fra IMDb, Metascore og Rotten Tomatoes til detaljer om serier og film. Alt andet virker uden den.\n\nHent en gratis nøgle på omdbapi.com/apikey.aspx og indsæt den nedenfor, eller spring over og tilføj den senere under Indstillinger.</string>
   <string name="textOnboardingOmdbKeyHint">OMDb API-nøgle</string>
+  <string name="textOnboardingTraktKeyTitle">Trakt klient-ID (valgfrit)</string>
+  <string name="textOnboardingTraktKeyMessage">Et Trakt klient-ID tilføjer det tidspunkt, afsnit sendes på. Uden det viser afsnit kun udsendelsesdatoen fra TMDB, som ikke oplyser noget tidspunkt.\n\nOpret en gratis app på trakt.tv/oauth/applications og indsæt dens klient-ID nedenfor, eller spring over og tilføj det senere under Indstillinger.</string>
+  <string name="textOnboardingTraktKeyHint">Trakt klient-ID</string>
   <string name="textOnboardingNotificationsTitle">Notifikationer om afsnit</string>
   <string name="textOnboardingNotificationsMessage">Shelfly kan fortælle dig, når et nyt afsnit af en serie, du følger, sendes, og når en film, du venter på, udkommer.\n\nDu kan altid ændre dette under Indstillinger.</string>
   <string name="textOnboardingNotificationsEnable">Aktivér</string>

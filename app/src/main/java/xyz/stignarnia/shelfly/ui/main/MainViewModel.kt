@@ -56,7 +56,7 @@ class MainViewModel
     private var welcomeQueue: List<WelcomeStep> = emptyList()
     private var isFirstRunFlow = false
 
-    /** Kept per step, so the TMDB key does not turn up prefilled on the OMDb step. */
+    /** Kept per step, so one service's key does not turn up prefilled on the next key step. */
     private val apiKeyDrafts = mutableMapOf<String, String>()
 
     /**
@@ -143,6 +143,7 @@ class MainViewModel
           when (step) {
             is WelcomeStep.ApiKey.Tmdb -> welcomeCase.setTmdbApiKey(key)
             is WelcomeStep.ApiKey.Omdb -> welcomeCase.setOmdbApiKey(key)
+            is WelcomeStep.ApiKey.Trakt -> welcomeCase.setTraktApiKey(key)
           }
         }
 
@@ -170,7 +171,7 @@ class MainViewModel
         }
 
         // Declining is itself the answer; the step just needs to be recorded.
-        is WelcomeStep.ApiKey.Omdb, is WelcomeStep.Notifications, is WelcomeStep.WebDavSync -> { }
+        is WelcomeStep.ApiKey.Omdb, is WelcomeStep.ApiKey.Trakt, is WelcomeStep.Notifications, is WelcomeStep.WebDavSync -> { }
 
         else -> {
           return

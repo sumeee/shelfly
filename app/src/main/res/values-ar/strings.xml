@@ -30,6 +30,9 @@
   <string name="textOnboardingOmdbKeyTitle">مفتاح OMDb API (اختياري)</string>
   <string name="textOnboardingOmdbKeyMessage">يضيف مفتاح OMDb تقييمات IMDb وMetascore وRotten Tomatoes إلى تفاصيل المسلسلات والأفلام. كل شيء آخر يعمل بدونه.\n\nاحصل على مفتاح مجاني من omdbapi.com/apikey.aspx والصقه أدناه، أو تخطَّ هذه الخطوة وأضفه لاحقاً من الإعدادات.</string>
   <string name="textOnboardingOmdbKeyHint">مفتاح OMDb API</string>
+  <string name="textOnboardingTraktKeyTitle">معرّف عميل Trakt (اختياري)</string>
+  <string name="textOnboardingTraktKeyMessage">يضيف معرّف عميل Trakt وقت عرض الحلقات. بدونه تعرض الحلقات تاريخ العرض من TMDB فقط، إذ لا يوفّر TMDB وقت العرض.\n\nأنشئ تطبيقاً مجانياً على trakt.tv/oauth/applications والصق معرّف العميل أدناه، أو تخطَّ هذه الخطوة وأضفه لاحقاً من الإعدادات.</string>
+  <string name="textOnboardingTraktKeyHint">معرّف عميل Trakt</string>
   <string name="textOnboardingNotificationsTitle">إشعارات الحلقات</string>
   <string name="textOnboardingNotificationsMessage">يمكن لـ Shelfly إعلامك عند عرض حلقة جديدة من مسلسل تتابعه، وعند صدور فيلم تنتظره.\n\nيمكنك تغيير ذلك في أي وقت من الإعدادات.</string>
   <string name="textOnboardingNotificationsEnable">تفعيل</string>

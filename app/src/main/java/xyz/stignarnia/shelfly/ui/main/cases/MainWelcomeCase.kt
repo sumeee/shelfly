@@ -49,6 +49,7 @@ class MainWelcomeCase
         setOf(
           WelcomeStep.Disclaimer.ID,
           WelcomeStep.ApiKey.Omdb.ID,
+          WelcomeStep.ApiKey.Trakt.ID,
           WelcomeStep.Notifications.ID,
           WelcomeStep.WebDavSync.ID,
         )
@@ -68,6 +69,9 @@ class MainWelcomeCase
         }
         if (!apiKeyProvider.hasOmdbApiKey() && WelcomeStep.ApiKey.Omdb.ID !in completed) {
           add(WelcomeStep.ApiKey.Omdb)
+        }
+        if (!apiKeyProvider.hasTraktApiKey() && WelcomeStep.ApiKey.Trakt.ID !in completed) {
+          add(WelcomeStep.ApiKey.Trakt)
         }
         if (WelcomeStep.Notifications.ID !in completed && needsNotificationsPermission()) {
           add(WelcomeStep.Notifications)
@@ -126,6 +130,8 @@ class MainWelcomeCase
     fun setTmdbApiKey(key: String) = apiKeyProvider.setTmdbApiKey(key)
 
     fun setOmdbApiKey(key: String) = apiKeyProvider.setOmdbApiKey(key)
+
+    fun setTraktApiKey(key: String) = apiKeyProvider.setTraktApiKey(key)
 
     /**
      * First run switches episode notifications off because the runtime permission has not been asked for yet, so a grant here has to switch them back on.

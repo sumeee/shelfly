@@ -30,6 +30,9 @@
   <string name="textOnboardingOmdbKeyTitle">OMDb-API-Schlüssel (optional)</string>
   <string name="textOnboardingOmdbKeyMessage">Ein OMDb-Schlüssel ergänzt Details zu Serien und Filmen um Bewertungen von IMDb, Metascore und Rotten Tomatoes. Alles andere funktioniert auch ohne ihn.\n\nHol dir einen kostenlosen Schlüssel auf omdbapi.com/apikey.aspx und füge ihn unten ein, oder überspringe das und trage ihn später in den Einstellungen nach.</string>
   <string name="textOnboardingOmdbKeyHint">OMDb-API-Schlüssel</string>
+  <string name="textOnboardingTraktKeyTitle">Trakt-Client-ID (optional)</string>
+  <string name="textOnboardingTraktKeyMessage">Eine Trakt-Client-ID ergänzt die Uhrzeit, zu der Folgen ausgestrahlt werden. Ohne sie zeigen Folgen nur das Ausstrahlungsdatum von TMDB, das keine Uhrzeit liefert.\n\nErstelle kostenlos eine App auf trakt.tv/oauth/applications und füge ihre Client-ID unten ein, oder überspringe das und trage sie später in den Einstellungen nach.</string>
+  <string name="textOnboardingTraktKeyHint">Trakt-Client-ID</string>
   <string name="textOnboardingNotificationsTitle">Benachrichtigungen zu Folgen</string>
   <string name="textOnboardingNotificationsMessage">Shelfly kann dir sagen, wenn eine neue Folge einer Serie läuft, der du folgst, und wenn ein Film erscheint, auf den du wartest.\n\nDu kannst das jederzeit in den Einstellungen ändern.</string>
   <string name="textOnboardingNotificationsEnable">Aktivieren</string>

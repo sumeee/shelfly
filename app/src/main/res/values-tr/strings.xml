@@ -30,6 +30,9 @@
   <string name="textOnboardingOmdbKeyTitle">OMDb API anahtarı (isteğe bağlı)</string>
   <string name="textOnboardingOmdbKeyMessage">OMDb anahtarı, dizi ve film ayrıntılarına IMDb, Metascore ve Rotten Tomatoes puanlarını ekler. Geri kalan her şey onsuz da çalışır.\n\nomdbapi.com/apikey.aspx adresinden ücretsiz bir anahtar alıp aşağıya yapıştırın ya da bunu atlayıp daha sonra Ayarlar\'dan ekleyin.</string>
   <string name="textOnboardingOmdbKeyHint">OMDb API anahtarı</string>
+  <string name="textOnboardingTraktKeyTitle">Trakt istemci kimliği (isteğe bağlı)</string>
+  <string name="textOnboardingTraktKeyMessage">Trakt istemci kimliği, bölümlerin yayın saatini ekler. Olmadan bölümlerde yalnızca TMDB\'den gelen yayın tarihi görünür; TMDB saat bilgisi sağlamaz.\n\ntrakt.tv/oauth/applications adresinde ücretsiz bir uygulama oluşturup istemci kimliğini aşağıya yapıştırın ya da bunu atlayıp daha sonra Ayarlar\'dan ekleyin.</string>
+  <string name="textOnboardingTraktKeyHint">Trakt istemci kimliği</string>
   <string name="textOnboardingNotificationsTitle">Bölüm bildirimleri</string>
   <string name="textOnboardingNotificationsMessage">Shelfly, takip ettiğiniz bir dizinin yeni bölümü yayınlandığında ve beklediğiniz bir film çıktığında sizi haberdar edebilir.\n\nBunu istediğiniz zaman Ayarlar\'dan değiştirebilirsiniz.</string>
   <string name="textOnboardingNotificationsEnable">Etkinleştir</string>

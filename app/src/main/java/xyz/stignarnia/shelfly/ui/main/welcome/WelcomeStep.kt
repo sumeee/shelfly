@@ -46,7 +46,7 @@ sealed interface WelcomeStep {
 
   /**
    * A key the user pastes in.
-   * Both services share a screen shape, and differ only in their copy and in whether the flow can move on without an answer.
+   * The services share a screen shape, and differ only in their copy and in whether the flow can move on without an answer.
    */
   sealed interface ApiKey : WelcomeStep {
     @get:StringRes val title: Int
@@ -76,6 +76,20 @@ sealed interface WelcomeStep {
       override val title = R.string.textOnboardingOmdbKeyTitle
       override val message = R.string.textOnboardingOmdbKeyMessage
       override val hint = R.string.textOnboardingOmdbKeyHint
+      override val primaryButton = R.string.textContinue
+      override val secondaryButton = R.string.textSkip
+    }
+
+    /**
+     * Episode air times only, so this one is skippable in the same way as [Omdb].
+     * Without it episodes keep the air date TMDB provides, which carries no time of day.
+     */
+    data object Trakt : ApiKey {
+      const val ID = "API_KEY_TRAKT"
+      override val id = ID
+      override val title = R.string.textOnboardingTraktKeyTitle
+      override val message = R.string.textOnboardingTraktKeyMessage
+      override val hint = R.string.textOnboardingTraktKeyHint
       override val primaryButton = R.string.textContinue
       override val secondaryButton = R.string.textSkip
     }
