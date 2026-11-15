@@ -54,6 +54,12 @@ subprojects {
       //
       // ConvertToWebp catches a PNG that would be smaller as lossless WebP.
       lint.enable += setOf("StringFormatTrivial", "ConvertToWebp")
+
+      // The one check that is turned off, because what it reports is the feature rather than a mistake.
+      // network_security_config.xml permits cleartext in its base config so a WebDAV server on a private network can be reached by plain http.
+      // The address is typed by the user and is usually a bare IP, and domain-config matches hostnames only, so no narrower rule can describe it.
+      // Every built-in endpoint is https, and PRIVACY.md and the README warn about what an http server address exposes.
+      lint.disable += "InsecureBaseConfiguration"
     }
 
     extensions.configure<KotlinAndroidProjectExtension>("kotlin") {

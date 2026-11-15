@@ -298,7 +298,11 @@ Never suppress or disable dependency version checks in Lint.
 When Lint flags that a newer version of AGP, Kotlin, AndroidX, or another dependency is available, the correct response is to bump the version in `gradle/libs.versions.toml`.
 Compile, run the test suites, see if anything breaks, and adapt the code to what the new version requires.
 
-The four `ktlint_standard_* = disabled` keys in `.editorconfig` are the exception, and the one that is a judgement call carries its reason in a comment beside it.
+One Lint check is disabled, `InsecureBaseConfiguration`, in the root `build.gradle.kts` with its reason beside it.
+It reports the cleartext base config that plain-http WebDAV servers depend on, so the finding is the feature and there is nothing to fix short of removing it.
+It is not a precedent: any other finding still gets fixed.
+
+The four `ktlint_standard_* = disabled` keys in `.editorconfig` are the other exception, and the one that is a judgement call carries its reason in a comment beside it.
 They were held to the same test rather than grandfathered: every one was deleted, `ktlint` was re-run, and `ktlint --format` was tried on the result.
 Eight did not survive that.
 Seven were fully autocorrectable - `import-ordering`, `string-template-indent`, `spacing-between-declarations-with-annotations`, `multiline-expression-wrapping`, `no-empty-first-line-in-class-body`, `annotation` and `blank-line-between-when-conditions` - so they were enabled and the tree formatted to match.
