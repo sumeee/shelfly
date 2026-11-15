@@ -1,3 +1,8 @@
-Shelfly 4.0.11
+Shelfly 4.1.0
 
-• Se solucionó un cierre inesperado al abrir la pantalla de importación en Copia de seguridad y restauración.
+• Un ID de cliente de Trakt opcional añade las horas de emisión de los episodios.
+• Agrupaciones alternativas de temporadas de TMDB.
+• Nuevos colores predeterminados para los temas claro y oscuro (Catppuccin).
+• La copia de seguridad WebDAV funciona también con servidores http simples.
+• La lista Progreso mantiene su posición tras marcar un episodio como visto.
+• Se han corregido problemas de desplazamiento, de seguimiento de episodios y de carga de pósteres.

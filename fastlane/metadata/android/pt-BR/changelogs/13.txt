@@ -1,0 +1,6 @@
+• Um ID de cliente Trakt opcional adiciona os horários de exibição dos episódios.
+• Agrupamentos alternativos de temporadas do TMDB.
+• Novas cores padrão para os temas claro e escuro (Catppuccin).
+• O backup WebDAV também funciona com servidores http simples.
+• A lista Progresso mantém a posição depois de marcar um episódio como assistido.
+• Corrigidos problemas de rolagem, de acompanhamento de episódios e de carregamento de pôsteres.

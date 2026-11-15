@@ -1,3 +1,8 @@
-Shelfly 4.0.11
+Shelfly 4.1.0
 
-• Rettede et nedbrud ved åbning af importskærmen under Sikkerhedskopiering og gendannelse.
+• Et valgfrit Trakt-klient-id tilføjer sendetidspunkter for afsnit.
+• Alternative sæsongrupperinger fra TMDB.
+• Nye standardfarver til lyst og mørkt tema (Catppuccin).
+• WebDAV-sikkerhedskopiering fungerer også med almindelige http-servere.
+• Listen Fremskridt bevarer sin placering, når et afsnit markeres som set.
+• Rettet problemer med rulning, sporing af afsnit og indlæsning af plakater.

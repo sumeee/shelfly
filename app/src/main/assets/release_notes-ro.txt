@@ -1,3 +1,8 @@
-Shelfly 4.0.11
+Shelfly 4.1.0
 
-• S-a remediat o oprire neașteptată la deschiderea ecranului de import din Copiere de rezervă și restaurare.
+• Un ID de client Trakt opțional adaugă orele de difuzare ale episoadelor.
+• Grupări alternative ale sezoanelor din TMDB.
+• Culori implicite noi pentru temele luminoasă și întunecată (Catppuccin).
+• Copierea de rezervă WebDAV funcționează și cu servere http simple.
+• Lista Progres își păstrează poziția după marcarea unui episod ca vizionat.
+• S-au remediat probleme de derulare, de urmărire a episoadelor și de încărcare a posterelor.

@@ -1,3 +1,8 @@
-Shelfly 4.0.11
+Shelfly 4.1.0
 
-• Fixed a crash when opening the Backup & Restore import screen.
+• Optional Trakt client ID adds episode air times.
+• Alternative season groupings from TMDB.
+• New default light and dark colors (Catppuccin).
+• WebDAV backup works with plain http servers.
+• The Progress list keeps its place after marking an episode watched.
+• Fixed scrolling, episode tracking and poster loading issues.

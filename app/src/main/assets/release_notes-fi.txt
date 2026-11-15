@@ -1,3 +1,8 @@
-Shelfly 4.0.11
+Shelfly 4.1.0
 
-• Korjattu kaatuminen avattaessa tuontinäkymää Varmuuskopiointi ja palautus -kohdassa.
+• Valinnainen Trakt-asiakastunnus lisää jaksojen esitysajat.
+• Vaihtoehtoiset kausiryhmittelyt TMDB:stä.
+• Uudet oletusvärit vaalealle ja tummalle teemalle (Catppuccin).
+• WebDAV-varmuuskopiointi toimii myös tavallisten http-palvelimien kanssa.
+• Katselutila-luettelo säilyttää paikkansa, kun jakso merkitään katsotuksi.
+• Korjattu vierityksen, jaksojen seurannan ja julisteiden latauksen ongelmia.

@@ -1,3 +1,8 @@
-Shelfly 4.0.11
+Shelfly 4.1.0
 
-• Absturz beim Öffnen des Import-Bildschirms unter Backup & Wiederherstellung behoben.
+• Eine optionale Trakt-Client-ID ergänzt die Ausstrahlungszeiten von Episoden.
+• Alternative Staffelgruppierungen von TMDB.
+• Neue Standardfarben für das helle und dunkle Design (Catppuccin).
+• WebDAV-Backup funktioniert auch mit einfachen http-Servern.
+• Die Liste „Fortschritt“ behält ihre Position, nachdem eine Episode als gesehen markiert wurde.
+• Fehler beim Scrollen, bei der Episodenverfolgung und beim Laden von Postern behoben.

@@ -1,0 +1,6 @@
+• İsteğe bağlı Trakt istemci kimliği bölümlerin yayın saatlerini ekler.
+• TMDB'den alternatif sezon gruplamaları.
+• Açık ve koyu temalar için yeni varsayılan renkler (Catppuccin).
+• WebDAV yedeklemesi düz http sunucularıyla da çalışır.
+• İlerleme listesi, bir bölüm izlendi olarak işaretlendikten sonra konumunu korur.
+• Kaydırma, bölüm takibi ve afiş yükleme sorunları düzeltildi.
