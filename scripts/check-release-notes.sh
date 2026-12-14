@@ -116,7 +116,8 @@ for loc in $all_locales; do
     failed=1
     continue
   fi
-  char_count="$(wc -m < "$cl_file" | tr -d ' ')"
+  # wc -m counts characters only under a UTF-8 locale and silently counts bytes otherwise, which doubles every Cyrillic or Arabic letter.
+  char_count="$(LC_ALL=C.UTF-8 wc -m < "$cl_file" | tr -d ' ')"
   if [[ "$char_count" -gt 500 ]]; then
     echo "error: fastlane/metadata/android/$fl/changelogs/$code.txt exceeds 500 characters ($char_count chars)." >&2
     failed=1
