@@ -214,6 +214,22 @@ class EpisodesManager
       )
     }
 
+    /**
+     * Marks every episode of [episodeBundles] that is not watched yet, in one transaction.
+     * An episode that is already watched keeps the date it was watched on rather than taking [customDate].
+     */
+    suspend fun setEpisodesWatched(
+      episodeBundles: List<EpisodeBundle>,
+      customDate: ZonedDateTime?,
+    ) {
+      if (episodeBundles.isEmpty()) return
+      transactions.withTransaction {
+        episodeBundles
+          .filterNot { episodesLocalSource.getById(it.show.tmdbId, it.episode.ids.tmdb.id)?.isWatched == true }
+          .forEach { setEpisodeWatched(it, customDate) }
+      }
+    }
+
     suspend fun setEpisodeWatched(
       episodeBundle: EpisodeBundle,
       customDate: ZonedDateTime?,

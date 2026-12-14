@@ -1,2 +1,3 @@
 • Le notifiche dei nuovi episodi possono segnare l'episodio come visto, con Annulla.
 • Toccando la notifica di un nuovo episodio si apre Progressi sulla serie.
+• Segnare un episodio come visto nell'elenco delle stagioni di una serie segna anche gli episodi precedenti, esclusi gli speciali.

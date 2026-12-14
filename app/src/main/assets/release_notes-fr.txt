@@ -2,3 +2,4 @@ Shelfly 4.2.0
 
 • Les notifications de nouvel épisode permettent de marquer l'épisode comme vu, avec annulation possible.
 • Toucher une notification de nouvel épisode ouvre Progression sur la série.
+• Marquer un épisode comme vu dans la liste des saisons d'une série marque aussi les épisodes précédents, hors épisodes spéciaux.

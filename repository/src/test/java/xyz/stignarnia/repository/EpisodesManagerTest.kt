@@ -274,4 +274,23 @@ class EpisodesManagerTest : BaseMockTest() {
       coVerify { episodesSource.setUnwatched(listOf(2L)) }
     }
   }
+
+  @Test
+  fun `Should leave already watched episodes alone when marking several`() {
+    runBlocking {
+      val season = Season.EMPTY.copy(ids = Ids.EMPTY.copy(tmdb = IdTmdb(500)), number = 1, episodeCount = 2)
+      val first = Episode.EMPTY.copy(ids = Ids.EMPTY.copy(tmdb = IdTmdb(1)), season = 1, number = 1, seasonId = IdTmdb(500))
+      val second = first.copy(ids = Ids.EMPTY.copy(tmdb = IdTmdb(2)), number = 2)
+      coEvery { episodesSource.getById(100, 1) } returns episodeDb(1, isWatched = true)
+      coEvery { episodesSource.getById(100, 2) } returns episodeDb(2)
+      coEvery { episodesSource.getAllForSeason(500) } returns listOf(episodeDb(1, isWatched = true), episodeDb(2, isWatched = true))
+      coEvery { seasonsSource.getById(500) } returns seasonDb(episodesCount = 2)
+
+      manager.setEpisodesWatched(listOf(EpisodeBundle(first, season, show), EpisodeBundle(second, season, show)), customDate = null)
+
+      coVerify(exactly = 1) { episodesSource.setWatched(listOf(2), any()) }
+      // Rewriting it would replace the date it was really watched on.
+      coVerify(exactly = 0) { episodesSource.setWatched(listOf(1), any()) }
+    }
+  }
 }

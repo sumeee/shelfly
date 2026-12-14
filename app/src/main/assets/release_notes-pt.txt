@@ -2,3 +2,4 @@ Shelfly 4.2.0
 
 • As notificações de novos episódios podem marcar o episódio como assistido, com opção de desfazer.
 • Tocar numa notificação de novo episódio abre Progresso na série.
+• Marcar um episódio como assistido na lista de temporadas de uma série também marca os episódios anteriores, exceto os especiais.

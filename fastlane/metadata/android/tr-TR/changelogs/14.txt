@@ -1,2 +1,3 @@
 • Yeni bölüm bildirimleri bölümü izlendi olarak işaretleyebilir, Geri al seçeneğiyle.
 • Yeni bölüm bildirimine dokunmak İlerleme'yi dizinin olduğu yerde açar.
+• Bir dizinin sezon listesinde bir bölümü izlendi olarak işaretlemek, özel bölümler hariç önceki bölümleri de işaretler.

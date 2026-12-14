@@ -2,3 +2,4 @@ Shelfly 4.2.0
 
 • New episode notifications can mark the episode as watched, with Undo.
 • Tapping a new episode notification opens Progress at the show.
+• Marking an episode as watched in a show's season list also marks the earlier episodes, except specials.

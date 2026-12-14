@@ -2,3 +2,4 @@ Shelfly 4.2.0
 
 • Powiadomienia o nowych odcinkach pozwalają oznaczyć odcinek jako obejrzany, z możliwością cofnięcia.
 • Dotknięcie powiadomienia o nowym odcinku otwiera Postęp przy serialu.
+• Oznaczenie odcinka jako obejrzanego na liście sezonów serialu oznacza też wcześniejsze odcinki, z wyjątkiem odcinków specjalnych.

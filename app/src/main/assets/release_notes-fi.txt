@@ -2,3 +2,4 @@ Shelfly 4.2.0
 
 • Uusien jaksojen ilmoituksista voi merkitä jakson katsotuksi, ja merkinnän voi kumota.
 • Uuden jakson ilmoituksen napauttaminen avaa Katselutila-luettelon sarjan kohdalta.
+• Kun jakson merkitsee katsotuksi sarjan kausiluettelossa, myös aiemmat jaksot merkitään, erikoisjaksoja lukuun ottamatta.
