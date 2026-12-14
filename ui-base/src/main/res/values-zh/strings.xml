@@ -82,6 +82,9 @@
   <string name="textLast90Days">最近 90 天</string>
   <string name="textNewEpisodeAvailable">新剧集现已更新！</string>
   <string name="textNewEpisodeAvailableSoon">新剧集即将更新！</string>
+  <string name="textNotificationMarkWatched">标记为已观看</string>
+  <string name="textNotificationMarkedWatched">已标记为已观看</string>
+  <string name="textNotificationUndo">撤销</string>
   <string name="textNewSeasonAvailable">新一季现已更新！</string>
   <string name="textNewSeasonAvailableSoon">新一季即将更新！</string>
   <string name="textNewMovieAvailable">电影已经上映！</string>

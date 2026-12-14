@@ -19,6 +19,7 @@ import xyz.stignarnia.uiBase.notifications.schedulers.MovieAnnouncementScheduler
 import xyz.stignarnia.uiBase.notifications.schedulers.MovieAnnouncementScheduler.Companion.ANNOUNCEMENT_MOVIE_WORK_TAG
 import xyz.stignarnia.uiBase.notifications.schedulers.ShowAnnouncementScheduler
 import xyz.stignarnia.uiBase.notifications.schedulers.ShowAnnouncementScheduler.Companion.ANNOUNCEMENT_WORK_TAG
+import xyz.stignarnia.uiBase.notifications.schedulers.ShowAnnouncementScheduler.EpisodeIds
 import java.time.ZonedDateTime
 import java.time.format.DateTimeFormatter
 import javax.inject.Inject
@@ -99,6 +100,7 @@ class AnnouncementManager
                 if (airDate.toMillis() + delay.delayMs >= nowMillis) {
                   showAnnouncementScheduler.scheduleAnnouncement(
                     showDb = show,
+                    episodeIds = EpisodeIds(episode.idTmdb, episode.idSeason),
                     episodeNumber = episode.effectiveEpisodeNumber,
                     episodeSeasonNumber = episode.effectiveSeasonNumber,
                     episodeDate = episode.firstAired!!,
@@ -113,6 +115,7 @@ class AnnouncementManager
               else -> {
                 showAnnouncementScheduler.scheduleAnnouncement(
                   showDb = show,
+                  episodeIds = EpisodeIds(episode.idTmdb, episode.idSeason),
                   episodeNumber = episode.effectiveEpisodeNumber,
                   episodeSeasonNumber = episode.effectiveSeasonNumber,
                   episodeDate = episode.firstAired!!,
@@ -138,6 +141,7 @@ class AnnouncementManager
           if (airDate.toMillis() + delay.delayMs >= nowMillis) {
             showAnnouncementScheduler.scheduleAnnouncement(
               showDb = show,
+              episodeIds = null,
               episodeNumber = 1,
               episodeSeasonNumber = 1,
               episodeDate = airDate,
@@ -150,6 +154,7 @@ class AnnouncementManager
         } else {
           showAnnouncementScheduler.scheduleAnnouncement(
             showDb = show,
+            episodeIds = null,
             episodeNumber = 1,
             episodeSeasonNumber = 1,
             episodeDate = airDate,

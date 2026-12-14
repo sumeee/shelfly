@@ -8,5 +8,15 @@
   <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
   <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
 
-  <application android:supportsRtl="true" />
+  <application android:supportsRtl="true">
+
+    <!--
+      Handles the buttons on episode announcements.
+      Not exported: only this app's own PendingIntents start it, and an explicit intent needs no intent filter.
+    -->
+    <receiver
+      android:name=".notifications.AnnouncementActionReceiver"
+      android:exported="false"
+    />
+  </application>
 </manifest>

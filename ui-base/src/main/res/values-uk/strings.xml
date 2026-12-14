@@ -97,6 +97,9 @@
   <string name="textLast90Days">Останні 90 днів</string>
   <string name="textNewEpisodeAvailable">Нова серія вже доступна!</string>
   <string name="textNewEpisodeAvailableSoon">Нова серія буде доступна найближчим часом!</string>
+  <string name="textNotificationMarkWatched">Позначити переглянутою</string>
+  <string name="textNotificationMarkedWatched">Позначено як переглянуту</string>
+  <string name="textNotificationUndo">Скасувати</string>
   <string name="textNewSeasonAvailable">Новий сезон вже доступний!</string>
   <string name="textNewSeasonAvailableSoon">Новий сезон буде доступний найближчим часом!</string>
   <string name="textNewMovieAvailable">Фільм вийшов в прокат!</string>

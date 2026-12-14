@@ -1,0 +1,2 @@
+• Powiadomienia o nowych odcinkach pozwalają oznaczyć odcinek jako obejrzany, z możliwością cofnięcia.
+• Dotknięcie powiadomienia o nowym odcinku otwiera Postęp przy serialu.

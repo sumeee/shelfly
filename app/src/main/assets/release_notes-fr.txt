@@ -1,8 +1,4 @@
-Shelfly 4.1.0
+Shelfly 4.2.0
 
-• Un identifiant client Trakt facultatif ajoute les heures de diffusion des épisodes.
-• Regroupements alternatifs des saisons depuis TMDB.
-• Nouvelles couleurs par défaut pour les thèmes clair et sombre (Catppuccin).
-• La sauvegarde WebDAV fonctionne aussi avec des serveurs http simples.
-• La liste Progression conserve sa position après avoir marqué un épisode comme vu.
-• Correction de problèmes de défilement, de suivi des épisodes et de chargement des affiches.
+• Les notifications de nouvel épisode permettent de marquer l'épisode comme vu, avec annulation possible.
+• Toucher une notification de nouvel épisode ouvre Progression sur la série.

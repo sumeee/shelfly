@@ -1,0 +1,2 @@
+• Notifikationer om nye afsnit kan markere afsnittet som set, med Fortryd.
+• Et tryk på en notifikation om et nyt afsnit åbner Fremskridt ved serien.

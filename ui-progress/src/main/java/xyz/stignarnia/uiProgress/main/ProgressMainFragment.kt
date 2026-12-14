@@ -13,6 +13,7 @@ import androidx.fragment.app.viewModels
 import androidx.viewpager2.widget.ViewPager2
 import com.google.android.material.tabs.TabLayoutMediator
 import dagger.hilt.android.AndroidEntryPoint
+import kotlinx.coroutines.flow.filterNotNull
 import xyz.stignarnia.uiBackup.features.imports.BackupImportFragment
 import xyz.stignarnia.uiBase.BaseFragment
 import xyz.stignarnia.uiBase.common.OnScrollResetListener
@@ -24,6 +25,7 @@ import xyz.stignarnia.uiBase.common.sheets.dateSelection.DateSelectionBottomShee
 import xyz.stignarnia.uiBase.common.sheets.dateSelection.DateSelectionBottomSheet.Companion.REQUEST_DATE_SELECTION
 import xyz.stignarnia.uiBase.common.sheets.dateSelection.DateSelectionBottomSheet.Companion.RESULT_DATE_SELECTION
 import xyz.stignarnia.uiBase.common.sheets.dateSelection.DateSelectionBottomSheet.Result
+import xyz.stignarnia.uiBase.notifications.ProgressFocusRequest
 import xyz.stignarnia.uiBase.utilities.events.Event
 import xyz.stignarnia.uiBase.utilities.extensions.add
 import xyz.stignarnia.uiBase.utilities.extensions.dimenToPx
@@ -56,6 +58,7 @@ import xyz.stignarnia.uiProgress.R
 import xyz.stignarnia.uiProgress.databinding.FragmentProgressMainBinding
 import xyz.stignarnia.uiProgress.main.adapters.ProgressMainAdapter
 import java.time.ZonedDateTime
+import javax.inject.Inject
 
 @AndroidEntryPoint
 class ProgressMainFragment :
@@ -65,6 +68,8 @@ class ProgressMainFragment :
   companion object {
     private const val TRANSLATION_DURATION = 225L
   }
+
+  @Inject lateinit var progressFocusRequest: ProgressFocusRequest
 
   override val navigationId = R.id.progressMainFragment
 
@@ -105,6 +110,7 @@ class ProgressMainFragment :
       { viewModel.uiState.collect { render(it) } },
       { viewModel.messageFlow.collect { showSnack(it) } },
       { viewModel.eventFlow.collect { handleEvent(it) } },
+      { progressFocusRequest.changes.filterNotNull().collect { if (progressFocusRequest.current() != null) showProgressPage() } },
       doAfterLaunch = { viewModel.loadProgress() },
     )
   }
@@ -244,13 +250,15 @@ class ProgressMainFragment :
     }
   }
 
-  fun openShowDetails(show: Show) {
+  fun openShowDetails(show: Show) = openShowDetails(show.tmdbId)
+
+  fun openShowDetails(showId: Long) {
     with(binding) {
       hideNavigation()
       progressMainRoot
         .fadeOut(150) {
           if (findNavControl()?.currentDestination?.id == R.id.progressMainFragment) {
-            val bundle = Bundle().apply { putLong(ARG_SHOW_ID, show.tmdbId) }
+            val bundle = Bundle().apply { putLong(ARG_SHOW_ID, showId) }
             navigateToSafe(R.id.actionProgressFragmentToShowDetailsFragment, bundle)
             if (isSearching) exitSearch()
           } else {
@@ -349,6 +357,16 @@ class ProgressMainFragment :
         clearFocus()
       }
     }
+  }
+
+  /**
+   * Brings the progress list forward for a show the list is about to scroll to: it is the only page with a row per show, and a search would hide the row.
+   * The list itself does the scrolling, once it has loaded.
+   */
+  private fun showProgressPage() {
+    if (isSearching) exitSearch()
+    resetTranslations(duration = 0)
+    binding.progressMainPager.setCurrentItem(0, false)
   }
 
   fun toggleCalendarMode() {

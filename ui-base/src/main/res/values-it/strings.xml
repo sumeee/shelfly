@@ -92,6 +92,9 @@
   <string name="textLast90Days">Ultimi 90 giorni</string>
   <string name="textNewEpisodeAvailable">Nuovo episodio disponibile ora!</string>
   <string name="textNewEpisodeAvailableSoon">Nuovo episodio disponibile a breve!</string>
+  <string name="textNotificationMarkWatched">Segna come visto</string>
+  <string name="textNotificationMarkedWatched">Segnato come visto</string>
+  <string name="textNotificationUndo">Annulla</string>
   <string name="textNewSeasonAvailable">Nuova stagione disponibile ora!</string>
   <string name="textNewSeasonAvailableSoon">Nuova stagione disponibile a breve!</string>
   <string name="textNewMovieAvailable">Il film è uscito!</string>

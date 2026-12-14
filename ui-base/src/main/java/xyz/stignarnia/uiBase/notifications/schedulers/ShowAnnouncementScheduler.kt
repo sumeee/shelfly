@@ -39,10 +39,20 @@ class ShowAnnouncementScheduler
       private const val ANNOUNCEMENT_STATIC_DELAY_MS = 60000 // 1 min
     }
 
+    /**
+     * The stored episode a notification announces, which is what lets it offer to mark that episode watched.
+     * A watchlist premiere has none, since a show outside My Shows has no episodes stored.
+     */
+    data class EpisodeIds(
+      val episodeId: Long,
+      val seasonId: Long,
+    )
+
     private val logFormatter by lazy { DateTimeFormatter.ofPattern("EEEE, dd MMM yyyy, HH:mm") }
 
     suspend fun scheduleAnnouncement(
       showDb: Show,
+      episodeIds: EpisodeIds?,
       episodeNumber: Int,
       episodeSeasonNumber: Int,
       episodeDate: ZonedDateTime,
@@ -62,6 +72,10 @@ class ShowAnnouncementScheduler
           val episode = context.getString(R.string.textSeasonEpisode, episodeSeasonNumber, episodeNumber)
 
           putLong(AnnouncementWorker.DATA_SHOW_ID, showDb.idTmdb)
+          episodeIds?.let {
+            putLong(AnnouncementWorker.DATA_EPISODE_ID, it.episodeId)
+            putLong(AnnouncementWorker.DATA_SEASON_ID, it.seasonId)
+          }
           putString(AnnouncementWorker.DATA_TITLE, "$title - $episode")
           putString(AnnouncementWorker.DATA_CHANNEL, NotificationChannel.EPISODES_ANNOUNCEMENTS.name)
 

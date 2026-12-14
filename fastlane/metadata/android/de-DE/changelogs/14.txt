@@ -1,0 +1,2 @@
+• Benachrichtigungen zu neuen Episoden können die Episode als gesehen markieren, mit Rückgängig.
+• Ein Tippen auf die Benachrichtigung zu einer neuen Episode öffnet „Fortschritt“ bei der Serie.

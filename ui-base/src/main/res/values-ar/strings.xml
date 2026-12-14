@@ -107,6 +107,9 @@
   <string name="textLast90Days">آخر 90 يوم</string>
   <string name="textNewEpisodeAvailable">توفرت حلقة جديدة!</string>
   <string name="textNewEpisodeAvailableSoon">ستتوفر حلقة جديدة قريباً!</string>
+  <string name="textNotificationMarkWatched">وضع علامة «تمت المشاهدة»</string>
+  <string name="textNotificationMarkedWatched">تم وضع علامة «تمت المشاهدة»</string>
+  <string name="textNotificationUndo">تراجع</string>
   <string name="textNewSeasonAvailable">توفر موسم جديد!</string>
   <string name="textNewSeasonAvailableSoon">موسم جديد قادم قريباً!</string>
   <string name="textNewMovieAvailable">توفر الفيلم!</string>

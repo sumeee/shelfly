@@ -1,8 +1,4 @@
-Shelfly 4.1.0
+Shelfly 4.2.0
 
-• Opcjonalny identyfikator klienta Trakt dodaje godziny emisji odcinków.
-• Alternatywne grupowanie sezonów z TMDB.
-• Nowe domyślne kolory jasnego i ciemnego motywu (Catppuccin).
-• Kopia zapasowa WebDAV działa także ze zwykłymi serwerami http.
-• Lista Postęp zachowuje pozycję po oznaczeniu odcinka jako obejrzanego.
-• Naprawiono problemy z przewijaniem, śledzeniem odcinków i wczytywaniem plakatów.
+• Powiadomienia o nowych odcinkach pozwalają oznaczyć odcinek jako obejrzany, z możliwością cofnięcia.
+• Dotknięcie powiadomienia o nowym odcinku otwiera Postęp przy serialu.

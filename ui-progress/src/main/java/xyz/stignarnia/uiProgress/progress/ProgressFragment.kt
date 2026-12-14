@@ -28,6 +28,7 @@ import xyz.stignarnia.uiBase.common.OnScrollResetListener
 import xyz.stignarnia.uiBase.common.OnSearchClickListener
 import xyz.stignarnia.uiBase.common.WidgetsProvider
 import xyz.stignarnia.uiBase.common.sheets.sortOrder.SortOrderBottomSheet
+import xyz.stignarnia.uiBase.notifications.ProgressFocusRequest
 import xyz.stignarnia.uiBase.utilities.NavigationHost
 import xyz.stignarnia.uiBase.utilities.events.Event
 import xyz.stignarnia.uiBase.utilities.extensions.add
@@ -83,6 +84,8 @@ class ProgressFragment :
 
   @Inject lateinit var webDavSettings: SettingsWebDavRepository
 
+  @Inject lateinit var progressFocusRequest: ProgressFocusRequest
+
   override val navigationId = R.id.progressMainFragment
   private val binding by viewBinding(FragmentProgressBinding::bind)
 
@@ -121,6 +124,7 @@ class ProgressFragment :
           launch { messageFlow.collect { showSnack(it) } }
           launch { eventFlow.collect { handleEvent(it) } }
         }
+        launch { progressFocusRequest.changes.collect { focusRequestedShow() } }
       }
     }
   }
@@ -299,6 +303,8 @@ class ProgressFragment :
     }
 
     setupOverscroll()
+    // Leaving a search with nothing typed changes no query, so no reload follows to look for a requested show; look now.
+    focusRequestedShow()
   }
 
   private fun handleEvent(event: Event<*>) {
@@ -321,11 +327,15 @@ class ProgressFragment :
       with(binding) {
         items?.let {
           val resetScroll = scrollReset?.consume() == true
+          // The requested show is looked for once the list is committed, after the reset or restore has moved it, so the scroll to the row is the last word.
           if (resetScroll) {
-            adapter?.setItems(it, notifyChange = true)
+            adapter?.setItems(it, notifyChange = true, onCommitted = ::focusRequestedShow)
           } else {
             val restoreScroll = captureScroll()
-            adapter?.setItems(it, onCommitted = restoreScroll)
+            adapter?.setItems(it, onCommitted = {
+              restoreScroll?.invoke()
+              focusRequestedShow()
+            })
           }
           renderFiltersEmpty(uiState)
           progressEmptyView.root.visibleIf(it.isEmpty() && filters == null && !isLoading && !isSearching)
@@ -352,6 +362,31 @@ class ProgressFragment :
           openSortOrderDialog(it.first, it.second, it.third)
         }
       }
+    }
+  }
+
+  /**
+   * Scrolls to the show an episode announcement was tapped for, once the whole list has loaded and is on screen.
+   * When the show has no row - a filter hides it, or its next episode is upcoming while upcoming episodes are off - its page is opened instead, so the tap still leads to the show.
+   */
+  private fun focusRequestedShow() {
+    if (view == null || isSearching) return
+    val showId = progressFocusRequest.current() ?: return
+    val settledItems = viewModel.settledItems() ?: return
+    val shownItems = adapter?.getItems() ?: return
+    // The adapter commits a list asynchronously, so until it holds the settled list an absent row proves nothing.
+    if (shownItems != settledItems) return
+
+    progressFocusRequest.consume(showId)
+    val index = shownItems.indexOfFirst { it is ProgressListItem.Episode && it.show.tmdbId == showId }
+    if (index == -1) {
+      requireMainFragment().openShowDetails(showId)
+      return
+    }
+    with(binding.progressRecycler) {
+      stopScroll()
+      requireMainFragment().resetTranslations(duration = 0)
+      (layoutManager as? LinearLayoutManager)?.scrollToPositionWithOffset(index, 0)
     }
   }
 

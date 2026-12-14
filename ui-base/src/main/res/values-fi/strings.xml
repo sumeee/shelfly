@@ -87,6 +87,9 @@
   <string name="textLast90Days">Viimeisinä 90 päivänä</string>
   <string name="textNewEpisodeAvailable">Uusi jakso on julkaistu!</string>
   <string name="textNewEpisodeAvailableSoon">Uusi jakso julkaistaan pian!</string>
+  <string name="textNotificationMarkWatched">Merkitse katsotuksi</string>
+  <string name="textNotificationMarkedWatched">Merkitty katsotuksi</string>
+  <string name="textNotificationUndo">Kumoa</string>
   <string name="textNewSeasonAvailable">Uusi tuotantokausi on julkaistu!</string>
   <string name="textNewSeasonAvailableSoon">Uusi tuotantokausi julkaistaan pian!</string>
   <string name="textNewMovieAvailable">Elokuva on julkaistu!</string>

@@ -1,0 +1,2 @@
+• Uusien jaksojen ilmoituksista voi merkitä jakson katsotuksi, ja merkinnän voi kumota.
+• Uuden jakson ilmoituksen napauttaminen avaa Katselutila-luettelon sarjan kohdalta.

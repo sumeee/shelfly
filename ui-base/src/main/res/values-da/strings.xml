@@ -87,6 +87,9 @@
   <string name="textLast90Days">Sidste 90 Dage</string>
   <string name="textNewEpisodeAvailable">Nyt afsnit er tilgængeligt nu!</string>
   <string name="textNewEpisodeAvailableSoon">Nyt afsnit er snart tilgængeligt!</string>
+  <string name="textNotificationMarkWatched">Markér som set</string>
+  <string name="textNotificationMarkedWatched">Markeret som set</string>
+  <string name="textNotificationUndo">Fortryd</string>
   <string name="textNewSeasonAvailable">Ny sæson er tilgængelig nu!</string>
   <string name="textNewSeasonAvailableSoon">Ny sæson er snart tilgængelig!</string>
   <string name="textNewMovieAvailable">Filmen er blevet udgivet!</string>

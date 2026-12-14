@@ -1,8 +1,4 @@
-Shelfly 4.1.0
+Shelfly 4.2.0
 
-• Optional Trakt client ID adds episode air times.
-• Alternative season groupings from TMDB.
-• New default light and dark colors (Catppuccin).
-• WebDAV backup works with plain http servers.
-• The Progress list keeps its place after marking an episode watched.
-• Fixed scrolling, episode tracking and poster loading issues.
+• New episode notifications can mark the episode as watched, with Undo.
+• Tapping a new episode notification opens Progress at the show.

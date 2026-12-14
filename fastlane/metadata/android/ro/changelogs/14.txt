@@ -1,0 +1,2 @@
+• Notificările pentru episoade noi pot marca episodul ca vizionat, cu opțiunea de anulare.
+• Atingerea unei notificări pentru un episod nou deschide Progres la serialul respectiv.

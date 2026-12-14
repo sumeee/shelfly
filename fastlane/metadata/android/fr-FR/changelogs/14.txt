@@ -1,0 +1,2 @@
+• Les notifications de nouvel épisode permettent de marquer l'épisode comme vu, avec annulation possible.
+• Toucher une notification de nouvel épisode ouvre Progression sur la série.

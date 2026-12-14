@@ -241,6 +241,23 @@ class EpisodesManager
       }
     }
 
+    suspend fun setEpisodeUnwatched(
+      episodeId: Long,
+      seasonId: Long,
+      showId: IdTmdb,
+    ) {
+      val episodeDb = episodesLocalSource.getAllForSeason(seasonId).find { it.idTmdb == episodeId }!!
+      val seasonDb = seasonsLocalSource.getById(seasonId)!!
+      val show = showsRepository.myShows.load(showId)!!
+      setEpisodeUnwatched(
+        EpisodeBundle(
+          episode = mappers.episode.fromDatabase(episodeDb),
+          season = mappers.season.fromDatabase(seasonDb),
+          show = show,
+        ),
+      )
+    }
+
     suspend fun setEpisodeUnwatched(episodeBundle: EpisodeBundle) {
       transactions.withTransaction {
         val (episode, season, show) = episodeBundle

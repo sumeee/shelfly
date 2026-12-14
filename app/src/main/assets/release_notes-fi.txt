@@ -1,8 +1,4 @@
-Shelfly 4.1.0
+Shelfly 4.2.0
 
-• Valinnainen Trakt-asiakastunnus lisää jaksojen esitysajat.
-• Vaihtoehtoiset kausiryhmittelyt TMDB:stä.
-• Uudet oletusvärit vaalealle ja tummalle teemalle (Catppuccin).
-• WebDAV-varmuuskopiointi toimii myös tavallisten http-palvelimien kanssa.
-• Katselutila-luettelo säilyttää paikkansa, kun jakso merkitään katsotuksi.
-• Korjattu vierityksen, jaksojen seurannan ja julisteiden latauksen ongelmia.
+• Uusien jaksojen ilmoituksista voi merkitä jakson katsotuksi, ja merkinnän voi kumota.
+• Uuden jakson ilmoituksen napauttaminen avaa Katselutila-luettelon sarjan kohdalta.

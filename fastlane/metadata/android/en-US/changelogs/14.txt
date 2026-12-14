@@ -1,0 +1,2 @@
+• New episode notifications can mark the episode as watched, with Undo.
+• Tapping a new episode notification opens Progress at the show.

@@ -1,8 +1,4 @@
-Shelfly 4.1.0
+Shelfly 4.2.0
 
-• Un ID de client Trakt opțional adaugă orele de difuzare ale episoadelor.
-• Grupări alternative ale sezoanelor din TMDB.
-• Culori implicite noi pentru temele luminoasă și întunecată (Catppuccin).
-• Copierea de rezervă WebDAV funcționează și cu servere http simple.
-• Lista Progres își păstrează poziția după marcarea unui episod ca vizionat.
-• S-au remediat probleme de derulare, de urmărire a episoadelor și de încărcare a posterelor.
+• Notificările pentru episoade noi pot marca episodul ca vizionat, cu opțiunea de anulare.
+• Atingerea unei notificări pentru un episod nou deschide Progres la serialul respectiv.

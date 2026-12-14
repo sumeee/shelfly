@@ -100,6 +100,9 @@
 
   <string name="textNewEpisodeAvailable">New episode is available now!</string>
   <string name="textNewEpisodeAvailableSoon">New episode will be available soon!</string>
+  <string name="textNotificationMarkWatched">Mark as watched</string>
+  <string name="textNotificationMarkedWatched">Marked as watched</string>
+  <string name="textNotificationUndo">Undo</string>
   <string name="textNewSeasonAvailable">New season is available now!</string>
   <string name="textNewSeasonAvailableSoon">New season will be available soon!</string>
   <string name="textNewMovieAvailable">Movie has been released!</string>

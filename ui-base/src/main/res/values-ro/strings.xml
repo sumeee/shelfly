@@ -92,6 +92,9 @@
   <string name="textLast90Days">Ultimele 90 de zile</string>
   <string name="textNewEpisodeAvailable">Un nou episod este disponibil acum!</string>
   <string name="textNewEpisodeAvailableSoon">Un nou episod va fi disponibil în curând!</string>
+  <string name="textNotificationMarkWatched">Marchează ca vizionat</string>
+  <string name="textNotificationMarkedWatched">Marcat ca vizionat</string>
+  <string name="textNotificationUndo">Anulează</string>
   <string name="textNewSeasonAvailable">Noul sezon este disponibil acum!</string>
   <string name="textNewSeasonAvailableSoon">Un Nou sezon va fi disponibil în curând!</string>
   <string name="textNewMovieAvailable">Filmul a fost lansat!</string>

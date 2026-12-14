@@ -321,6 +321,12 @@ class ProgressViewModel
       scrollState.update { Event(false) }
     }
 
+    /**
+     * The list as loaded, or null while a load is running or while it holds search results rather than every show.
+     * Read live rather than through [uiState], which can lag a step behind a load that has just started.
+     */
+    fun settledItems(): List<ProgressListItem>? = itemsState.value.takeIf { !loadingState.value && searchQuery.isNullOrBlank() }
+
     val uiState =
       combine(
         itemsState,

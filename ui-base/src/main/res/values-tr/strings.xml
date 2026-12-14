@@ -87,6 +87,9 @@
   <string name="textLast90Days">Son 90 Gün</string>
   <string name="textNewEpisodeAvailable">Yeni bölüm yayınlandı!</string>
   <string name="textNewEpisodeAvailableSoon">Yeni bölüm yakında yayınlanacak!</string>
+  <string name="textNotificationMarkWatched">İzlendi olarak işaretle</string>
+  <string name="textNotificationMarkedWatched">İzlendi olarak işaretlendi</string>
+  <string name="textNotificationUndo">Geri al</string>
   <string name="textNewSeasonAvailable">Yeni sezon yayınlandı!</string>
   <string name="textNewSeasonAvailableSoon">Yeni sezon yakında yayınlanacak!</string>
   <string name="textNewMovieAvailable">Film yayınlandı!</string>

@@ -1,0 +1,2 @@
+• Las notificaciones de nuevos episodios pueden marcar el episodio como visto, con opción de deshacer.
+• Al tocar la notificación de un nuevo episodio se abre Progreso en la serie.

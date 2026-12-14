@@ -48,6 +48,8 @@ import xyz.stignarnia.uiBase.events.Event
 import xyz.stignarnia.uiBase.events.EventsManager
 import xyz.stignarnia.uiBase.events.ShowsMoviesSyncComplete
 import xyz.stignarnia.uiBase.network.NetworkStatusProvider
+import xyz.stignarnia.uiBase.notifications.AnnouncementNotifier
+import xyz.stignarnia.uiBase.notifications.ProgressFocusRequest
 import xyz.stignarnia.uiBase.notifications.SyncNotificationManager
 import xyz.stignarnia.uiBase.sync.ShowsMoviesSyncWorker
 import xyz.stignarnia.uiBase.utilities.AndroidVersion
@@ -63,6 +65,7 @@ import xyz.stignarnia.uiBase.utilities.extensions.onClick
 import xyz.stignarnia.uiBase.utilities.extensions.visible
 import xyz.stignarnia.uiBase.utilities.extensions.visibleIf
 import xyz.stignarnia.uiSettings.sections.backup.SettingsBackupFragment
+import xyz.stignarnia.uiWidgets.BaseWidgetProvider.Companion.EXTRA_SHOW_ID
 import javax.inject.Inject
 import kotlin.time.Duration.Companion.seconds
 
@@ -107,6 +110,8 @@ class MainActivity :
   @Inject lateinit var deepLinkResolver: DeepLinkResolver
 
   @Inject lateinit var networkStatusProvider: NetworkStatusProvider
+
+  @Inject lateinit var progressFocusRequest: ProgressFocusRequest
 
   override fun onCreate(savedInstanceState: Bundle?) {
     super.onCreate(savedInstanceState)
@@ -165,6 +170,7 @@ class MainActivity :
     }
     handleAppShortcut(intent)
     handleDebugDestination(intent)
+    handleProgressNotification(intent)
     handleNotification(intent) { hideNavigation(false) }
     handleDeepLink(intent)
   }
@@ -550,6 +556,28 @@ class MainActivity :
 
       else -> {
         Timber.d("Event ignored. Noop.")
+      }
+    }
+  }
+
+  /**
+   * An episode announcement for a show in My Shows opens Progress at the show's row, where its next episode is checked off.
+   * In movies mode the Progress tab lists movies, so the announcement opens the show's page instead, as it did before.
+   */
+  private fun handleProgressNotification(intent: Intent?) {
+    val showId = intent?.getStringExtra(AnnouncementNotifier.EXTRA_PROGRESS_SHOW_ID) ?: return
+    // Taken off the intent for the same reason the shortcut keys are: the replay after a recreation must not scroll the list a second time.
+    intent.removeExtra(AnnouncementNotifier.EXTRA_PROGRESS_SHOW_ID)
+    val id = showId.toLongOrNull() ?: return
+    when (viewModel.getMode()) {
+      SHOWS -> {
+        progressFocusRequest.request(id)
+        navigateToTab(getMenuProgressAction())
+      }
+
+      // Handed on as the extra handleNotification reads, which opens the show's page.
+      MOVIES -> {
+        intent.putExtra(EXTRA_SHOW_ID, showId)
       }
     }
   }

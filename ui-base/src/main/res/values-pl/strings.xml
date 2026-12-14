@@ -97,6 +97,9 @@
   <string name="textLast90Days">Poprzednie 90 Dni</string>
   <string name="textNewEpisodeAvailable">Nowy odcinek jest już dostępny!</string>
   <string name="textNewEpisodeAvailableSoon">Nowy odcinek będzie wkrótce dostępny!</string>
+  <string name="textNotificationMarkWatched">Oznacz jako obejrzany</string>
+  <string name="textNotificationMarkedWatched">Oznaczono jako obejrzany</string>
+  <string name="textNotificationUndo">Cofnij</string>
   <string name="textNewSeasonAvailable">Nowy sezon jest już dostępny!</string>
   <string name="textNewSeasonAvailableSoon">Nowy sezon będzie wkrótce dostępny!</string>
   <string name="textNewMovieAvailable">Nowy film jest już dostępny!</string>
