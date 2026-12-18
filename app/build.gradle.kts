@@ -303,6 +303,9 @@ dependencies {
   ksp(libs.hilt.compiler)
   implementation(libs.hilt.work)
   ksp(libs.hilt.work.compiler)
+  // Hilt reads Kotlin metadata with a library that rejects a newer Kotlin than its own, and the one it brings lags behind Kotlin's releases.
+  // Build-time only: nothing on the processor classpath reaches the app.
+  ksp(libs.kotlin.metadata.jvm)
 
   testImplementation(libs.bundles.testing)
   androidTestImplementation(libs.android.test.runner)

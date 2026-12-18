@@ -86,6 +86,10 @@ class CollectionAdapter(
           LIST_NORMAL -> (holder.itemView as CollectionMovieView).bind(item)
         }
       }
+
+      null -> {
+        throw IllegalStateException()
+      }
     }
   }
 

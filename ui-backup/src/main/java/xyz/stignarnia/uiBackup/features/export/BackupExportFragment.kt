@@ -137,23 +137,24 @@ class BackupExportFragment : BaseFragment<BackupExportViewModel>(R.layout.fragme
   }
 
   private fun validateExportFile(uri: Uri) {
-    readBackupJsonFromFileUseCase(requireContext(), uri).fold(
-      onSuccess = { json ->
-        viewModel
-          .validateExportData(json)
-          .onSuccess {
-            viewModel.onExportValidationSuccess()
-            showShareSnack(uri)
-          }.onFailure {
-            showErrorSnack(it)
-            Timber.e(it)
-          }
-      },
-      onFailure = {
-        showErrorSnack(BackupException(R.string.textBackupErrorRead, cause = it))
-        Timber.e(it)
-      },
-    )
+    val _ =
+      readBackupJsonFromFileUseCase(requireContext(), uri).fold(
+        onSuccess = { json ->
+          viewModel
+            .validateExportData(json)
+            .onSuccess {
+              viewModel.onExportValidationSuccess()
+              showShareSnack(uri)
+            }.onFailure {
+              showErrorSnack(it)
+              Timber.e(it)
+            }
+        },
+        onFailure = {
+          showErrorSnack(BackupException(R.string.textBackupErrorRead, cause = it))
+          Timber.e(it)
+        },
+      )
   }
 
   private fun shareNewExport(uri: Uri) {

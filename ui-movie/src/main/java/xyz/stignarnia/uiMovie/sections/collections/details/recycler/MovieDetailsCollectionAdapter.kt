@@ -70,6 +70,7 @@ class MovieDetailsCollectionAdapter(
     is HeaderItem -> (holder.itemView as MovieDetailsCollectionHeaderView).bind(item)
     is MovieItem -> (holder.itemView as MovieDetailsCollectionItemView).bind(item)
     is LoadingItem -> Unit
+    null -> throw IllegalStateException()
   }
 
   override fun getItemCount() = asyncDiffer.currentList.size

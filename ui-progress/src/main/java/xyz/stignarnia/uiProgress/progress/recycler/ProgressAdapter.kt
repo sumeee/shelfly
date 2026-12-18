@@ -63,6 +63,7 @@ class ProgressAdapter(
     when (val item = asyncDiffer.currentList[position]) {
       is ProgressListItem.Episode -> (holder.itemView as ProgressItemView).bind(item)
       is ProgressListItem.Header -> (holder.itemView as ProgressHeaderView).bind(item)
+      null -> throw IllegalStateException()
     }
   }
 

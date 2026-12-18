@@ -169,7 +169,7 @@ class SyncEngineTest {
     runTest {
       coEvery { remoteSource.upload(any(), any()) } returns Result.failure(RuntimeException("offline"))
 
-      runCatching { SUT.sync(CREDENTIALS) }
+      val _ = runCatching { SUT.sync(CREDENTIALS) }
 
       coVerify(exactly = 1) { settingsSyncRepository.lastError = BackupFailure.UNEXPECTED.name }
     }
@@ -184,7 +184,7 @@ class SyncEngineTest {
         )
       } returns Result.failure(WebDavError.Unreachable(IOException("timeout")))
 
-      runCatching { SUT.sync(CREDENTIALS) }
+      val _ = runCatching { SUT.sync(CREDENTIALS) }
 
       coVerify(exactly = 1) { settingsSyncRepository.lastError = BackupFailure.UNREACHABLE.name }
     }

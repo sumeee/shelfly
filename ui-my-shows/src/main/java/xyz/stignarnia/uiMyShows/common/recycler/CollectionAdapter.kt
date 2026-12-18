@@ -89,6 +89,10 @@ class CollectionAdapter(
           LIST_NORMAL -> (holder.itemView as CollectionShowView).bind(item)
         }
       }
+
+      null -> {
+        throw IllegalStateException()
+      }
     }
   }
 

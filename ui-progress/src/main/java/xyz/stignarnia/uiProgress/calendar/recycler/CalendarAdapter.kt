@@ -68,6 +68,7 @@ class CalendarAdapter(
       is CalendarListItem.Episode -> (holder.itemView as CalendarItemView).bind(item)
       is CalendarListItem.Header -> (holder.itemView as CalendarHeaderView).bind(item, position)
       is CalendarListItem.Filters -> (holder.itemView as CalendarFiltersView).bind(item)
+      null -> throw IllegalStateException()
     }
   }
 

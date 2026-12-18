@@ -105,6 +105,7 @@ class PersonDetailsAdapter(
     is PersonDetailsItem.CreditsMovieItem -> (holder.itemView as PersonDetailsCreditsItemView).bind(item)
     is PersonDetailsItem.CreditsFiltersItem -> (holder.itemView as PersonDetailsFiltersView).bind(item.filters)
     is PersonDetailsItem.CreditsLoadingItem -> Unit
+    null -> throw IllegalStateException()
   }
 
   override fun getItemCount() = asyncDiffer.currentList.size

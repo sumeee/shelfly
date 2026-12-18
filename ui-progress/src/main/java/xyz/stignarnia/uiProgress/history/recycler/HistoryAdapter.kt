@@ -69,6 +69,7 @@ internal class HistoryAdapter(
       is Header -> (holder.itemView as HistoryHeaderView).bind(item, position)
       is Episode -> (holder.itemView as HistoryItemView).bind(item)
       is Filters -> (holder.itemView as HistoryFiltersView).bind(item)
+      null -> throw IllegalStateException()
     }
   }
 

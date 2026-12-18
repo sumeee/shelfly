@@ -64,6 +64,7 @@ class CalendarMoviesAdapter(
       is CalendarMovieListItem.MovieItem -> (holder.itemView as CalendarMoviesItemView).bind(item)
       is CalendarMovieListItem.Header -> (holder.itemView as CalendarMoviesHeaderView).bind(item, position)
       is CalendarMovieListItem.Filters -> (holder.itemView as CalendarMoviesFiltersView).bind(item)
+      null -> throw IllegalStateException()
     }
   }
 
