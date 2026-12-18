@@ -51,5 +51,8 @@ dependencies {
   implementation(libs.hilt.android)
   ksp(libs.hilt.compiler)
 
+  testImplementation(project(":common-test"))
+  testImplementation(libs.bundles.testing)
+
   coreLibraryDesugaring(libs.android.desugar)
 }
