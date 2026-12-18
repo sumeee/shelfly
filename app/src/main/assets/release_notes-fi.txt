@@ -1,5 +1,3 @@
-Shelfly 4.3.0
-
 • Sovelluksella ja sen widgeteillä on uusi, pyöreämpi ulkoasu.
 • Teemojen värit on uudistettu, ja osa teemoista on saanut uuden nimen.
 • Näkymien asettelu on yhtenäisempi.

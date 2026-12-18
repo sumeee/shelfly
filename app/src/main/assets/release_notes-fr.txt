@@ -1,5 +1,3 @@
-Shelfly 4.3.0
-
 • L'application et ses widgets ont un nouveau look, plus arrondi.
 • Les couleurs des thèmes sont rafraîchies et certains thèmes changent de nom.
 • Les écrans ont une présentation plus cohérente.

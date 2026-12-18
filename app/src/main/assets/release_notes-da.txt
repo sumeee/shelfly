@@ -1,5 +1,3 @@
-Shelfly 4.3.0
-
 • Appen og dens widgets har fået et nyt, mere afrundet udseende.
 • Temaernes farver er opdateret, og nogle temaer har fået nye navne.
 • Skærmene har et mere ensartet layout.

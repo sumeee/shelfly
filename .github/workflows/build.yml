@@ -50,7 +50,7 @@ jobs:
           fetch-depth: 0
 
       # First, because these need no toolchain and fail in under a second.
-      # The release step in the build job publishes release_notes.txt as the GitHub Release body, so a heading left on the previous version would ship as the public description of this one.
+      # The release step in the build job publishes release_notes.txt as the GitHub Release body, so notes left over from the previous version would ship as the public description of this one.
       - name: Check release notes
         run: ./scripts/check-release-notes.sh
 

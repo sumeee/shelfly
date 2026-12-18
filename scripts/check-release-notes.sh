@@ -1,13 +1,14 @@
 #!/usr/bin/env bash
-# Check that the release notes shown in the What's New screen match the version being shipped.
+# Check that the release notes shown in the What's New screen were written for the version being shipped.
 #
 # CLAUDE.md treats release_notes.txt as part of "done" rather than a release-time chore, but nothing enforced that until now.
-# A stale heading ships the previous version's notes to users, which is silent - the app renders whatever the file says.
+# Stale notes ship the previous version's list to users, which is silent - the app renders whatever the file says.
 #
 # Verifies:
-#   - the first line is "Shelfly <versionName>", with versionName read from gradle/libs.versions.toml.
-#   - at least one note follows the heading, so a version bump cannot ship an empty list.
-#   - every locale in androidResources.localeFilters has a release_notes-<locale>.txt beside the English file, with the same heading and the same number of notes.
+#   - the file holds at least one note, so a version bump cannot ship an empty list.
+#   - the file does not open with a "Shelfly <versionName>" heading, because the What's New screen and the GitHub Release already show the version above the notes.
+#   - the English notes differ from the Fastlane changelog of the previous versionCode, which is how notes nobody rewrote after a version bump are recognised.
+#   - every locale in androidResources.localeFilters has a release_notes-<locale>.txt beside the English file, with the same number of notes under the same headings.
 #     The count is what catches a note added in English and never translated: the app would otherwise show that language the previous, shorter list without complaint.
 #   - Fastlane and F-Droid changelogs exist under fastlane/metadata/android/<locale>/changelogs/<versionCode>.txt and stay within the 500-character limit.
 #
@@ -40,25 +41,43 @@ if [[ -z "$code" ]]; then
   exit 1
 fi
 
-expected="Shelfly $version"
-# Strip a trailing carriage return so a file saved with CRLF endings does not fail for invisible reasons.
-actual="$(head -n 1 "$notes_file" | tr -d '\r')"
+# Prints the lines of a notes file that carry text.
+# Strips carriage returns so a file saved with CRLF endings does not fail for invisible reasons.
+notes_in() {
+  tr -d '\r' < "$1" | grep '[^[:space:]]' || true
+}
 
-if [[ "$actual" != "$expected" ]]; then
-  echo "error: release notes heading is out of sync with gradle/libs.versions.toml." >&2
-  echo "  expected: $expected" >&2
-  echo "  found:    $actual" >&2
-  echo "" >&2
-  echo "Update the first line of app/src/main/assets/release_notes.txt and start a fresh list beneath it." >&2
+# Prints the number of notes under each heading, as "5" for a plain list or "0 3 2" for one split into New and Fixes.
+# A heading is any line that is not a bullet, and the first number counts the notes above the first heading.
+layout_of() {
+  notes_in "$1" | awk '/^•/ { count++; next } { printf "%d ", count; count = 0 } END { printf "%d", count }'
+}
+
+notes="$(notes_in "$notes_file")"
+if [[ -z "$notes" ]]; then
+  echo "error: app/src/main/assets/release_notes.txt has no notes for $version." >&2
+  echo "Add one bullet per user-visible change, describing what is different in the app." >&2
+  exit 1
+fi
+notes_layout="$(layout_of "$notes_file")"
+notes_count="$(grep -c '^•' <<< "$notes" || true)"
+if [[ "$notes_count" -eq 0 ]]; then
+  echo "error: app/src/main/assets/release_notes.txt has no line starting with a bullet (•)." >&2
   exit 1
 fi
 
-# A heading on its own means the version was bumped but the notes were never written.
-notes_count="$(tail -n +2 "$notes_file" | tr -d '\r' | grep -c '[^[:space:]]' || true)"
-if [[ "$notes_count" -eq 0 ]]; then
-  echo "error: $expected has no notes beneath it." >&2
-  echo "Add one bullet per user-visible change, describing what is different in the app." >&2
-  exit 1
+# The previous release is the highest versionCode below the current one that has a changelog.
+previous_code="$(
+  find "$root/fastlane/metadata/android/en-US/changelogs" -name '*.txt' -exec basename {} .txt \; |
+    awk -v current="$code" '/^[0-9]+$/ && $1 < current + 0 && $1 > max + 0 { max = $1 } END { print max }'
+)"
+if [[ -n "$previous_code" ]]; then
+  previous_notes="$(notes_in "$root/fastlane/metadata/android/en-US/changelogs/$previous_code.txt")"
+  if [[ "$notes" == "$previous_notes" ]]; then
+    echo "error: app/src/main/assets/release_notes.txt still holds the notes of the previous release (code $previous_code)." >&2
+    echo "Start a fresh list for $version (code $code)." >&2
+    exit 1
+  fi
 fi
 
 # Translations.
@@ -70,6 +89,13 @@ if [[ -z "$locales" ]]; then
 fi
 
 failed=0
+for file in "$notes_file" "${notes_file%.txt}"-*.txt; do
+  if notes_in "$file" | head -n 1 | grep -qE '^Shelfly [0-9]'; then
+    echo "error: app/src/main/assets/$(basename "$file") opens with a version heading, which the What's New screen already shows." >&2
+    failed=1
+  fi
+done
+
 for locale in $locales; do
   translated="$root/app/src/main/assets/release_notes-$locale.txt"
   if [[ ! -f "$translated" ]]; then
@@ -77,14 +103,9 @@ for locale in $locales; do
     failed=1
     continue
   fi
-  translated_heading="$(head -n 1 "$translated" | tr -d '\r')"
-  if [[ "$translated_heading" != "$expected" ]]; then
-    echo "error: release_notes-$locale.txt is headed '$translated_heading', expected '$expected'." >&2
-    failed=1
-  fi
-  translated_count="$(tail -n +2 "$translated" | tr -d '\r' | grep -c '[^[:space:]]' || true)"
-  if [[ "$translated_count" -ne "$notes_count" ]]; then
-    echo "error: release_notes-$locale.txt has $translated_count note line(s), the English file has $notes_count." >&2
+  translated_layout="$(layout_of "$translated")"
+  if [[ "$translated_layout" != "$notes_layout" ]]; then
+    echo "error: release_notes-$locale.txt is laid out differently from the English file (notes per heading: $translated_layout, English: $notes_layout)." >&2
     failed=1
   fi
 done
@@ -131,4 +152,4 @@ if [[ "$failed" -ne 0 ]]; then
   exit 1
 fi
 
-echo "release notes and fastlane changelogs OK: $expected (code $code, $notes_count line(s), $(wc -w <<< "$locales") translation(s))"
+echo "release notes and fastlane changelogs OK: $version (code $code, $notes_count note(s), $(wc -w <<< "$locales") translation(s))"

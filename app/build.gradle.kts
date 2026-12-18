@@ -222,13 +222,7 @@ abstract class ExportFastlaneChangelogsTask : DefaultTask() {
     localeMapping.forEach { (assetName, fastlaneLocale) ->
       val assetFile = File(assetsDir, assetName)
       check(assetFile.exists()) { "Missing release notes asset: ${assetFile.path}" }
-      val lines = assetFile.readLines()
-      val changelogContent =
-        lines
-          .drop(1)
-          .dropWhile { it.isBlank() }
-          .joinToString("\n")
-          .trim()
+      val changelogContent = assetFile.readLines().joinToString("\n").trim()
       check(changelogContent.isNotEmpty()) { "No changelog notes found in ${assetFile.path}" }
       check(changelogContent.length <= 500) {
         "Changelog for $fastlaneLocale exceeds 500 characters (${changelogContent.length} chars) in ${assetFile.path}"

@@ -1,5 +1,3 @@
-Shelfly 4.3.0
-
 • Aplicația și widgeturile ei au un aspect nou, mai rotunjit.
 • Culorile temelor au fost reîmprospătate, iar unele teme au nume noi.
 • Ecranele au un aspect mai unitar.
