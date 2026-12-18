@@ -22,9 +22,11 @@ import xyz.stignarnia.uiBase.events.EventsManager
 import xyz.stignarnia.uiBase.events.ReloadData
 import xyz.stignarnia.uiBase.utilities.events.Event
 import xyz.stignarnia.uiBase.utilities.extensions.SUBSCRIBE_STOP_TIMEOUT
+import xyz.stignarnia.uiBase.utilities.extensions.rethrowCancellation
 import xyz.stignarnia.uiBase.viewmodel.ChannelsDelegate
 import xyz.stignarnia.uiBase.viewmodel.DefaultChannelsDelegate
 import xyz.stignarnia.uiModel.Image
+import xyz.stignarnia.uiModel.ImageStatus.UNKNOWN
 import xyz.stignarnia.uiModel.ImageType
 import xyz.stignarnia.uiModel.ImageType.POSTER
 import xyz.stignarnia.uiModel.MyShowsSection.ALL
@@ -155,7 +157,40 @@ class MyShowsViewModel
           itemsState.value = listItems
           itemsUpdateState.value = Event(resetScroll)
           showEmptyViewState.value = shows.isEmpty()
+
+          loadMissingRecentImages(recentShows)
         }
+    }
+
+    /**
+     * The recently added tiles cannot ask for a missing image themselves, so it is loaded for them.
+     * Runs within the job that loaded the tiles, so reloading the page replaces these requests instead of adding to them.
+     */
+    private fun CoroutineScope.loadMissingRecentImages(items: List<MyShowsItem>) {
+      items
+        .filter { it.image.status == UNKNOWN }
+        .forEach { item ->
+          launch {
+            try {
+              val image = imagesProvider.loadRemoteImage(item.show, item.image.type, false)
+              updateRecentImage(item, image)
+            } catch (error: Throwable) {
+              rethrowCancellation(error)
+            }
+          }
+        }
+    }
+
+    private fun updateRecentImage(
+      item: MyShowsItem,
+      image: Image,
+    ) {
+      itemsState.update { items ->
+        items?.map { current ->
+          val section = current.recentsSection ?: return@map current
+          current.copy(recentsSection = section.copy(items = section.items.map { if (it isSameAs item) it.copy(image = image) else it }))
+        }
+      }
     }
 
     fun setSortOrder(

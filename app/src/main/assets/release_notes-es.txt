@@ -4,3 +4,4 @@ Shelfly 4.3.0
 • Los colores de los temas se han renovado y algunos temas tienen nombres nuevos.
 • Las pantallas tienen un diseño más uniforme.
 • Los ajustes están mejor organizados.
+• Los pósteres que a veces no se cargaban ahora se muestran.

@@ -16,7 +16,6 @@ import xyz.stignarnia.uiBase.events.EventsManager
 import xyz.stignarnia.uiBase.events.ReloadData
 import xyz.stignarnia.uiBase.utilities.events.Event
 import xyz.stignarnia.uiBase.utilities.extensions.SUBSCRIBE_STOP_TIMEOUT
-import xyz.stignarnia.uiBase.utilities.extensions.findReplace
 import xyz.stignarnia.uiLists.lists.cases.MainListsCase
 import xyz.stignarnia.uiLists.lists.cases.SortOrderListsCase
 import xyz.stignarnia.uiLists.lists.helpers.ListsItemImage
@@ -88,22 +87,27 @@ class ListsViewModel
               else -> throw IllegalStateException()
             }
 
-          val updateItemImage = itemImage.copy(image = image)
-          val updateImages = item.images.toMutableList()
-          updateImages.findReplace(updateItemImage) { it.getIds()?.tmdb == updateItemImage.getIds()?.tmdb }
-          updateItem(item.copy(images = updateImages))
+          updateItemImage(item, itemImage.copy(image = image))
         } catch (t: Throwable) {
-          val updateItemImage = itemImage.copy(image = Image.createUnavailable(itemImage.image.type))
-          val updateImages = item.images.toMutableList()
-          updateImages.findReplace(updateItemImage) { it.getIds()?.tmdb == updateItemImage.getIds()?.tmdb }
-          updateItem(item.copy(images = updateImages))
+          updateItemImage(item, itemImage.copy(image = Image.createUnavailable(itemImage.image.type)))
         }
       }
     }
 
-    private fun updateItem(newItem: ListsItem) {
-      // Updated from the source state, because uiState lags behind it and concurrent updates read from there overwrite each other.
-      itemsState.update { items -> items.orEmpty().map { if (it.list.id == newItem.list.id) newItem else it } }
+    private fun updateItemImage(
+      item: ListsItem,
+      newImage: ListsItemImage,
+    ) {
+      // Only the one image is replaced in the current row, because the row it was requested from is missing the others that finished loading since.
+      itemsState.update { items ->
+        items?.map { current ->
+          if (current.list.id == item.list.id) {
+            current.copy(images = current.images.map { if (it isSameAs newImage) newImage else it })
+          } else {
+            current
+          }
+        }
+      }
     }
 
     private fun onEvent(event: EventSync) {

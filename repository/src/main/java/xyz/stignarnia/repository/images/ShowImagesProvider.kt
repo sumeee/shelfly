@@ -34,7 +34,8 @@ class ShowImagesProvider
     private val mappers: Mappers,
     private var translationsRepository: TranslationsRepository,
   ) {
-    private val unavailableCache = mutableSetOf<IdTmdb>()
+    // Kept per image type, because a title without one can still have the other.
+    private val unavailableCache = mutableSetOf<Pair<IdTmdb, String>>()
 
     suspend fun findCachedImage(
       show: Show,
@@ -44,7 +45,7 @@ class ShowImagesProvider
         val image = localSource.showImages.getByShowId(show.ids.tmdb.id, type.key)
         when (image) {
           null -> {
-            if (unavailableCache.contains(show.ids.tmdb)) {
+            if (unavailableCache.contains(show.ids.tmdb to type.key)) {
               Image.createUnavailable(type, SHOW)
             } else {
               Image.createUnknown(type, SHOW)
@@ -115,7 +116,7 @@ class ShowImagesProvider
 
         when (image.status) {
           UNAVAILABLE -> {
-            unavailableCache.add(show.ids.tmdb)
+            unavailableCache.add(show.ids.tmdb to type.key)
             localSource.showImages.deleteByShowId(tmdbId.id, image.type.key)
           }
 

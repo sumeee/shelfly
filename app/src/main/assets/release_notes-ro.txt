@@ -4,3 +4,4 @@ Shelfly 4.3.0
 • Culorile temelor au fost reîmprospătate, iar unele teme au nume noi.
 • Ecranele au un aspect mai unitar.
 • Setările sunt mai bine organizate.
+• Posterele care uneori nu se încărcau apar acum.

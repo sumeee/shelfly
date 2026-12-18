@@ -2,3 +2,4 @@
 • As cores dos temas foram renovadas, e alguns temas têm novos nomes.
 • As telas têm um layout mais consistente.
 • As configurações estão mais bem organizadas.
+• Os pôsteres que às vezes não carregavam agora aparecem.

@@ -4,3 +4,4 @@ Shelfly 4.3.0
 • I colori dei temi sono stati rinnovati e alcuni temi hanno un nuovo nome.
 • Le schermate hanno un layout più uniforme.
 • Le impostazioni sono organizzate meglio.
+• Le locandine che a volte non si caricavano ora vengono mostrate.

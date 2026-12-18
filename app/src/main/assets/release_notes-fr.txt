@@ -4,3 +4,4 @@ Shelfly 4.3.0
 • Les couleurs des thèmes sont rafraîchies et certains thèmes changent de nom.
 • Les écrans ont une présentation plus cohérente.
 • Les paramètres sont mieux organisés.
+• Les affiches qui ne se chargeaient pas toujours s'affichent désormais.

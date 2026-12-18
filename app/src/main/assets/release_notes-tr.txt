@@ -4,3 +4,4 @@ Shelfly 4.3.0
 • Tema renkleri yenilendi ve bazı temaların adları değişti.
 • Ekranların düzeni artık daha tutarlı.
 • Ayarlar daha iyi düzenlendi.
+• Bazen yüklenmeyen afişler artık görüntüleniyor.

@@ -2,3 +2,4 @@
 • Kolory motywów zostały odświeżone, a niektóre motywy mają nowe nazwy.
 • Ekrany mają bardziej spójny układ.
 • Ustawienia są lepiej uporządkowane.
+• Plakaty, które czasem się nie wczytywały, są teraz wyświetlane.

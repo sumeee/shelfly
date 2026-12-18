@@ -2,3 +2,4 @@
 • Temaernes farver er opdateret, og nogle temaer har fået nye navne.
 • Skærmene har et mere ensartet layout.
 • Indstillingerne er bedre organiseret.
+• Plakater, der nogle gange ikke blev indlæst, vises nu.

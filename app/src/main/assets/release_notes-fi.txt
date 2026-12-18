@@ -4,3 +4,4 @@ Shelfly 4.3.0
 • Teemojen värit on uudistettu, ja osa teemoista on saanut uuden nimen.
 • Näkymien asettelu on yhtenäisempi.
 • Asetukset on järjestetty selkeämmin.
+• Julisteet, jotka eivät aina latautuneet, näkyvät nyt.

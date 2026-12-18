@@ -4,3 +4,4 @@ Shelfly 4.3.0
 • Theme colors are refreshed, and some themes have new names.
 • Screens share a more consistent layout.
 • Settings are better organized.
+• Posters that sometimes failed to load now show up.

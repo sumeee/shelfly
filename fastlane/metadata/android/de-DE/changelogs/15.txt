@@ -2,3 +2,4 @@
 • Die Farben der Designs wurden aufgefrischt, und einige Designs haben neue Namen.
 • Die Bildschirme sind einheitlicher aufgebaut.
 • Die Einstellungen sind übersichtlicher.
+• Poster, die manchmal nicht geladen wurden, werden jetzt angezeigt.

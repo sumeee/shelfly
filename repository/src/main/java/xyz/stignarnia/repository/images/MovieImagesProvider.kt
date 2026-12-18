@@ -34,7 +34,8 @@ class MovieImagesProvider
     private val mappers: Mappers,
     private var translationsRepository: TranslationsRepository,
   ) {
-    private val unavailableCache = mutableSetOf<IdTmdb>()
+    // Kept per image type, because a title without one can still have the other.
+    private val unavailableCache = mutableSetOf<Pair<IdTmdb, String>>()
 
     suspend fun findCachedImage(
       movie: Movie,
@@ -44,7 +45,7 @@ class MovieImagesProvider
         val image = localSource.movieImages.getByMovieId(movie.ids.tmdb.id, type.key)
         when (image) {
           null -> {
-            if (unavailableCache.contains(movie.ids.tmdb)) {
+            if (unavailableCache.contains(movie.ids.tmdb to type.key)) {
               Image.createUnavailable(type, MOVIE, TMDB)
             } else {
               Image.createUnknown(type, MOVIE, TMDB)
@@ -89,7 +90,7 @@ class MovieImagesProvider
 
         when (image.status) {
           UNAVAILABLE -> {
-            unavailableCache.add(movie.ids.tmdb)
+            unavailableCache.add(movie.ids.tmdb to type.key)
             localSource.movieImages.deleteByMovieId(tmdbId.id, image.type.key)
           }
 

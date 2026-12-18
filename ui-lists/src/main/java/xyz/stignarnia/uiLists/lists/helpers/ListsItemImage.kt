@@ -19,4 +19,7 @@ data class ListsItemImage(
   fun isShow() = show != null
 
   fun isMovie() = movie != null
+
+  /** TMDB numbers shows and movies separately, so an id alone can match one of each. */
+  infix fun isSameAs(other: ListsItemImage) = isShow() == other.isShow() && getIds()?.tmdb == other.getIds()?.tmdb
 }
