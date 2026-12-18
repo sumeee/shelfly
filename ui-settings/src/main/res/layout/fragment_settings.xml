@@ -1,143 +1,154 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ScrollView
+<FrameLayout
   xmlns:android="http://schemas.android.com/apk/res/android"
   xmlns:app="http://schemas.android.com/apk/res-auto"
   xmlns:tools="http://schemas.android.com/tools"
-  android:id="@+id/settingsRoot"
   android:layout_width="match_parent"
   android:layout_height="match_parent"
-  android:clipToPadding="false"
-  android:fillViewport="true"
-  android:overScrollMode="never"
-  android:scrollbars="none"
   tools:background="?attr/colorAppBackground"
-  tools:layout_marginTop="-0dp"
   tools:theme="@style/AppTheme"
 >
 
-  <androidx.constraintlayout.widget.ConstraintLayout
-    android:id="@+id/settingsContent"
+  <ScrollView
+    android:id="@+id/settingsRoot"
     android:layout_width="match_parent"
-    android:layout_height="wrap_content"
-    android:clipChildren="false"
+    android:layout_height="match_parent"
+    android:clipToPadding="false"
+    android:fillViewport="true"
+    android:overScrollMode="never"
+    android:scrollbars="none"
+    tools:background="?attr/colorAppBackground"
+    tools:layout_marginTop="-0dp"
+    tools:theme="@style/AppTheme"
   >
 
-    <com.google.android.material.appbar.MaterialToolbar
-      android:id="@+id/settingsToolbar"
-      android:layout_width="wrap_content"
+    <androidx.constraintlayout.widget.ConstraintLayout
+      android:id="@+id/settingsContent"
+      android:layout_width="match_parent"
       android:layout_height="wrap_content"
-      android:background="?android:windowBackground"
-      android:elevation="@dimen/elevationNormal"
-      app:contentInsetStartWithNavigation="0dp"
-      app:layout_constraintStart_toStartOf="parent"
-      app:layout_constraintTop_toTopOf="parent"
-      app:navigationIcon="@drawable/ic_arrow_back"
-      app:navigationIconTint="?android:attr/textColorPrimary"
-      app:title="@string/textSettings"
-    />
-
-
-    <xyz.stignarnia.uiSettings.views.SettingsFiltersView
-      android:id="@+id/settingsFilters"
-      android:layout_width="wrap_content"
-      android:layout_height="wrap_content"
-      android:layout_marginTop="@dimen/spaceBig"
       android:clipChildren="false"
-      android:clipToPadding="false"
-      android:paddingStart="@dimen/spaceNormal"
-      android:paddingEnd="@dimen/spaceNormal"
-      app:layout_constraintBottom_toTopOf="@id/settingsCategoryApiKeys"
-      app:layout_constraintEnd_toEndOf="parent"
-      app:layout_constraintStart_toStartOf="parent"
-      app:layout_constraintTop_toBottomOf="@id/settingsToolbar"
-      app:layout_goneMarginTop="0dp"
-    />
+    >
 
-    <androidx.fragment.app.FragmentContainerView
-      android:id="@+id/settingsCategoryApiKeys"
-      android:name="xyz.stignarnia.uiSettings.sections.apikeys.SettingsApiKeysFragment"
-      android:layout_width="0dp"
-      android:layout_height="wrap_content"
-      android:layout_marginTop="@dimen/spaceTiny"
-      app:layout_constraintBottom_toTopOf="@id/settingsCategoryGeneral"
-      app:layout_constraintEnd_toEndOf="parent"
-      app:layout_constraintStart_toStartOf="parent"
-      app:layout_constraintTop_toBottomOf="@id/settingsFilters"
-      app:layout_goneMarginTop="0dp"
-      tools:layout="@layout/fragment_settings_api_keys"
-    />
+      <TextView
+        android:id="@+id/settingsTitle"
+        style="@style/ScreenTitle"
+        android:text="@string/textSettings"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+      />
 
-    <androidx.fragment.app.FragmentContainerView
-      android:id="@+id/settingsCategoryGeneral"
-      android:name="xyz.stignarnia.uiSettings.sections.general.SettingsGeneralFragment"
-      android:layout_width="0dp"
-      android:layout_height="wrap_content"
-      app:layout_constraintBottom_toTopOf="@+id/settingsCategoryNotifications"
-      app:layout_constraintEnd_toEndOf="parent"
-      app:layout_constraintStart_toStartOf="parent"
-      app:layout_constraintTop_toBottomOf="@id/settingsCategoryApiKeys"
-      tools:layout="@layout/fragment_settings_general"
-    />
 
-    <androidx.fragment.app.FragmentContainerView
-      android:id="@+id/settingsCategorySpoilers"
-      android:name="xyz.stignarnia.uiSettings.sections.spoilers.SettingsSpoilersFragment"
-      android:layout_width="0dp"
-      android:layout_height="wrap_content"
-      app:layout_constraintBottom_toTopOf="@id/settingsCategoryWidgets"
-      app:layout_constraintEnd_toEndOf="parent"
-      app:layout_constraintStart_toStartOf="parent"
-      app:layout_constraintTop_toBottomOf="@+id/settingsCategoryNotifications"
-      tools:layout="@layout/fragment_settings_spoilers"
-    />
+      <xyz.stignarnia.uiSettings.views.SettingsFiltersView
+        android:id="@+id/settingsFilters"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/spaceBig"
+        android:clipChildren="false"
+        android:clipToPadding="false"
+        android:paddingStart="@dimen/spaceNormal"
+        android:paddingEnd="@dimen/spaceNormal"
+        app:layout_constraintBottom_toTopOf="@id/settingsCategoryApiKeys"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/settingsTitle"
+        app:layout_goneMarginTop="0dp"
+      />
 
-    <androidx.fragment.app.FragmentContainerView
-      android:id="@+id/settingsCategoryNotifications"
-      android:name="xyz.stignarnia.uiSettings.sections.notifications.SettingsNotificationsFragment"
-      android:layout_width="0dp"
-      android:layout_height="wrap_content"
-      app:layout_constraintBottom_toTopOf="@id/settingsCategorySpoilers"
-      app:layout_constraintEnd_toEndOf="parent"
-      app:layout_constraintStart_toStartOf="parent"
-      app:layout_constraintTop_toBottomOf="@id/settingsCategoryGeneral"
-      tools:layout="@layout/fragment_settings_notifications"
-    />
+      <androidx.fragment.app.FragmentContainerView
+        android:id="@+id/settingsCategoryApiKeys"
+        android:name="xyz.stignarnia.uiSettings.sections.apikeys.SettingsApiKeysFragment"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/spaceTiny"
+        app:layout_constraintBottom_toTopOf="@id/settingsCategoryGeneral"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/settingsFilters"
+        app:layout_goneMarginTop="0dp"
+        tools:layout="@layout/fragment_settings_api_keys"
+      />
 
-    <androidx.fragment.app.FragmentContainerView
-      android:id="@+id/settingsCategoryWidgets"
-      android:name="xyz.stignarnia.uiSettings.sections.widgets.SettingsWidgetsFragment"
-      android:layout_width="0dp"
-      android:layout_height="wrap_content"
-      app:layout_constraintBottom_toTopOf="@id/settingsCategoryBackup"
-      app:layout_constraintEnd_toEndOf="parent"
-      app:layout_constraintStart_toStartOf="parent"
-      app:layout_constraintTop_toBottomOf="@id/settingsCategorySpoilers"
-      tools:layout="@layout/fragment_settings_widgets"
-    />
+      <androidx.fragment.app.FragmentContainerView
+        android:id="@+id/settingsCategoryGeneral"
+        android:name="xyz.stignarnia.uiSettings.sections.general.SettingsGeneralFragment"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        app:layout_constraintBottom_toTopOf="@+id/settingsCategoryNotifications"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/settingsCategoryApiKeys"
+        tools:layout="@layout/fragment_settings_general"
+      />
 
-    <androidx.fragment.app.FragmentContainerView
-      android:id="@+id/settingsCategoryBackup"
-      android:name="xyz.stignarnia.uiSettings.sections.backup.SettingsBackupFragment"
-      android:layout_width="0dp"
-      android:layout_height="wrap_content"
-      app:layout_constraintBottom_toTopOf="@id/settingsCategoryMisc"
-      app:layout_constraintEnd_toEndOf="parent"
-      app:layout_constraintStart_toStartOf="parent"
-      app:layout_constraintTop_toBottomOf="@id/settingsCategoryWidgets"
-      tools:layout="@layout/fragment_settings_backup"
-    />
+      <androidx.fragment.app.FragmentContainerView
+        android:id="@+id/settingsCategorySpoilers"
+        android:name="xyz.stignarnia.uiSettings.sections.spoilers.SettingsSpoilersFragment"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        app:layout_constraintBottom_toTopOf="@id/settingsCategoryWidgets"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/settingsCategoryNotifications"
+        tools:layout="@layout/fragment_settings_spoilers"
+      />
 
-    <androidx.fragment.app.FragmentContainerView
-      android:id="@+id/settingsCategoryMisc"
-      android:name="xyz.stignarnia.uiSettings.sections.misc.SettingsMiscFragment"
-      android:layout_width="0dp"
-      android:layout_height="wrap_content"
-      app:layout_constraintEnd_toEndOf="parent"
-      app:layout_constraintStart_toStartOf="parent"
-      app:layout_constraintTop_toBottomOf="@id/settingsCategoryBackup"
-      tools:layout="@layout/fragment_settings_misc"
-    />
+      <androidx.fragment.app.FragmentContainerView
+        android:id="@+id/settingsCategoryNotifications"
+        android:name="xyz.stignarnia.uiSettings.sections.notifications.SettingsNotificationsFragment"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        app:layout_constraintBottom_toTopOf="@id/settingsCategorySpoilers"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/settingsCategoryGeneral"
+        tools:layout="@layout/fragment_settings_notifications"
+      />
 
-  </androidx.constraintlayout.widget.ConstraintLayout>
+      <androidx.fragment.app.FragmentContainerView
+        android:id="@+id/settingsCategoryWidgets"
+        android:name="xyz.stignarnia.uiSettings.sections.widgets.SettingsWidgetsFragment"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        app:layout_constraintBottom_toTopOf="@id/settingsCategoryBackup"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/settingsCategorySpoilers"
+        tools:layout="@layout/fragment_settings_widgets"
+      />
 
-</ScrollView>
+      <androidx.fragment.app.FragmentContainerView
+        android:id="@+id/settingsCategoryBackup"
+        android:name="xyz.stignarnia.uiSettings.sections.backup.SettingsBackupFragment"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        app:layout_constraintBottom_toTopOf="@id/settingsCategoryMisc"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/settingsCategoryWidgets"
+        tools:layout="@layout/fragment_settings_backup"
+      />
+
+      <androidx.fragment.app.FragmentContainerView
+        android:id="@+id/settingsCategoryMisc"
+        android:name="xyz.stignarnia.uiSettings.sections.misc.SettingsMiscFragment"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/settingsCategoryBackup"
+        tools:layout="@layout/fragment_settings_misc"
+      />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+  </ScrollView>
+
+  <include
+    android:id="@+id/settingsBackArrow"
+    layout="@layout/view_floating_back"
+    android:layout_width="@dimen/backArrowSize"
+    android:layout_height="@dimen/backArrowSize"
+    android:layout_marginStart="6dp"
+  />
+
+</FrameLayout>

@@ -1,5 +1,6 @@
-Shelfly 4.2.0
+Shelfly 4.3.0
 
-• Powiadomienia o nowych odcinkach pozwalają oznaczyć odcinek jako obejrzany, z możliwością cofnięcia.
-• Dotknięcie powiadomienia o nowym odcinku otwiera Postęp przy serialu.
-• Oznaczenie odcinka jako obejrzanego na liście sezonów serialu oznacza też wcześniejsze odcinki, z wyjątkiem odcinków specjalnych.
+• Aplikacja i jej widżety mają nowy, bardziej zaokrąglony wygląd.
+• Kolory motywów zostały odświeżone, a niektóre motywy mają nowe nazwy.
+• Ekrany mają bardziej spójny układ.
+• Ustawienia są lepiej uporządkowane.

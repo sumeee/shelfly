@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  The Material You widget palettes, spelled out.
+
+  The same restatement as colors_widget.xml, for the same reason: a widget cannot read a theme, so WidgetPalette resolves these names and pushes the colours onto the RemoteViews.
+  Each one points at the wallpaper role @style/ThemeOverlay.Shelfly.MaterialYou gives the matching app attribute - values-v34 for light, values-night-v34 for dark.
+  WidgetPaletteResourcesTest holds them to those overlays, so a theme change that skips this file fails the build rather than leaving the widget a step behind the app.
+
+  -v34 because the overlays and the surface roles they draw on start there - see AppTheme.isSupported.
+  Material You with pure black is the dark set with the black palette's surfaces over it, in WidgetPalette, so it needs no entries of its own.
+-->
+<resources>
+
+  <!-- Light -->
+  <color name="widgetDynamicLightBackground">@android:color/system_accent2_10</color>
+  <color name="widgetDynamicLightTextPrimary">@android:color/system_neutral1_900</color>
+  <color name="widgetDynamicLightTextSecondary">@android:color/system_neutral2_500</color>
+  <color name="widgetDynamicLightAccent">@android:color/system_accent1_500</color>
+  <color name="widgetDynamicLightAccentText">@android:color/system_accent1_500</color>
+  <color name="widgetDynamicLightHighlight">@android:color/system_accent3_500</color>
+  <color name="widgetDynamicLightBadge">@android:color/system_accent2_100</color>
+  <color name="widgetDynamicLightPlaceholderInk">@android:color/system_accent2_400</color>
+  <color name="widgetDynamicLightSearchBackground">@android:color/system_neutral2_50</color>
+  <color name="widgetDynamicLightStatusText">@android:color/system_neutral2_500</color>
+
+  <!-- Dark -->
+  <color name="widgetDynamicDarkBackground">@android:color/system_surface_dark</color>
+  <color name="widgetDynamicDarkTextPrimary">@android:color/system_neutral1_50</color>
+  <color name="widgetDynamicDarkTextSecondary">@android:color/system_neutral2_200</color>
+  <color name="widgetDynamicDarkAccent">@android:color/system_accent1_300</color>
+  <color name="widgetDynamicDarkAccentText">@android:color/system_accent1_200</color>
+  <color name="widgetDynamicDarkHighlight">@android:color/system_accent3_200</color>
+  <color name="widgetDynamicDarkBadge">@android:color/system_accent2_700</color>
+  <color name="widgetDynamicDarkPlaceholderInk">@android:color/system_neutral2_400</color>
+  <color name="widgetDynamicDarkSearchBackground">@android:color/system_neutral2_800</color>
+  <color name="widgetDynamicDarkStatusText">@android:color/system_neutral1_50</color>
+
+</resources>

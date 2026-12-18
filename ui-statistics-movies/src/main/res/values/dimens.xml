@@ -2,7 +2,7 @@
 <resources>
   <dimen name="statisticsMoviesHeaderSize">22sp</dimen>
 
-  <dimen name="statisticsMoviesTopPadding">60dp</dimen>
+  <dimen name="statisticsMoviesTopPadding">@dimen/spaceNormal</dimen>
   <dimen name="statisticsMoviesRatingItemHeight">100dp</dimen>
   <dimen name="statisticsMoviesRatingItemWidth">67dp</dimen>
 </resources>

@@ -74,7 +74,7 @@
       android:paddingEnd="@dimen/spaceTiny"
       android:text="@string/textNew"
       android:textAllCaps="true"
-      android:textColor="?attr/colorAccentText"
+      android:textColor="?attr/colorHighlight"
       android:textSize="14sp"
       android:textStyle="bold"
       android:visibility="gone"

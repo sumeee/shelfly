@@ -55,7 +55,7 @@
 
     <TextView
       android:id="@+id/settingsLanguageValue"
-      android:layout_width="0dp"
+      android:layout_width="wrap_content"
       android:layout_height="wrap_content"
       android:text="@string/textLanguageEnglish"
       android:textColor="?attr/colorAccentText"
@@ -100,7 +100,7 @@
 
     <TextView
       android:id="@+id/settingsCountryValue"
-      android:layout_width="0dp"
+      android:layout_width="wrap_content"
       android:layout_height="wrap_content"
       android:textColor="?attr/colorAccentText"
       app:layout_constraintBottom_toBottomOf="@id/settingsCountry"
@@ -145,7 +145,7 @@
 
     <TextView
       android:id="@+id/settingsThemeValue"
-      android:layout_width="0dp"
+      android:layout_width="wrap_content"
       android:layout_height="wrap_content"
       android:textColor="?attr/colorAccentText"
       app:layout_constraintBottom_toBottomOf="@id/settingsTheme"
@@ -192,7 +192,7 @@
       app:layout_constraintTop_toBottomOf="@id/settingsAmoledTitle"
     />
 
-    <com.google.android.material.switchmaterial.SwitchMaterial
+    <com.google.android.material.materialswitch.MaterialSwitch
       android:id="@+id/settingsAmoledSwitch"
       android:layout_width="wrap_content"
       android:layout_height="0dp"
@@ -261,7 +261,7 @@
 
     <TextView
       android:id="@+id/settingsTabletColumnsValue"
-      android:layout_width="0dp"
+      android:layout_width="wrap_content"
       android:layout_height="wrap_content"
       android:textColor="?attr/colorAccentText"
       app:layout_constraintBottom_toBottomOf="@id/settingsTabletColumns"
@@ -304,7 +304,7 @@
       app:layout_constraintTop_toBottomOf="@id/settingsMoviesEnabledTitle"
     />
 
-    <com.google.android.material.switchmaterial.SwitchMaterial
+    <com.google.android.material.materialswitch.MaterialSwitch
       android:id="@+id/settingsMoviesEnabledSwitch"
       android:layout_width="wrap_content"
       android:layout_height="0dp"
@@ -350,7 +350,7 @@
       app:layout_constraintTop_toBottomOf="@id/settingsStreamingsEnabledTitle"
     />
 
-    <com.google.android.material.switchmaterial.SwitchMaterial
+    <com.google.android.material.materialswitch.MaterialSwitch
       android:id="@+id/settingsStreamingsEnabledSwitch"
       android:layout_width="wrap_content"
       android:layout_height="0dp"
@@ -367,7 +367,7 @@
   <androidx.constraintlayout.widget.ConstraintLayout
     android:id="@+id/settingsIncludeSpecials"
     style="@style/Settings.ItemLayout"
-    app:layout_constraintBottom_toTopOf="@id/settingsSeparator1"
+    app:layout_constraintBottom_toTopOf="@id/settingsCategoryProgress"
     app:layout_constraintEnd_toEndOf="parent"
     app:layout_constraintStart_toStartOf="parent"
     app:layout_constraintTop_toBottomOf="@id/settingsStreamingsEnabled"
@@ -396,7 +396,7 @@
       app:layout_constraintTop_toBottomOf="@id/settingsIncludeSpecialsTitle"
     />
 
-    <com.google.android.material.switchmaterial.SwitchMaterial
+    <com.google.android.material.materialswitch.MaterialSwitch
       android:id="@+id/settingsIncludeSpecialsSwitch"
       android:layout_width="wrap_content"
       android:layout_height="0dp"
@@ -410,11 +410,15 @@
 
   </androidx.constraintlayout.widget.ConstraintLayout>
 
-  <View
-    android:id="@+id/settingsSeparator1"
-    style="@style/Settings.Separator"
+  <!--
+    General and Progress share one fragment and one filter chip, but each gets its own heading.
+    An unlabelled divider used to stand in for this one, which read as a category with no name.
+  -->
+  <TextView
+    android:id="@+id/settingsCategoryProgress"
+    style="@style/Settings.Category"
+    android:text="@string/textSettingsProgress"
     app:layout_constraintBottom_toTopOf="@id/settingsDateSelection"
-    app:layout_constraintEnd_toEndOf="parent"
     app:layout_constraintStart_toStartOf="parent"
     app:layout_constraintTop_toBottomOf="@id/settingsIncludeSpecials"
   />
@@ -426,7 +430,7 @@
     app:layout_constraintBottom_toTopOf="@+id/settingsProgressNext"
     app:layout_constraintEnd_toEndOf="parent"
     app:layout_constraintStart_toStartOf="parent"
-    app:layout_constraintTop_toBottomOf="@id/settingsSeparator1"
+    app:layout_constraintTop_toBottomOf="@id/settingsCategoryProgress"
   >
 
     <TextView

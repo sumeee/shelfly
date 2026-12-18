@@ -1,0 +1,4 @@
+• Aplicația și widgeturile ei au un aspect nou, mai rotunjit.
+• Culorile temelor au fost reîmprospătate, iar unele teme au nume noi.
+• Ecranele au un aspect mai unitar.
+• Setările sunt mai bine organizate.

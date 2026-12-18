@@ -225,7 +225,7 @@ class ProgressWidgetRows(
           setInt(R.id.progressWidgetItemFrame, "setBackgroundResource", it.mediaFrame)
           setIconTint(R.id.progressWidgetItemPlaceholder, it.placeholderInk)
           setTextColor(R.id.progressWidgetItemTitle, it.textPrimary)
-          setTextColor(R.id.progressWidgetItemBadge, it.accentText)
+          setTextColor(R.id.progressWidgetItemBadge, it.highlight)
           setTextColor(R.id.progressWidgetItemSubtitle, it.textPrimary)
           setBackgroundTint(R.id.progressWidgetItemSubtitle, it.badge)
           setTextColor(R.id.progressWidgetItemSubtitle2, it.textPrimary)

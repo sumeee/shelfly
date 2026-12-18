@@ -3,16 +3,11 @@ package xyz.stignarnia.uiBackup.features.imports.result
 import android.os.Bundle
 import android.view.View
 import androidx.activity.addCallback
-import androidx.core.view.WindowInsetsCompat
-import androidx.core.view.updatePadding
 import androidx.fragment.app.Fragment
 import androidx.navigation.fragment.findNavController
-import androidx.recyclerview.widget.LinearLayoutManager
 import dagger.hilt.android.AndroidEntryPoint
 import xyz.stignarnia.uiBackup.R
 import xyz.stignarnia.uiBackup.databinding.FragmentBackupUnmatchedItemsBinding
-import xyz.stignarnia.uiBase.utilities.extensions.doOnApplyWindowInsets
-import xyz.stignarnia.uiBase.utilities.extensions.visibleIf
 import xyz.stignarnia.uiBase.utilities.viewBinding
 import javax.inject.Inject
 
@@ -23,8 +18,6 @@ class BackupUnmatchedItemsFragment : Fragment(R.layout.fragment_backup_unmatched
   @Inject
   internal lateinit var resultHolder: BackupImportResultHolder
 
-  private val adapter = BackupUnmatchedAdapter()
-
   override fun onViewCreated(
     view: View,
     savedInstanceState: Bundle?,
@@ -32,7 +25,6 @@ class BackupUnmatchedItemsFragment : Fragment(R.layout.fragment_backup_unmatched
     super.onViewCreated(view, savedInstanceState)
     setupBackPressed()
     setupView()
-    setupInsets()
   }
 
   private fun setupBackPressed() {
@@ -45,31 +37,26 @@ class BackupUnmatchedItemsFragment : Fragment(R.layout.fragment_backup_unmatched
   private fun setupView() {
     val category = arguments?.getString(ARG_CATEGORY) ?: CATEGORY_MOVIES
 
-    with(binding) {
-      toolbar.title =
-        getString(
-          when (category) {
-            CATEGORY_SHOWS -> R.string.textBackupUnmatchedShowsTitle
-            CATEGORY_LISTS -> R.string.textBackupUnmatchedListsTitle
-            else -> R.string.textBackupUnmatchedMoviesTitle
-          },
-        )
-      toolbar.setNavigationOnClickListener { findNavController().popBackStack() }
-
-      recyclerView.layoutManager = LinearLayoutManager(requireContext())
-      recyclerView.adapter = adapter
-
-      val items =
+    val title =
+      getString(
         when (category) {
-          CATEGORY_SHOWS -> showRows()
-          CATEGORY_LISTS -> listRows()
-          else -> movieRows()
-        }
+          CATEGORY_SHOWS -> R.string.textBackupUnmatchedShowsTitle
+          CATEGORY_LISTS -> R.string.textBackupUnmatchedListsTitle
+          else -> R.string.textBackupUnmatchedMoviesTitle
+        },
+      )
+    val items =
+      when (category) {
+        CATEGORY_SHOWS -> showRows()
+        CATEGORY_LISTS -> listRows()
+        else -> movieRows()
+      }
 
-      adapter.submitList(items)
-      recyclerView.visibleIf(items.isNotEmpty(), gone = true)
-      emptyView.visibleIf(items.isEmpty(), gone = true)
-    }
+    binding.setupPage(
+      title = title,
+      items = items,
+      onBack = { findNavController().popBackStack() },
+    )
   }
 
   private fun movieRows() =
@@ -153,18 +140,6 @@ class BackupUnmatchedItemsFragment : Fragment(R.layout.fragment_backup_unmatched
         )
       }
     }
-
-  private fun setupInsets() {
-    with(binding) {
-      root.doOnApplyWindowInsets { view, insets, padding, _ ->
-        val inset = insets.getInsets(WindowInsetsCompat.Type.systemBars())
-        view.updatePadding(
-          top = padding.top + inset.top,
-          bottom = padding.bottom + inset.bottom,
-        )
-      }
-    }
-  }
 
   companion object {
     const val ARG_CATEGORY = "category"

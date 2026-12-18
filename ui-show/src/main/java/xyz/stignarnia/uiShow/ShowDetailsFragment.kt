@@ -124,7 +124,7 @@ class ShowDetailsFragment : BaseFragment<ShowDetailsViewModel>(R.layout.fragment
     with(binding) {
       hideNavigation()
       showDetailsImageGuideline.setGuidelineBegin((imageHeight * imageRatio).toInt())
-      showDetailsBackArrow.onClick { navigateBack() }
+      showDetailsBackArrow.root.onClick { navigateBack() }
       showDetailsImage.onClick {
         val bundle =
           Bundle().apply {
@@ -169,7 +169,7 @@ class ShowDetailsFragment : BaseFragment<ShowDetailsViewModel>(R.layout.fragment
             .updatePadding(top = inset.top)
         }
         showDetailsMainContent.updatePadding(bottom = inset.bottom + dimenToPx(R.dimen.spaceNormal))
-        (showDetailsBackArrow.layoutParams as MarginLayoutParams).updateMargins(top = inset.top)
+        (showDetailsBackArrow.root.layoutParams as MarginLayoutParams).updateMargins(top = inset.top)
       }
     }
   }

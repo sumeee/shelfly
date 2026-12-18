@@ -61,11 +61,10 @@
           app:layout_constraintTop_toBottomOf="@id/notCollectedMoviesTitle"
         />
 
-        <com.google.android.material.checkbox.MaterialCheckBox
+        <com.google.android.material.materialswitch.MaterialSwitch
           android:id="@+id/notCollectedMoviesSwitch"
-          style="@style/ShelflyCheckbox"
-          android:layout_width="30dp"
-          android:layout_height="30dp"
+          android:layout_width="wrap_content"
+          android:layout_height="wrap_content"
           android:checked="false"
           app:layout_constraintBottom_toBottomOf="@id/notCollectedMoviesDescription"
           app:layout_constraintEnd_toEndOf="parent"
@@ -86,11 +85,10 @@
           app:layout_constraintTop_toBottomOf="@id/notCollectedMoviesDescription"
         />
 
-        <com.google.android.material.checkbox.MaterialCheckBox
+        <com.google.android.material.materialswitch.MaterialSwitch
           android:id="@+id/notCollectedMoviesRatingsSwitch"
-          style="@style/ShelflyCheckbox"
-          android:layout_width="30dp"
-          android:layout_height="30dp"
+          android:layout_width="wrap_content"
+          android:layout_height="wrap_content"
           android:checked="false"
           app:layout_constraintBottom_toBottomOf="@id/notCollectedMoviesRatingDescription"
           app:layout_constraintEnd_toEndOf="parent"
@@ -130,11 +128,10 @@
           app:layout_constraintTop_toBottomOf="@id/myMoviesTitle"
         />
 
-        <com.google.android.material.checkbox.MaterialCheckBox
+        <com.google.android.material.materialswitch.MaterialSwitch
           android:id="@+id/myMoviesSwitch"
-          style="@style/ShelflyCheckbox"
-          android:layout_width="30dp"
-          android:layout_height="30dp"
+          android:layout_width="wrap_content"
+          android:layout_height="wrap_content"
           android:checked="false"
           app:layout_constraintBottom_toBottomOf="@id/myMoviesDescription"
           app:layout_constraintEnd_toEndOf="parent"
@@ -155,11 +152,10 @@
           app:layout_constraintTop_toBottomOf="@id/myMoviesDescription"
         />
 
-        <com.google.android.material.checkbox.MaterialCheckBox
+        <com.google.android.material.materialswitch.MaterialSwitch
           android:id="@+id/myMoviesRatingsSwitch"
-          style="@style/ShelflyCheckbox"
-          android:layout_width="30dp"
-          android:layout_height="30dp"
+          android:layout_width="wrap_content"
+          android:layout_height="wrap_content"
           android:checked="false"
           app:layout_constraintBottom_toBottomOf="@id/myMoviesRatingDescription"
           app:layout_constraintEnd_toEndOf="parent"
@@ -199,11 +195,10 @@
           app:layout_constraintTop_toBottomOf="@id/watchlistMoviesTitle"
         />
 
-        <com.google.android.material.checkbox.MaterialCheckBox
+        <com.google.android.material.materialswitch.MaterialSwitch
           android:id="@+id/watchlistMoviesSwitch"
-          style="@style/ShelflyCheckbox"
-          android:layout_width="30dp"
-          android:layout_height="30dp"
+          android:layout_width="wrap_content"
+          android:layout_height="wrap_content"
           android:checked="false"
           app:layout_constraintBottom_toBottomOf="@id/watchlistMoviesDescription"
           app:layout_constraintEnd_toEndOf="parent"
@@ -224,11 +219,10 @@
           app:layout_constraintTop_toBottomOf="@id/watchlistMoviesDescription"
         />
 
-        <com.google.android.material.checkbox.MaterialCheckBox
+        <com.google.android.material.materialswitch.MaterialSwitch
           android:id="@+id/watchlistMoviesRatingsSwitch"
-          style="@style/ShelflyCheckbox"
-          android:layout_width="30dp"
-          android:layout_height="30dp"
+          android:layout_width="wrap_content"
+          android:layout_height="wrap_content"
           android:checked="false"
           app:layout_constraintBottom_toBottomOf="@id/watchlistMoviesRatingDescription"
           app:layout_constraintEnd_toEndOf="parent"
@@ -268,11 +262,10 @@
           app:layout_constraintTop_toBottomOf="@id/hiddenMoviesTitle"
         />
 
-        <com.google.android.material.checkbox.MaterialCheckBox
+        <com.google.android.material.materialswitch.MaterialSwitch
           android:id="@+id/hiddenMoviesSwitch"
-          style="@style/ShelflyCheckbox"
-          android:layout_width="30dp"
-          android:layout_height="30dp"
+          android:layout_width="wrap_content"
+          android:layout_height="wrap_content"
           android:checked="false"
           app:layout_constraintBottom_toBottomOf="@id/hiddenMoviesDescription"
           app:layout_constraintEnd_toEndOf="parent"
@@ -293,11 +286,10 @@
           app:layout_constraintTop_toBottomOf="@id/hiddenMoviesDescription"
         />
 
-        <com.google.android.material.checkbox.MaterialCheckBox
+        <com.google.android.material.materialswitch.MaterialSwitch
           android:id="@+id/hiddenMoviesRatingsSwitch"
-          style="@style/ShelflyCheckbox"
-          android:layout_width="30dp"
-          android:layout_height="30dp"
+          android:layout_width="wrap_content"
+          android:layout_height="wrap_content"
           android:checked="false"
           app:layout_constraintBottom_toBottomOf="@id/hiddenMoviesRatingDescription"
           app:layout_constraintEnd_toEndOf="parent"

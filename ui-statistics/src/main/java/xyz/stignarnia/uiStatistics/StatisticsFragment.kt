@@ -2,7 +2,9 @@ package xyz.stignarnia.uiStatistics
 
 import android.os.Bundle
 import android.view.View
+import android.view.ViewGroup.MarginLayoutParams
 import androidx.core.view.WindowInsetsCompat
+import androidx.core.view.updateLayoutParams
 import androidx.core.view.updatePadding
 import androidx.fragment.app.viewModels
 import androidx.lifecycle.Lifecycle
@@ -14,6 +16,7 @@ import xyz.stignarnia.uiBase.BaseFragment
 import xyz.stignarnia.uiBase.utilities.extensions.doOnApplyWindowInsets
 import xyz.stignarnia.uiBase.utilities.extensions.fadeIf
 import xyz.stignarnia.uiBase.utilities.extensions.navigateBack
+import xyz.stignarnia.uiBase.utilities.extensions.onClick
 import xyz.stignarnia.uiBase.utilities.extensions.visibleIf
 import xyz.stignarnia.uiBase.utilities.viewBinding
 import xyz.stignarnia.uiNavigation.java.NavigationArgs.ARG_SHOW_ID
@@ -47,7 +50,7 @@ class StatisticsFragment : BaseFragment<StatisticsViewModel>(R.layout.fragment_s
 
   private fun setupView() {
     with(binding) {
-      statisticsToolbar.setOnClickListener { navigateBack() }
+      statisticsBackArrow.root.onClick { navigateBack() }
       statisticsMostWatchedShows.run {
         onLoadMoreClickListener = { addLimit -> viewModel.loadData(addLimit) }
         onShowClickListener = {
@@ -69,12 +72,13 @@ class StatisticsFragment : BaseFragment<StatisticsViewModel>(R.layout.fragment_s
   }
 
   private fun setupInsets() {
-    binding.root.doOnApplyWindowInsets { view, insets, padding, _ ->
+    binding.statisticsRoot.doOnApplyWindowInsets { view, insets, padding, _ ->
       val inset = insets.getInsets(WindowInsetsCompat.Type.systemBars())
       view.updatePadding(
         top = padding.top + inset.top,
         bottom = padding.bottom + inset.bottom,
       )
+      binding.statisticsBackArrow.root.updateLayoutParams<MarginLayoutParams> { topMargin = inset.top }
     }
   }
 

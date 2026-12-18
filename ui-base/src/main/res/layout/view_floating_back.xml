@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  The app's one back button, floating above the content so it stays reachable however far the page has scrolled.
+  Every screen with a back button includes this: the details screens, the galleries, settings, statistics, backup and lists.
+  Set layout_width, layout_height and layout_marginStart on the include, and push it below the status bar from code.
+
+  The circle is translucent black with a white arrow, as the details screens always had it.
+  The content shows through it, and the dark tint keeps the arrow readable over bright artwork and over a plain page alike, in every theme.
+-->
+<FrameLayout
+  xmlns:android="http://schemas.android.com/apk/res/android"
+  xmlns:app="http://schemas.android.com/apk/res-auto"
+  xmlns:tools="http://schemas.android.com/tools"
+  android:layout_width="@dimen/backArrowSize"
+  android:layout_height="@dimen/backArrowSize"
+  tools:theme="@style/AppTheme"
+>
+
+  <ImageView
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:layout_gravity="center"
+    android:contentDescription="@null"
+    android:padding="8dp"
+    app:srcCompat="@drawable/ic_circle"
+    app:tint="@color/colorBlackTranslucentMedium"
+  />
+
+  <ImageView
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:contentDescription="@null"
+    android:padding="@dimen/backArrowPadding"
+    app:srcCompat="@drawable/ic_arrow_back"
+    app:tint="@color/colorWhite"
+  />
+
+</FrameLayout>

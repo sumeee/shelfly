@@ -1,0 +1,188 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Everything WebDAV in one place: the server form, this device's name, and the other devices syncing to the same folder.
+  The form sits on the page rather than in a sheet, because three fields, a test result and two buttons are taller than a sheet has room for once the keyboard is up.
+-->
+<FrameLayout
+  xmlns:android="http://schemas.android.com/apk/res/android"
+  xmlns:app="http://schemas.android.com/apk/res-auto"
+  xmlns:tools="http://schemas.android.com/tools"
+  android:layout_width="match_parent"
+  android:layout_height="match_parent"
+  tools:background="?attr/colorAppBackground"
+  tools:theme="@style/AppTheme"
+>
+
+  <ScrollView
+    android:id="@+id/webDavScroll"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fillViewport="true"
+    android:overScrollMode="never"
+  >
+
+    <LinearLayout
+      android:id="@+id/webDavRoot"
+      android:layout_width="match_parent"
+      android:layout_height="wrap_content"
+      android:clipToPadding="false"
+      android:orientation="vertical"
+      android:paddingBottom="@dimen/spaceBig"
+    >
+
+      <TextView
+        android:id="@+id/webDavTitle"
+        style="@style/ScreenTitle"
+        android:text="@string/textSettingsWebDav"
+      />
+
+      <TextView
+        android:id="@+id/webDavCategoryServer"
+        style="@style/Settings.Category"
+        android:text="@string/textSettingsWebDavTitle"
+      />
+
+      <TextView
+        android:id="@+id/webDavMessage"
+        style="@style/Settings.Summary"
+        android:layout_width="match_parent"
+        android:layout_marginTop="@dimen/spaceSmall"
+        android:maxLines="10"
+        android:paddingStart="@dimen/spaceNormal"
+        android:paddingEnd="@dimen/spaceNormal"
+        android:text="@string/textSettingsWebDavDialogMessage"
+      />
+
+      <include
+        android:id="@+id/webDavForm"
+        layout="@layout/view_webdav_input"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/spaceSmall"
+      />
+
+      <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/spaceNormal"
+        android:gravity="end"
+        android:orientation="horizontal"
+        android:paddingStart="@dimen/spaceNormal"
+        android:paddingEnd="@dimen/spaceNormal"
+      >
+
+        <com.google.android.material.button.MaterialButton
+          android:id="@+id/webDavTestButton"
+          style="@style/SecondaryMaterialButton"
+          android:layout_width="wrap_content"
+          android:layout_height="wrap_content"
+          android:text="@string/textSettingsWebDavTest"
+        />
+
+        <com.google.android.material.button.MaterialButton
+          android:id="@+id/webDavSaveButton"
+          style="@style/PrimaryMaterialButton"
+          android:layout_width="wrap_content"
+          android:layout_height="wrap_content"
+          android:layout_marginStart="@dimen/spaceSmall"
+          android:text="@string/textSettingsWebDavSave"
+        />
+
+      </LinearLayout>
+
+      <!--
+        Below the buttons and hidden until a test runs, so the form keeps even spacing at rest.
+        A result appearing here only pushes down what is under it, never the button just pressed.
+      -->
+      <TextView
+        android:id="@+id/webDavTestResult"
+        style="@style/Settings.Summary"
+        android:layout_width="match_parent"
+        android:layout_marginTop="@dimen/spaceSmall"
+        android:gravity="end"
+        android:maxLines="4"
+        android:paddingStart="@dimen/spaceNormal"
+        android:paddingEnd="@dimen/spaceNormal"
+        android:visibility="gone"
+        tools:text="Connected. The folder is reachable and writable."
+        tools:visibility="visible"
+      />
+
+      <!-- Greyed out until a server is saved: a device name and a device list mean nothing with nowhere to sync to. -->
+      <TextView
+        android:id="@+id/webDavCategorySync"
+        style="@style/Settings.Category"
+        android:text="@string/textSettingsBackupDevicesTitle"
+      />
+
+      <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/settingsBackupDeviceName"
+        style="@style/Settings.ItemLayout"
+        android:layout_width="match_parent"
+      >
+
+        <TextView
+          android:id="@+id/settingsBackupDeviceNameTitle"
+          style="@style/Settings.Title"
+          android:text="@string/textSettingsBackupDeviceNameTitle"
+          app:layout_constraintBottom_toTopOf="@id/settingsBackupDeviceNameDescription"
+          app:layout_constraintStart_toStartOf="parent"
+          app:layout_constraintTop_toTopOf="parent"
+          app:layout_constraintVertical_chainStyle="packed"
+        />
+
+        <TextView
+          android:id="@+id/settingsBackupDeviceNameDescription"
+          style="@style/Settings.Summary"
+          android:layout_marginEnd="@dimen/spaceSmall"
+          android:text="@string/textSettingsBackupDeviceNameDescription"
+          app:layout_constrainedWidth="true"
+          app:layout_constraintBottom_toTopOf="@id/settingsBackupDeviceNameValue"
+          app:layout_constraintHorizontal_bias="0"
+          app:layout_constraintStart_toStartOf="parent"
+          app:layout_constraintTop_toBottomOf="@id/settingsBackupDeviceNameTitle"
+        />
+
+        <TextView
+          android:id="@+id/settingsBackupDeviceNameValue"
+          style="@style/Settings.Summary"
+          android:textColor="?android:attr/textColorPrimary"
+          app:layout_constraintBottom_toBottomOf="parent"
+          app:layout_constraintHorizontal_bias="0"
+          app:layout_constraintStart_toStartOf="parent"
+          app:layout_constraintTop_toBottomOf="@id/settingsBackupDeviceNameDescription"
+          tools:text="Pixel 8"
+        />
+
+      </androidx.constraintlayout.widget.ConstraintLayout>
+
+      <TextView
+        android:id="@+id/webDavDevicesMessage"
+        style="@style/Settings.Summary"
+        android:layout_width="match_parent"
+        android:maxLines="10"
+        android:paddingStart="@dimen/spaceNormal"
+        android:paddingEnd="@dimen/spaceNormal"
+        android:text="@string/textSettingsBackupDevicesDialogMessage"
+      />
+
+      <include
+        android:id="@+id/webDavDevices"
+        layout="@layout/view_synced_devices"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+      />
+
+    </LinearLayout>
+
+  </ScrollView>
+
+  <include
+    android:id="@+id/backArrow"
+    layout="@layout/view_floating_back"
+    android:layout_width="@dimen/backArrowSize"
+    android:layout_height="@dimen/backArrowSize"
+    android:layout_marginStart="6dp"
+  />
+
+</FrameLayout>

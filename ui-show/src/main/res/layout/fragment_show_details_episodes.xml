@@ -182,18 +182,14 @@
     app:layout_constraintTop_toBottomOf="@id/episodesSeparator"
   />
 
-  <ImageView
+  <include
     android:id="@+id/episodesBackArrow"
+    layout="@layout/view_floating_back"
     android:layout_width="@dimen/backArrowSize"
     android:layout_height="@dimen/backArrowSize"
     android:layout_marginStart="@dimen/showDetailsBackArrowMargin"
-    android:background="?android:attr/selectableItemBackground"
-    android:contentDescription="@null"
-    android:padding="@dimen/backArrowPadding"
     app:layout_constraintStart_toStartOf="parent"
     app:layout_constraintTop_toTopOf="parent"
-    app:srcCompat="@drawable/ic_arrow_back"
-    app:tint="?android:attr/textColorPrimary"
   />
 
 </androidx.constraintlayout.widget.ConstraintLayout>

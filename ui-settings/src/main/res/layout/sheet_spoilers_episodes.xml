@@ -62,11 +62,10 @@
           app:layout_constraintTop_toBottomOf="@id/episodesTitle"
         />
 
-        <com.google.android.material.checkbox.MaterialCheckBox
+        <com.google.android.material.materialswitch.MaterialSwitch
           android:id="@+id/episodesHideTitleSwitch"
-          style="@style/ShelflyCheckbox"
-          android:layout_width="30dp"
-          android:layout_height="30dp"
+          android:layout_width="wrap_content"
+          android:layout_height="wrap_content"
           android:checked="false"
           app:layout_constraintBottom_toBottomOf="@id/episodesHideTitle"
           app:layout_constraintEnd_toEndOf="parent"
@@ -87,11 +86,10 @@
           app:layout_constraintTop_toBottomOf="@id/episodesHideTitle"
         />
 
-        <com.google.android.material.checkbox.MaterialCheckBox
+        <com.google.android.material.materialswitch.MaterialSwitch
           android:id="@+id/episodesHideDescriptionSwitch"
-          style="@style/ShelflyCheckbox"
-          android:layout_width="30dp"
-          android:layout_height="30dp"
+          android:layout_width="wrap_content"
+          android:layout_height="wrap_content"
           android:checked="false"
           app:layout_constraintBottom_toBottomOf="@id/episodesHideDescription"
           app:layout_constraintEnd_toEndOf="parent"
@@ -112,11 +110,10 @@
           app:layout_constraintTop_toBottomOf="@id/episodesHideDescription"
         />
 
-        <com.google.android.material.checkbox.MaterialCheckBox
+        <com.google.android.material.materialswitch.MaterialSwitch
           android:id="@+id/episodesHideRatingSwitch"
-          style="@style/ShelflyCheckbox"
-          android:layout_width="30dp"
-          android:layout_height="30dp"
+          android:layout_width="wrap_content"
+          android:layout_height="wrap_content"
           android:checked="false"
           app:layout_constraintBottom_toBottomOf="@id/episodesHideRating"
           app:layout_constraintEnd_toEndOf="parent"
@@ -137,11 +134,10 @@
           app:layout_constraintTop_toBottomOf="@id/episodesHideRating"
         />
 
-        <com.google.android.material.checkbox.MaterialCheckBox
+        <com.google.android.material.materialswitch.MaterialSwitch
           android:id="@+id/episodesHideImagesSwitch"
-          style="@style/ShelflyCheckbox"
-          android:layout_width="30dp"
-          android:layout_height="30dp"
+          android:layout_width="wrap_content"
+          android:layout_height="wrap_content"
           android:checked="false"
           app:layout_constraintBottom_toBottomOf="@id/episodesHideImages"
           app:layout_constraintEnd_toEndOf="parent"

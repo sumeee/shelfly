@@ -2,7 +2,8 @@
 <resources>
   <string name="textImagesCacheCleared">图像缓存已清理。</string>
   <string name="textSettings">设置</string>
-  <string name="textSettingsGeneral">常规 &amp; 用户体验</string>
+  <string name="textSettingsGeneral">常规</string>
+  <string name="textSettingsProgress">进度</string>
   <string name="textSettingsRecentShowsTitle">最近添加的数量</string>
   <string name="textSettingsRecentShowsSummary">「合集」中最近添加项目的展示数量。</string>
   <string name="textSettingsUpcomingSectionTitle">即将开播模块</string>
@@ -84,9 +85,6 @@
   <string name="textNextEpisodeOldest">最早未观看的单集</string>
   <string name="textDateSelectionAsk">总是询问</string>
   <string name="textDateSelectionNow">总是“现在”</string>
-  <string name="textThemeSystem">跟随系统</string>
-  <string name="textThemeLight">浅色</string>
-  <string name="textThemeDark">暗色</string>
   <string name="textThemeMaterialYou">Material You</string>
   <string name="textThemeMaterialYouLight">Material You 浅色</string>
   <string name="textThemeMaterialYouDark">Material You 深色</string>
@@ -100,12 +98,10 @@
   <string name="textSettingsBackupTargetWebDav">WebDAV 服务器</string>
   <string name="textSettingsBackupRetentionTitle">备份保留策略</string>
   <string name="textSettingsBackupRetentionDescription">在 WebDAV 服务器上保留的自动备份文件数量</string>
-  <string name="textSettingsBackupRetentionHint">保留数量 (0 表示保留全部)</string>
   <string name="textSettingsBackupRetentionKeepAll">保留所有备份</string>
   <plurals name="textSettingsBackupRetentionValue">
     <item quantity="other">保留最近 %1$d 个备份</item>
   </plurals>
-  <string name="textSettingsBackupRetentionInvalid">请输入有效的正整数</string>
 
   <string name="textSettingsApiKeyNotSet">未设置</string>
   <string name="textSettingsApiKeyHint">粘贴您的密钥</string>
@@ -128,6 +124,8 @@
   <string name="textSettingsWebDavPasswordHint">密码</string>
   <string name="textSettingsWebDavPasswordSetHint">密码 (留空则保持当前密码)</string>
   <string name="textSettingsWebDavTest">测试连接</string>
+  <string name="textSettingsWebDavSave">保存</string>
+  <string name="textSettingsWebDavSaved">服务器已保存。</string>
   <string name="textSettingsWebDavTesting">正在测试…</string>
   <string name="textSettingsWebDavConnected">已连接。该文件夹可访问且可写入。</string>
 
@@ -138,8 +136,6 @@
   <string name="textSettingsBackupDeviceNameReset">恢复默认</string>
   <string name="textSettingsBackupDeviceNameDisabled">需要 WebDAV</string>
   <string name="textSettingsBackupDevicesTitle">已同步设备</string>
-  <string name="textSettingsBackupDevicesDescription">管理同步到此 WebDAV 服务器的设备。</string>
-  <string name="textSettingsBackupDevicesDialogTitle">已同步设备</string>
   <string name="textSettingsBackupDevicesDialogMessage">与此服务器同步的设备。删除设备会从服务器中移除其同步文件，但不会删除该设备本身的数据。</string>
   <string name="textSettingsBackupDevicesEmpty">在此服务器上未找到已同步的设备。</string>
   <string name="textSettingsBackupDevicesThisDevice">此设备</string>

@@ -20,6 +20,7 @@
     android:descendantFocusability="afterDescendants"
     android:elevation="8dp"
     android:focusable="true"
+    android:maxWidth="@dimen/modalMaxWidth"
     android:paddingTop="@dimen/spaceNormal"
   >
 

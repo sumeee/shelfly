@@ -40,7 +40,7 @@
 
   </LinearLayout>
 
-  <com.google.android.material.switchmaterial.SwitchMaterial
+  <com.google.android.material.materialswitch.MaterialSwitch
     android:id="@+id/settingsShowsNotificationsSwitch"
     android:layout_width="wrap_content"
     android:layout_height="0dp"

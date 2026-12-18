@@ -83,101 +83,11 @@
   </androidx.constraintlayout.widget.ConstraintLayout>
 
   <androidx.constraintlayout.widget.ConstraintLayout
-    android:id="@+id/settingsBackupWebDav"
-    style="@style/Settings.ItemLayout"
-    app:layout_constraintEnd_toEndOf="parent"
-    app:layout_constraintStart_toStartOf="parent"
-    app:layout_constraintTop_toBottomOf="@+id/settingsBackupExport"
-  >
-
-    <TextView
-      android:id="@+id/settingsBackupWebDavTitle"
-      style="@style/Settings.Title"
-      android:text="@string/textSettingsWebDavTitle"
-      app:layout_constraintBottom_toTopOf="@id/settingsBackupWebDavDescription"
-      app:layout_constraintStart_toStartOf="parent"
-      app:layout_constraintTop_toTopOf="parent"
-      app:layout_constraintVertical_chainStyle="packed"
-    />
-
-    <TextView
-      android:id="@+id/settingsBackupWebDavDescription"
-      style="@style/Settings.Summary"
-      android:layout_marginEnd="@dimen/spaceSmall"
-      android:text="@string/textSettingsWebDavDescription"
-      app:layout_constrainedWidth="true"
-      app:layout_constraintBottom_toTopOf="@id/settingsBackupWebDavValue"
-      app:layout_constraintHorizontal_bias="0"
-      app:layout_constraintStart_toStartOf="parent"
-      app:layout_constraintTop_toBottomOf="@id/settingsBackupWebDavTitle"
-    />
-
-    <TextView
-      android:id="@+id/settingsBackupWebDavValue"
-      style="@style/Settings.Summary"
-      android:layout_marginEnd="@dimen/spaceSmall"
-      android:ellipsize="middle"
-      android:maxLines="1"
-      android:textColor="?android:attr/textColorPrimary"
-      app:layout_constrainedWidth="true"
-      app:layout_constraintBottom_toBottomOf="parent"
-      app:layout_constraintHorizontal_bias="0"
-      app:layout_constraintStart_toStartOf="parent"
-      app:layout_constraintTop_toBottomOf="@id/settingsBackupWebDavDescription"
-      tools:text="https://cloud.example.com/remote.php/dav/files/me/backups/"
-    />
-
-  </androidx.constraintlayout.widget.ConstraintLayout>
-
-  <androidx.constraintlayout.widget.ConstraintLayout
-    android:id="@+id/settingsBackupTarget"
-    style="@style/Settings.ItemLayout"
-    app:layout_constraintEnd_toEndOf="parent"
-    app:layout_constraintStart_toStartOf="parent"
-    app:layout_constraintTop_toBottomOf="@+id/settingsBackupWebDav"
-  >
-
-    <TextView
-      android:id="@+id/settingsBackupTargetTitle"
-      style="@style/Settings.Title"
-      android:text="@string/textSettingsBackupTargetTitle"
-      app:layout_constraintBottom_toTopOf="@id/settingsBackupTargetDescription"
-      app:layout_constraintStart_toStartOf="parent"
-      app:layout_constraintTop_toTopOf="parent"
-      app:layout_constraintVertical_chainStyle="packed"
-    />
-
-    <TextView
-      android:id="@+id/settingsBackupTargetDescription"
-      style="@style/Settings.Summary"
-      android:layout_marginEnd="@dimen/spaceSmall"
-      android:text="@string/textSettingsBackupTargetDescription"
-      app:layout_constrainedWidth="true"
-      app:layout_constraintBottom_toTopOf="@id/settingsBackupTargetValue"
-      app:layout_constraintHorizontal_bias="0"
-      app:layout_constraintStart_toStartOf="parent"
-      app:layout_constraintTop_toBottomOf="@id/settingsBackupTargetTitle"
-    />
-
-    <TextView
-      android:id="@+id/settingsBackupTargetValue"
-      style="@style/Settings.Summary"
-      android:textColor="?android:attr/textColorPrimary"
-      app:layout_constraintBottom_toBottomOf="parent"
-      app:layout_constraintHorizontal_bias="0"
-      app:layout_constraintStart_toStartOf="parent"
-      app:layout_constraintTop_toBottomOf="@id/settingsBackupTargetDescription"
-      tools:text="WebDAV server"
-    />
-
-  </androidx.constraintlayout.widget.ConstraintLayout>
-
-  <androidx.constraintlayout.widget.ConstraintLayout
     android:id="@+id/settingsBackupRetention"
     style="@style/Settings.ItemLayout"
     app:layout_constraintEnd_toEndOf="parent"
     app:layout_constraintStart_toStartOf="parent"
-    app:layout_constraintTop_toBottomOf="@+id/settingsBackupTarget"
+    app:layout_constraintTop_toBottomOf="@+id/settingsBackupExport"
   >
 
     <TextView
@@ -216,7 +126,7 @@
   </androidx.constraintlayout.widget.ConstraintLayout>
 
   <androidx.constraintlayout.widget.ConstraintLayout
-    android:id="@+id/settingsBackupDeviceName"
+    android:id="@+id/settingsBackupTarget"
     style="@style/Settings.ItemLayout"
     app:layout_constraintEnd_toEndOf="parent"
     app:layout_constraintStart_toStartOf="parent"
@@ -224,68 +134,84 @@
   >
 
     <TextView
-      android:id="@+id/settingsBackupDeviceNameTitle"
+      android:id="@+id/settingsBackupTargetTitle"
       style="@style/Settings.Title"
-      android:text="@string/textSettingsBackupDeviceNameTitle"
-      app:layout_constraintBottom_toTopOf="@id/settingsBackupDeviceNameDescription"
+      android:text="@string/textSettingsBackupTargetTitle"
+      app:layout_constraintBottom_toTopOf="@id/settingsBackupTargetDescription"
       app:layout_constraintStart_toStartOf="parent"
       app:layout_constraintTop_toTopOf="parent"
       app:layout_constraintVertical_chainStyle="packed"
     />
 
     <TextView
-      android:id="@+id/settingsBackupDeviceNameDescription"
+      android:id="@+id/settingsBackupTargetDescription"
       style="@style/Settings.Summary"
       android:layout_marginEnd="@dimen/spaceSmall"
-      android:text="@string/textSettingsBackupDeviceNameDescription"
+      android:text="@string/textSettingsBackupTargetDescription"
       app:layout_constrainedWidth="true"
-      app:layout_constraintBottom_toTopOf="@id/settingsBackupDeviceNameValue"
+      app:layout_constraintBottom_toTopOf="@id/settingsBackupTargetValue"
       app:layout_constraintHorizontal_bias="0"
       app:layout_constraintStart_toStartOf="parent"
-      app:layout_constraintTop_toBottomOf="@id/settingsBackupDeviceNameTitle"
+      app:layout_constraintTop_toBottomOf="@id/settingsBackupTargetTitle"
     />
 
     <TextView
-      android:id="@+id/settingsBackupDeviceNameValue"
+      android:id="@+id/settingsBackupTargetValue"
       style="@style/Settings.Summary"
       android:textColor="?android:attr/textColorPrimary"
       app:layout_constraintBottom_toBottomOf="parent"
       app:layout_constraintHorizontal_bias="0"
       app:layout_constraintStart_toStartOf="parent"
-      app:layout_constraintTop_toBottomOf="@id/settingsBackupDeviceNameDescription"
-      tools:text="Pixel 8"
+      app:layout_constraintTop_toBottomOf="@id/settingsBackupTargetDescription"
+      tools:text="WebDAV server"
     />
 
   </androidx.constraintlayout.widget.ConstraintLayout>
 
+  <!-- Opens the WebDAV page, which holds the server, this device's name and the synced devices; the row shows the server address once one is saved. -->
   <androidx.constraintlayout.widget.ConstraintLayout
-    android:id="@+id/settingsBackupDevices"
+    android:id="@+id/settingsBackupWebDav"
     style="@style/Settings.ItemLayout"
     app:layout_constraintEnd_toEndOf="parent"
     app:layout_constraintStart_toStartOf="parent"
-    app:layout_constraintTop_toBottomOf="@+id/settingsBackupDeviceName"
+    app:layout_constraintTop_toBottomOf="@+id/settingsBackupTarget"
   >
 
     <TextView
-      android:id="@+id/settingsBackupDevicesTitle"
+      android:id="@+id/settingsBackupWebDavTitle"
       style="@style/Settings.Title"
-      android:text="@string/textSettingsBackupDevicesTitle"
-      app:layout_constraintBottom_toTopOf="@id/settingsBackupDevicesDescription"
+      android:text="@string/textSettingsWebDav"
+      app:layout_constraintBottom_toTopOf="@id/settingsBackupWebDavDescription"
       app:layout_constraintStart_toStartOf="parent"
       app:layout_constraintTop_toTopOf="parent"
       app:layout_constraintVertical_chainStyle="packed"
     />
 
     <TextView
-      android:id="@+id/settingsBackupDevicesDescription"
+      android:id="@+id/settingsBackupWebDavDescription"
       style="@style/Settings.Summary"
       android:layout_marginEnd="@dimen/spaceSmall"
-      android:text="@string/textSettingsBackupDevicesDescription"
+      android:text="@string/textSettingsWebDavDescription"
+      app:layout_constrainedWidth="true"
+      app:layout_constraintBottom_toTopOf="@id/settingsBackupWebDavValue"
+      app:layout_constraintHorizontal_bias="0"
+      app:layout_constraintStart_toStartOf="parent"
+      app:layout_constraintTop_toBottomOf="@id/settingsBackupWebDavTitle"
+    />
+
+    <TextView
+      android:id="@+id/settingsBackupWebDavValue"
+      style="@style/Settings.Summary"
+      android:layout_marginEnd="@dimen/spaceSmall"
+      android:ellipsize="middle"
+      android:maxLines="1"
+      android:textColor="?android:attr/textColorPrimary"
       app:layout_constrainedWidth="true"
       app:layout_constraintBottom_toBottomOf="parent"
       app:layout_constraintHorizontal_bias="0"
       app:layout_constraintStart_toStartOf="parent"
-      app:layout_constraintTop_toBottomOf="@id/settingsBackupDevicesTitle"
+      app:layout_constraintTop_toBottomOf="@id/settingsBackupWebDavDescription"
+      tools:text="https://cloud.example.com/remote.php/dav/files/me/backups/"
     />
 
   </androidx.constraintlayout.widget.ConstraintLayout>

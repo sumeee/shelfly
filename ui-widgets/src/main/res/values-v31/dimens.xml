@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  From Android 12 the launcher publishes the corner it rounds widgets to.
+  Following it keeps these widgets matching every other widget on the home screen rather than carrying a radius of their own.
+-->
+<resources>
+  <dimen name="widgetCorner">@android:dimen/system_app_widget_background_radius</dimen>
+</resources>

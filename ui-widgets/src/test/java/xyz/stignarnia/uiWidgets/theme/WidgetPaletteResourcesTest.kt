@@ -10,6 +10,8 @@ import java.io.File
  * The widgets cannot read a theme - their colours are resolved in Kotlin and pushed into the launcher - so colors_widget.xml restates values that already exist in ui-base.
  * Restating them is the only way a widget can be light while the system is dark, and it is also how the two quietly drift apart: nothing fails to build when a theme colour is changed in one place and not the other, and the result is a widget that no longer matches the app beside it on the same home screen.
  *
+ * The Material You palettes are held the same way, to the roles the MaterialYou overlays in ui-base give the matching app attributes.
+ *
  * The same guard, for the same reason, as ThemeResourcesTest in ui-base.
  */
 class WidgetPaletteResourcesTest {
@@ -43,6 +45,26 @@ class WidgetPaletteResourcesTest {
   private val lightTheme by lazy { colors(baseRes, "values/colors_theme.xml") }
   private val darkTheme by lazy { colors(baseRes, "values-night/colors_theme.xml") }
   private val blackTheme by lazy { colors(baseRes, "values-night/colors_amoled.xml") }
+  private val dynamicWidgetColors by lazy { colors(widgetRes, "values-v34/colors_widget_dynamic.xml") }
+  private val dynamicLightTheme by lazy { items(baseRes, "values-v34/themes_overlay.xml") }
+  private val dynamicDarkTheme by lazy { items(baseRes, "values-night-v34/themes_overlay.xml") }
+
+  /** The items of a theme overlay, by attribute name. */
+  private fun items(
+    root: File,
+    path: String,
+  ): Map<String, String> {
+    val text =
+      root
+        .resolve(path)
+        .also { assertThat(it.exists()).isTrue() }
+        .readText()
+        .replace(Regex("<!--.*?-->", RegexOption.DOT_MATCHES_ALL), "")
+
+    return Regex("<item name=\"([^\"]+)\">([^<]+)</item>")
+      .findAll(text)
+      .associate { it.groupValues[1] to it.groupValues[2].trim().uppercase() }
+  }
 
   /** The roles every palette has to answer, since WidgetPalette reads all of them for each one. */
   private val roles =
@@ -52,6 +74,7 @@ class WidgetPaletteResourcesTest {
       "TextSecondary",
       "Accent",
       "AccentText",
+      "Highlight",
       "Badge",
       "PlaceholderInk",
       "SearchBackground",
@@ -80,6 +103,7 @@ class WidgetPaletteResourcesTest {
         "TextSecondary" to "themeTextSecondary",
         "Accent" to "themeAccent",
         "AccentText" to "themeAccentText",
+        "Highlight" to "themeHighlight",
         "Badge" to "themeElevated",
         "PlaceholderInk" to "themePlaceholderInk",
         "SearchBackground" to "themeSurface",
@@ -98,6 +122,7 @@ class WidgetPaletteResourcesTest {
         "TextSecondary" to "themeTextSecondary",
         "Accent" to "themeAccent",
         "AccentText" to "themeAccentText",
+        "Highlight" to "themeHighlight",
         "Badge" to "themeElevated",
         "PlaceholderInk" to "themePlaceholderInk",
         "SearchBackground" to "themeSurface",
@@ -128,16 +153,60 @@ class WidgetPaletteResourcesTest {
         "TextSecondary" to "themeTextSecondary",
         "Accent" to "themeAccent",
         "AccentText" to "themeAccentText",
+        "Highlight" to "themeHighlight",
         "PlaceholderInk" to "themePlaceholderInk",
       ),
     )
+  }
+
+  /** The Material You roles: every static one but the label scrim, which has no wallpaper role and stays the static literal. */
+  private val dynamicRoles = roles - "StatusBackground"
+
+  /**
+   * The attribute each Material You role restates, in the overlays.
+   * The label text is secondary text over the light scrim and primary text over the dark one, as in the static palettes.
+   */
+  private fun dynamicEquivalents(statusText: String) =
+    mapOf(
+      "Background" to "android:windowBackground",
+      "TextPrimary" to "android:textColorPrimary",
+      "TextSecondary" to "android:textColorSecondary",
+      "Accent" to "colorAccent",
+      "AccentText" to "colorAccentText",
+      "Highlight" to "colorHighlight",
+      "Badge" to "colorBadgeBackground",
+      "PlaceholderInk" to "colorPlaceholderIcon",
+      "SearchBackground" to "colorSearchViewBackground",
+      "StatusText" to statusText,
+    )
+
+  @Test
+  fun `every Material You palette answers every role`() {
+    assertThat(dynamicEquivalents("").keys).containsExactlyElementsIn(dynamicRoles)
+    listOf("widgetDynamicLight", "widgetDynamicDark").forEach { palette ->
+      dynamicRoles.forEach { role ->
+        assertThat(dynamicWidgetColors).containsKey("$palette$role")
+      }
+    }
+    assertThat(dynamicWidgetColors).hasSize(dynamicRoles.size * 2)
+  }
+
+  @Test
+  fun `the Material You light palette matches the app's Material You light overlay`() {
+    assertMatches("widgetDynamicLight", dynamicLightTheme, dynamicEquivalents("android:textColorSecondary"), dynamicWidgetColors)
+  }
+
+  @Test
+  fun `the Material You dark palette matches the app's Material You dark overlay`() {
+    assertMatches("widgetDynamicDark", dynamicDarkTheme, dynamicEquivalents("android:textColorPrimary"), dynamicWidgetColors)
   }
 
   private fun assertMatches(
     palette: String,
     theme: Map<String, String>,
     equivalents: Map<String, String>,
+    widget: Map<String, String> = widgetColors,
   ) = equivalents.forEach { (role, themeName) ->
-    assertThat(widgetColors.getValue("$palette$role")).isEqualTo(theme.getValue(themeName))
+    assertThat(widget.getValue("$palette$role")).isEqualTo(theme.getValue(themeName))
   }
 }

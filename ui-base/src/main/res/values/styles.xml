@@ -10,7 +10,9 @@
   -->
   <style name="AppTheme" parent="Theme.Material3.DayNight.NoActionBar">
     <item name="android:windowBackground">@color/themeBackground</item>
-    <item name="switchStyle">@style/ShelflySwitch</item>
+    <item name="materialSwitchStyle">@style/ShelflySwitch</item>
+    <item name="textInputStyle">@style/ShelflyTextInput</item>
+    <item name="snackbarStyle">@style/ShelflySnackbar</item>
     <item name="enableEdgeToEdge">true</item>
     <item name="android:textCursorDrawable">@null</item>
 
@@ -27,7 +29,8 @@
     <item name="textColorTabSelected">@color/themeTextPrimary</item>
     <item name="textColorChip">?android:textColorPrimary</item>
     <item name="textColorChipSelected">?attr/colorAccentText</item>
-    <item name="colorBackgroundChipSelected">@color/themeBackground</item>
+    <!-- Catppuccin's accent is punchy enough to mark a selected chip by its outline and text, so the fill is the page itself, whatever an overlay makes that. -->
+    <item name="colorBackgroundChipSelected">?attr/colorAppBackground</item>
     <item name="colorBackgroundChipSelectedLight">?colorSearchViewBackground</item>
     <item name="colorProgressTrack">@color/themeProgressTrack</item>
 
@@ -35,7 +38,7 @@
     <item name="colorTabIndicator">@color/themeAccent</item>
     <item name="colorButtonDisabled">@color/themeDisabled</item>
     <item name="colorAccentText">@color/themeAccentText</item>
-    <item name="colorAccentTrack">@color/themeAccentTrack</item>
+    <item name="colorHighlight">@color/themeHighlight</item>
 
     <item name="colorInverseSurface">@color/themeInverseSurface</item>
     <item name="textColorInverseSurface">@color/themeOnInverseSurface</item>
@@ -45,11 +48,9 @@
     <item name="colorBottomMenuBackground">@color/themeSurface</item>
     <item name="colorBottomMenuItem">@color/themeMenuItem</item>
     <item name="colorBottomMenuItemChecked">@color/themeTextPrimary</item>
-    <item name="colorBottomMenuSeparator">@color/themeMenuSeparator</item>
     <item name="colorBottomMenuIndicator">@color/themeNavIndicator</item>
 
     <item name="colorSearchViewBackground">@color/themeSurface</item>
-    <item name="colorSearchViewStroke">@color/themeSearchStroke</item>
     <item name="colorSearchViewControl">@color/themeTextSecondary</item>
 
     <item name="colorSearchLocalViewBackground">@color/themeElevated</item>
@@ -69,13 +70,15 @@
       Held fixed across every theme.
 
       The first is burned over poster and backdrop artwork, which is dark whatever the app is doing, so it stays white with its black shadow.
-      The error snackbar is white on the brand red in both.
+      Errors are one red everywhere, @color/colorError, as text and as the snackbar behind white text, because a failure has to stay red whatever the wallpaper.
+      Material You has to set colorError again, since the Material overlay it extends replaces it.
       The widget status scrim is read only by widgets below API 31, which are not themed and are always dark - above it the scrim comes from the widget's palette instead.
     -->
     <item name="textColorOnSurface">@color/colorWhite</item>
     <item name="colorErrorSnackbar">@color/colorError</item>
     <item name="textColorErrorSnackbar">@color/colorWhite</item>
     <item name="colorWidgetStatusBackground">@color/colorBlackTranslucent</item>
+    <item name="colorError">@color/colorError</item>
   </style>
 
   <!--  Bottom Sheet Dialogs -->
@@ -84,6 +87,14 @@
     <item name="bottomSheetStyle">@style/CustomBottomSheet</item>
     <item name="android:windowBackground">@android:color/transparent</item>
     <item name="android:navigationBarColor">@android:color/transparent</item>
+  </style>
+
+  <!--
+    The sheet SheetBuilder opens for a form.
+    Resizing for the keyboard is what makes Android 10 and older report the keyboard's inset at all, which BottomSheetBehavior pads under the sheet so the fields and buttons ride above it.
+  -->
+  <style name="FormBottomSheetDialog" parent="CustomBottomSheetDialog">
+    <item name="android:windowSoftInputMode">adjustResize</item>
   </style>
 
   <!--
@@ -97,8 +108,8 @@
 
   <style name="CustomShapeAppearanceBottomSheetDialog" parent="">
     <item name="cornerFamily">rounded</item>
-    <item name="cornerSizeTopRight">16dp</item>
-    <item name="cornerSizeTopLeft">16dp</item>
+    <item name="cornerSizeTopRight">@dimen/bottomSheetCorner</item>
+    <item name="cornerSizeTopLeft">@dimen/bottomSheetCorner</item>
     <item name="cornerSizeBottomRight">0dp</item>
     <item name="cornerSizeBottomLeft">0dp</item>
   </style>
@@ -149,10 +160,25 @@
   -->
   <style name="ModalNegativeButton" parent="Widget.Material3.Button.TextButton.Dialog">
     <item name="android:textColor">?android:attr/textColorSecondary</item>
-    <item name="cornerRadius">100dp</item>
+    <item name="cornerRadius">@dimen/cornerFull</item>
   </style>
 
   <!-- Toolbar -->
+
+  <!--
+    The title of a plain page that uses @layout/view_floating_back.
+    It scrolls with the content, and at rest sits just below the floating button.
+  -->
+  <style name="ScreenTitle">
+    <item name="android:layout_width">wrap_content</item>
+    <item name="android:layout_height">wrap_content</item>
+    <item name="android:layout_marginStart">@dimen/screenMarginHorizontal</item>
+    <item name="android:layout_marginEnd">@dimen/screenMarginHorizontal</item>
+    <item name="android:layout_marginTop">@dimen/backArrowSize</item>
+    <item name="android:fontFamily">sans-serif-medium</item>
+    <item name="android:textColor">?android:attr/textColorPrimary</item>
+    <item name="android:textSize">@dimen/screenTitleTextSize</item>
+  </style>
 
   <!-- Other  -->
 
@@ -283,7 +309,7 @@
   </style>
 
   <style name="RoundMaterialButton" parent="Widget.Material3.Button">
-    <item name="cornerRadius">100dp</item>
+    <item name="cornerRadius">@dimen/cornerFull</item>
     <item name="android:textAllCaps">true</item>
     <item name="android:letterSpacing">0.05</item>
   </style>
@@ -298,21 +324,21 @@
   </style>
 
   <!--
-    The same button in grey, for an action that belongs next to the confirm without competing with it - the WebDAV "Test connection" is the one so far.
+    The same button in a tonal accent, for an action that belongs next to the confirm without competing with it - the WebDAV "Test connection" and the backup import's side actions.
   -->
   <style name="SecondaryMaterialButton" parent="RoundMaterialButton">
-    <item name="android:textColor">@color/selector_button_text</item>
+    <item name="android:textColor">@color/selector_secondary_button_text</item>
     <item name="backgroundTint">@color/selector_secondary_button_background</item>
   </style>
 
   <style name="RoundTextButton" parent="Widget.Material3.Button.TextButton">
-    <item name="cornerRadius">100dp</item>
+    <item name="cornerRadius">@dimen/cornerFull</item>
     <item name="android:textAllCaps">true</item>
     <item name="android:letterSpacing">0.05</item>
   </style>
 
   <style name="RoundOutlinedButton" parent="Widget.Material3.Button.OutlinedButton">
-    <item name="cornerRadius">100dp</item>
+    <item name="cornerRadius">@dimen/cornerFull</item>
     <item name="android:textAllCaps">true</item>
     <item name="android:letterSpacing">0.05</item>
   </style>
@@ -334,19 +360,52 @@
     <item name="android:color">?colorBottomMenuIndicator</item>
   </style>
 
-  <style name="ShelflySwitch" parent="Widget.Material3.CompoundButton.Switch">
-    <item name="materialThemeOverlay">@style/ShelflySwitch.Overlay</item>
+  <!--
+    The Material 3 switch without the thumb icon: when on, a solid accent thumb on a softened accent track; when off, a muted thumb on an outlined track.
+    Colours come from selectors over the app's own attrs rather than from Material's colour roles, because AppTheme points colorPrimary at a surface - left to the defaults, an on switch would be grey.
+  -->
+  <!--
+    Every text field in the app, set as the theme's textInputStyle.
+    Material's 4dp outline corner was the squarest shape left on screen beside 12dp cards and pill buttons, so the box takes the large corner instead.
+    Not a pill: the floating label sits in the outline's top edge, and a 28dp curve swallows its start.
+  -->
+  <style name="ShelflyTextInput" parent="Widget.Material3.TextInputLayout.OutlinedBox">
+    <item name="boxCornerRadiusTopStart">@dimen/cornerLarge</item>
+    <item name="boxCornerRadiusTopEnd">@dimen/cornerLarge</item>
+    <item name="boxCornerRadiusBottomStart">@dimen/cornerLarge</item>
+    <item name="boxCornerRadiusBottomEnd">@dimen/cornerLarge</item>
+    <item name="boxStrokeColor">@color/selector_text_input</item>
+    <item name="hintTextColor">@color/selector_text_input</item>
   </style>
 
-  <style name="ShelflySwitch.Overlay" parent="">
-    <item name="colorPrimary">?attr/colorAccent</item>
-    <item name="colorPrimaryContainer">?attr/colorAccentTrack</item>
+  <!--
+    Every message popup in the app, set as the theme's snackbarStyle.
+    Its colours are set per message in SnackbarExtensions; only the shape changes here, from Material's 4dp corner to the one the cards use.
+  -->
+  <style name="ShelflySnackbar" parent="Widget.Material3.Snackbar">
+    <item name="shapeAppearanceOverlay">@style/ShelflySnackbar.Shape</item>
   </style>
 
+  <style name="ShelflySnackbar.Shape" parent="">
+    <item name="cornerFamily">rounded</item>
+    <item name="cornerSize">@dimen/cardCorner</item>
+  </style>
+
+  <style name="ShelflySwitch" parent="Widget.Material3.CompoundButton.MaterialSwitch">
+    <item name="thumbTint">@color/selector_switch_thumb</item>
+    <item name="trackTint">@color/selector_switch_track</item>
+    <item name="trackDecorationTint">@color/selector_switch_track_decoration</item>
+  </style>
+
+  <!--
+    Base for the filter and sort chips on Progress, Discover and the collections.
+    Pill-shaped like every other control: without the radius the Material 3 chip falls back to its own 8dp corner.
+  -->
   <style name="ShelflyChip" parent="Widget.Material3.Chip.Suggestion">
     <item name="android:layout_width">wrap_content</item>
     <item name="android:layout_height">@dimen/chipHeight</item>
     <item name="chipMinTouchTargetSize">0dp</item>
+    <item name="chipCornerRadius">@dimen/cornerFull</item>
   </style>
 
   <style name="ShelflyChip.Sort" parent="ShelflyChip">
@@ -374,7 +433,7 @@
     <item name="chipBackgroundColor">?android:windowBackground</item>
     <item name="chipStrokeColor">?colorChipButtonStroke</item>
     <item name="chipIconTint">?android:textColorPrimary</item>
-    <item name="chipCornerRadius">99dp</item>
+    <item name="chipCornerRadius">@dimen/cornerFull</item>
     <item name="chipIconVisible">true</item>
     <item name="iconStartPadding">5dp</item>
     <item name="android:checkable">false</item>

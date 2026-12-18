@@ -6,7 +6,7 @@
   <dimen name="myMoviesTabsViewPadding">136dp</dimen>
 
   <dimen name="myMoviesBottomPadding">92dp</dimen>
-  <dimen name="myMoviesFanartCorner">4dp</dimen>
+  <dimen name="myMoviesFanartCorner">@dimen/mediaTileCorner</dimen>
   <dimen name="myMoviesFanartHeight">126dp</dimen>
 
   <dimen name="myMoviesSearchLocalViewPadding">150dp</dimen>

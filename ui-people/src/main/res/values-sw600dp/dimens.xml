@@ -2,7 +2,6 @@
   <dimen name="personImageWidth">100dp</dimen>
   <dimen name="personImageWidthPadded">116dp</dimen>
   <dimen name="personImageHeight">150dp</dimen>
-  <dimen name="personImageCorner">18dp</dimen>
 
   <dimen name="personDetailsInfoTitle">22sp</dimen>
   <dimen name="personDetailsInfoSubtitle">16sp</dimen>

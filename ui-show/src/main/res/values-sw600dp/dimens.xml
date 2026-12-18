@@ -3,7 +3,6 @@
   <dimen name="addToButtonTextSize">15sp</dimen>
   <dimen name="dividerHorizontalList">12dp</dimen>
 
-  <dimen name="actorTileCorner">6dp</dimen>
   <dimen name="actorTileImageHeight">140dp</dimen>
   <dimen name="actorTileImageWidth">93dp</dimen>
   <dimen name="actorTileTextSize">12sp</dimen>

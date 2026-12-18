@@ -1,5 +1,6 @@
-Shelfly 4.2.0
+Shelfly 4.3.0
 
-• As notificações de novos episódios podem marcar o episódio como assistido, com opção de desfazer.
-• Tocar numa notificação de novo episódio abre Progresso na série.
-• Marcar um episódio como assistido na lista de temporadas de uma série também marca os episódios anteriores, exceto os especiais.
+• O app e seus widgets têm um visual renovado e mais arredondado.
+• As cores dos temas foram renovadas, e alguns temas têm novos nomes.
+• As telas têm um layout mais consistente.
+• As configurações estão mais bem organizadas.

@@ -5,9 +5,12 @@
 -->
 <resources>
 
-  <!-- Surfaces, from furthest back to closest -->
-  <color name="themeBackground">#24273a</color>
-  <color name="themeSurface">#1e2030</color>
+  <!--
+    Surfaces, from furthest back to closest.
+    The page sits on Catppuccin's Mantle and the bars and sheets above it on Base, so whatever is raised reads brighter than what is behind it rather than darker.
+  -->
+  <color name="themeBackground">#1e2030</color>
+  <color name="themeSurface">#24273a</color>
   <color name="themeCard">#363a4f</color>
   <color name="themeElevated">#494d64</color>
 
@@ -24,8 +27,6 @@
 
   <!-- Lines and strokes -->
   <color name="themeSeparator">#363a4f</color>
-  <color name="themeMenuSeparator">#494d64</color>
-  <color name="themeSearchStroke">#00000000</color>
   <color name="themeStroke">#668087a2</color>
   <color name="themeProgressTrack">#494d64</color>
 
@@ -34,9 +35,10 @@
     Held at the brand accent in both themes.
   -->
   <color name="themeAccent">#ee99a0</color>
-  <!-- The switch track when checked: the accent at 30% -->
-  <color name="themeAccentTrack">#4dee99a0</color>
   <color name="themeAccentText">#ee99a0</color>
+
+  <!-- The secondary colour: Catppuccin's Teal, across the wheel from the Maroon accent. -->
+  <color name="themeHighlight">#8bd5ca</color>
 
   <!-- Bottom navigation active indicator -->
   <color name="themeNavIndicator">#E6363a4f</color>

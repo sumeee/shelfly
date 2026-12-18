@@ -1,8 +1,11 @@
 package xyz.stignarnia.uiBase.common.views
 
 import android.content.Context
+import android.graphics.Outline
 import android.util.AttributeSet
 import android.view.LayoutInflater
+import android.view.View
+import android.view.ViewOutlineProvider
 import android.widget.FrameLayout
 import androidx.coordinatorlayout.widget.CoordinatorLayout
 import androidx.core.view.WindowInsetsCompat
@@ -30,11 +33,30 @@ class SearchView :
   var onStatsClickListener: (() -> Unit)? = null
 
   init {
+    castShadow()
     with(binding) {
       searchSettingsIcon.expandTouch()
       searchSettingsIcon.onClick { onSettingsClickListener?.invoke() }
       searchStatsIcon.onClick { onStatsClickListener?.invoke() }
     }
+  }
+
+  /**
+   * The same soft shadow the bottom bar casts, from the same @dimen/barElevation.
+   * It is cast by this view rather than by the card inside it: the card fills this view exactly, so a shadow of its own would be clipped to this view's bounds and never show.
+   * This view has no background to take an outline from, so the card's rounded shape is given to it directly.
+   */
+  private fun castShadow() {
+    elevation = context.dimenToPx(R.dimen.barElevation).toFloat()
+    outlineProvider =
+      object : ViewOutlineProvider() {
+        override fun getOutline(
+          view: View,
+          outline: Outline,
+        ) {
+          outline.setRoundRect(0, 0, view.width, view.height, binding.searchViewRoot.radius)
+        }
+      }
   }
 
   var hint: String

@@ -1,56 +1,41 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.coordinatorlayout.widget.CoordinatorLayout
+<FrameLayout
   xmlns:android="http://schemas.android.com/apk/res/android"
   xmlns:app="http://schemas.android.com/apk/res-auto"
   xmlns:tools="http://schemas.android.com/tools"
-  android:id="@+id/root"
   android:layout_width="match_parent"
   android:layout_height="match_parent"
-  android:fitsSystemWindows="true"
   tools:background="?attr/colorAppBackground"
   tools:theme="@style/AppTheme"
 >
-
-  <com.google.android.material.appbar.AppBarLayout
-    android:layout_width="match_parent"
-    android:layout_height="wrap_content"
-    android:background="?android:windowBackground"
-  >
-
-    <com.google.android.material.appbar.MaterialToolbar
-      android:id="@+id/toolbar"
-      android:layout_width="match_parent"
-      android:layout_height="wrap_content"
-      android:background="?android:windowBackground"
-      android:elevation="@dimen/elevationNormal"
-      app:contentInsetStartWithNavigation="0dp"
-      app:navigationIcon="@drawable/ic_arrow_back"
-      app:navigationIconTint="?android:attr/textColorPrimary"
-      app:title="@string/textBackupImportResultTitle"
-    />
-  </com.google.android.material.appbar.AppBarLayout>
 
   <androidx.core.widget.NestedScrollView
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:fillViewport="true"
-    app:layout_behavior="@string/appbar_scrolling_view_behavior"
   >
 
     <LinearLayout
+      android:id="@+id/resultContent"
       android:layout_width="match_parent"
       android:layout_height="wrap_content"
       android:orientation="vertical"
-      android:paddingHorizontal="@dimen/spaceNormal"
-      android:paddingTop="@dimen/spaceNormal"
+      android:paddingHorizontal="@dimen/screenMarginHorizontal"
       android:paddingBottom="24dp"
     >
+
+      <TextView
+        style="@style/ScreenTitle"
+        android:layout_marginStart="0dp"
+        android:layout_marginEnd="0dp"
+        android:text="@string/textBackupImportResultTitle"
+      />
 
       <ImageView
         android:layout_width="48dp"
         android:layout_height="48dp"
         android:layout_gravity="center_horizontal"
-        android:layout_marginTop="@dimen/spaceSmall"
+        android:layout_marginTop="@dimen/spaceBig"
         android:contentDescription="@null"
         app:srcCompat="@drawable/ic_check_big"
         app:tint="?attr/colorAccent"
@@ -75,7 +60,7 @@
         android:layout_height="wrap_content"
         android:layout_marginTop="20dp"
         app:cardBackgroundColor="?attr/colorCardBackground"
-        app:cardCornerRadius="16dp"
+        app:cardCornerRadius="@dimen/cardCorner"
         app:strokeWidth="0dp"
       >
 
@@ -132,7 +117,7 @@
         android:layout_height="wrap_content"
         android:layout_marginTop="12dp"
         app:cardBackgroundColor="?attr/colorCardBackground"
-        app:cardCornerRadius="16dp"
+        app:cardCornerRadius="@dimen/cardCorner"
         app:strokeWidth="0dp"
       >
 
@@ -192,7 +177,7 @@
         android:focusable="true"
         android:foreground="?attr/selectableItemBackground"
         app:cardBackgroundColor="?attr/colorCardBackground"
-        app:cardCornerRadius="16dp"
+        app:cardCornerRadius="@dimen/cardCorner"
         app:strokeWidth="0dp"
       >
 
@@ -271,7 +256,7 @@
         android:focusable="true"
         android:foreground="?attr/selectableItemBackground"
         app:cardBackgroundColor="?attr/colorCardBackground"
-        app:cardCornerRadius="16dp"
+        app:cardCornerRadius="@dimen/cardCorner"
         app:strokeWidth="0dp"
       >
 
@@ -350,7 +335,7 @@
         android:focusable="true"
         android:foreground="?attr/selectableItemBackground"
         app:cardBackgroundColor="?attr/colorCardBackground"
-        app:cardCornerRadius="16dp"
+        app:cardCornerRadius="@dimen/cardCorner"
         app:strokeWidth="0dp"
       >
 
@@ -464,4 +449,14 @@
       />
     </LinearLayout>
   </androidx.core.widget.NestedScrollView>
-</androidx.coordinatorlayout.widget.CoordinatorLayout>
+
+  <include
+    android:id="@+id/backArrow"
+    layout="@layout/view_floating_back"
+    android:layout_width="@dimen/backArrowSize"
+    android:layout_height="@dimen/backArrowSize"
+    android:layout_gravity="top|start"
+    android:layout_marginStart="6dp"
+  />
+
+</FrameLayout>

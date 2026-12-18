@@ -1,0 +1,4 @@
+• Uygulama ve widget'ları yeni, daha yuvarlak bir görünüme sahip.
+• Tema renkleri yenilendi ve bazı temaların adları değişti.
+• Ekranların düzeni artık daha tutarlı.
+• Ayarlar daha iyi düzenlendi.

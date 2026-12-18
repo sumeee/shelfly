@@ -2,7 +2,8 @@
 <resources>
   <string name="textImagesCacheCleared">La cache delle immagini è stata pulita.</string>
   <string name="textSettings">Impostazioni</string>
-  <string name="textSettingsGeneral">Generale &amp; UX</string>
+  <string name="textSettingsGeneral">Generale</string>
+  <string name="textSettingsProgress">Progressi</string>
   <string name="textSettingsRecentShowsTitle">Aggiunti di recente</string>
   <string name="textSettingsRecentShowsSummary">Numero di elementi recenti da mostrare in \'Raccolta\'.</string>
   <string name="textSettingsUpcomingSectionTitle">Sezione \"In arrivo\"</string>
@@ -84,9 +85,6 @@
   <string name="textNextEpisodeOldest">Episodio non visto più vecchio</string>
   <string name="textDateSelectionAsk">Chiedi sempre</string>
   <string name="textDateSelectionNow">Adesso</string>
-  <string name="textThemeSystem">Segui il sistema</string>
-  <string name="textThemeLight">Chiaro</string>
-  <string name="textThemeDark">Scuro</string>
   <string name="textThemeMaterialYou">Material You</string>
   <string name="textThemeMaterialYouLight">Material You chiaro</string>
   <string name="textThemeMaterialYouDark">Material You scuro</string>
@@ -100,14 +98,12 @@
   <string name="textSettingsBackupTargetWebDav">Server WebDAV</string>
   <string name="textSettingsBackupRetentionTitle">Conservazione backup</string>
   <string name="textSettingsBackupRetentionDescription">Numero di file di backup automatici da conservare sul server WebDAV</string>
-  <string name="textSettingsBackupRetentionHint">Numero di backup (0 per conservarli tutti)</string>
   <string name="textSettingsBackupRetentionKeepAll">Conserva tutti i backup</string>
   <plurals name="textSettingsBackupRetentionValue">
     <item quantity="one">Conserva gli ultimi %1$d backup</item>
     <item quantity="other">Conserva gli ultimi %1$d backup</item>
     <item quantity="many">Conserva gli ultimi %1$d backup</item>
   </plurals>
-  <string name="textSettingsBackupRetentionInvalid">Inserisci un numero positivo valido</string>
 
   <string name="textSettingsApiKeyNotSet">Non impostato</string>
   <string name="textSettingsApiKeyHint">Incolla la tua chiave</string>
@@ -130,6 +126,8 @@
   <string name="textSettingsWebDavPasswordHint">Password</string>
   <string name="textSettingsWebDavPasswordSetHint">Password (lascia vuoto per mantenere quella attuale)</string>
   <string name="textSettingsWebDavTest">Testa connessione</string>
+  <string name="textSettingsWebDavSave">Salva</string>
+  <string name="textSettingsWebDavSaved">Server salvato.</string>
   <string name="textSettingsWebDavTesting">Test in corso…</string>
   <string name="textSettingsWebDavConnected">Connesso. La cartella è raggiungibile e scrivibile.</string>
 
@@ -140,8 +138,6 @@
   <string name="textSettingsBackupDeviceNameReset">Ripristina predefinito</string>
   <string name="textSettingsBackupDeviceNameDisabled">Richiede WebDAV</string>
   <string name="textSettingsBackupDevicesTitle">Dispositivi sincronizzati</string>
-  <string name="textSettingsBackupDevicesDescription">Gestisci i dispositivi sincronizzati con questo server WebDAV.</string>
-  <string name="textSettingsBackupDevicesDialogTitle">Dispositivi sincronizzati</string>
   <string name="textSettingsBackupDevicesDialogMessage">Dispositivi che si sincronizzano con questo server. Eliminando un dispositivo si rimuove il suo file di sincronizzazione dal server, ma non vengono eliminati i dati dal dispositivo stesso.</string>
   <string name="textSettingsBackupDevicesEmpty">Nessun dispositivo sincronizzato trovato su questo server.</string>
   <string name="textSettingsBackupDevicesThisDevice">Questo dispositivo</string>

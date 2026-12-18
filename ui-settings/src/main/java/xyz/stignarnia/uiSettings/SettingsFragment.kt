@@ -2,7 +2,9 @@ package xyz.stignarnia.uiSettings
 
 import android.os.Bundle
 import android.view.View
+import android.view.ViewGroup.MarginLayoutParams
 import androidx.core.view.WindowInsetsCompat
+import androidx.core.view.updateLayoutParams
 import androidx.core.view.updatePadding
 import androidx.fragment.app.setFragmentResultListener
 import androidx.fragment.app.viewModels
@@ -11,6 +13,7 @@ import xyz.stignarnia.uiBase.BaseFragment
 import xyz.stignarnia.uiBase.utilities.extensions.doOnApplyWindowInsets
 import xyz.stignarnia.uiBase.utilities.extensions.launchAndRepeatStarted
 import xyz.stignarnia.uiBase.utilities.extensions.navigateBack
+import xyz.stignarnia.uiBase.utilities.extensions.onClick
 import xyz.stignarnia.uiBase.utilities.extensions.visibleIf
 import xyz.stignarnia.uiBase.utilities.viewBinding
 import xyz.stignarnia.uiSettings.databinding.FragmentSettingsBinding
@@ -64,7 +67,7 @@ class SettingsFragment : BaseFragment<SettingsViewModel>(R.layout.fragment_setti
 
   private fun setupView() {
     with(binding) {
-      settingsToolbar.setOnClickListener { navigateBack() }
+      settingsBackArrow.root.onClick { navigateBack() }
       settingsFilters.onFilterClick = { viewModel.setFilter(it) }
     }
   }
@@ -76,6 +79,7 @@ class SettingsFragment : BaseFragment<SettingsViewModel>(R.layout.fragment_setti
         top = padding.top + inset.top,
         bottom = padding.bottom + inset.bottom,
       )
+      binding.settingsBackArrow.root.updateLayoutParams<MarginLayoutParams> { topMargin = inset.top }
     }
   }
 

@@ -29,6 +29,7 @@ data class WidgetPalette(
   @get:ColorInt val textSecondary: Int,
   @get:ColorInt val accent: Int,
   @get:ColorInt val accentText: Int,
+  @get:ColorInt val highlight: Int,
   @get:ColorInt val badge: Int,
   @get:ColorInt val placeholderInk: Int,
   @get:ColorInt val searchBackground: Int,
@@ -117,6 +118,7 @@ object WidgetPalettes {
       textSecondary = context.color(R.color.widgetLightTextSecondary),
       accent = context.color(R.color.widgetLightAccent),
       accentText = context.color(R.color.widgetLightAccentText),
+      highlight = context.color(R.color.widgetLightHighlight),
       badge = context.color(R.color.widgetLightBadge),
       placeholderInk = context.color(R.color.widgetLightPlaceholderInk),
       searchBackground = context.color(R.color.widgetLightSearchBackground),
@@ -132,6 +134,7 @@ object WidgetPalettes {
       textSecondary = context.color(R.color.widgetDarkTextSecondary),
       accent = context.color(R.color.widgetDarkAccent),
       accentText = context.color(R.color.widgetDarkAccentText),
+      highlight = context.color(R.color.widgetDarkHighlight),
       badge = context.color(R.color.widgetDarkBadge),
       placeholderInk = context.color(R.color.widgetDarkPlaceholderInk),
       searchBackground = context.color(R.color.widgetDarkSearchBackground),
@@ -147,6 +150,7 @@ object WidgetPalettes {
       textSecondary = context.color(R.color.widgetBlackTextSecondary),
       accent = context.color(R.color.widgetBlackAccent),
       accentText = context.color(R.color.widgetBlackAccentText),
+      highlight = context.color(R.color.widgetBlackHighlight),
       badge = context.color(R.color.widgetBlackBadge),
       placeholderInk = context.color(R.color.widgetBlackPlaceholderInk),
       searchBackground = context.color(R.color.widgetBlackSearchBackground),
@@ -156,40 +160,42 @@ object WidgetPalettes {
     )
 
   /**
-   * The three below take their colours from the framework's wallpaper roles, so they carry no entries in colors_widget.xml.
-   * The roles chosen are the ones @style/ThemeOverlay.Shelfly.MaterialYou maps the same app attributes to in values-v34 and values-night-v34; keep the two in step.
+   * The three below take their colours from values-v34/colors_widget_dynamic.xml, whose entries point at the framework's wallpaper roles.
+   * Those are the roles @style/ThemeOverlay.Shelfly.MaterialYou maps the same app attributes to, and WidgetPaletteResourcesTest holds the two in step.
    *
    * The scrim behind the label is the exception: there is no translucent role to point at, so it stays the literal the static palettes use.
    */
   @RequiresApi(UPSIDE_DOWN_CAKE)
   private fun dynamicLight(context: Context) =
     WidgetPalette(
-      background = context.color(android.R.color.system_neutral1_10),
-      textPrimary = context.color(android.R.color.system_neutral1_900),
-      textSecondary = context.color(android.R.color.system_neutral2_700),
-      accent = context.color(android.R.color.system_accent1_600),
-      accentText = context.color(android.R.color.system_accent1_700),
-      badge = context.color(android.R.color.system_neutral2_100),
-      placeholderInk = context.color(android.R.color.system_neutral2_500),
-      searchBackground = context.color(android.R.color.system_neutral1_50),
+      background = context.color(R.color.widgetDynamicLightBackground),
+      textPrimary = context.color(R.color.widgetDynamicLightTextPrimary),
+      textSecondary = context.color(R.color.widgetDynamicLightTextSecondary),
+      accent = context.color(R.color.widgetDynamicLightAccent),
+      accentText = context.color(R.color.widgetDynamicLightAccentText),
+      highlight = context.color(R.color.widgetDynamicLightHighlight),
+      badge = context.color(R.color.widgetDynamicLightBadge),
+      placeholderInk = context.color(R.color.widgetDynamicLightPlaceholderInk),
+      searchBackground = context.color(R.color.widgetDynamicLightSearchBackground),
       statusBackground = context.color(R.color.widgetLightStatusBackground),
-      statusText = context.color(android.R.color.system_neutral2_700),
+      statusText = context.color(R.color.widgetDynamicLightStatusText),
       mediaFrame = R.drawable.bg_widget_media_dynamic_light,
     )
 
   @RequiresApi(UPSIDE_DOWN_CAKE)
   private fun dynamicDark(context: Context) =
     WidgetPalette(
-      background = context.color(android.R.color.system_surface_dark),
-      textPrimary = context.color(android.R.color.system_neutral1_50),
-      textSecondary = context.color(android.R.color.system_neutral2_200),
-      accent = context.color(android.R.color.system_accent1_600),
-      accentText = context.color(android.R.color.system_accent1_200),
-      badge = context.color(android.R.color.system_surface_container_high_dark),
-      placeholderInk = context.color(android.R.color.system_neutral2_400),
-      searchBackground = context.color(android.R.color.system_surface_container_dark),
+      background = context.color(R.color.widgetDynamicDarkBackground),
+      textPrimary = context.color(R.color.widgetDynamicDarkTextPrimary),
+      textSecondary = context.color(R.color.widgetDynamicDarkTextSecondary),
+      accent = context.color(R.color.widgetDynamicDarkAccent),
+      accentText = context.color(R.color.widgetDynamicDarkAccentText),
+      highlight = context.color(R.color.widgetDynamicDarkHighlight),
+      badge = context.color(R.color.widgetDynamicDarkBadge),
+      placeholderInk = context.color(R.color.widgetDynamicDarkPlaceholderInk),
+      searchBackground = context.color(R.color.widgetDynamicDarkSearchBackground),
       statusBackground = context.color(R.color.widgetDarkStatusBackground),
-      statusText = context.color(android.R.color.system_neutral1_50),
+      statusText = context.color(R.color.widgetDynamicDarkStatusText),
       mediaFrame = R.drawable.bg_widget_media_dynamic_dark,
     )
 

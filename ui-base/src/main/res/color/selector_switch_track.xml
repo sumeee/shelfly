@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Track for @style/ShelflySwitch.
+  When on it is the accent softened to half strength, so the solid accent thumb stands out against it; when off it is the card surface.
+-->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+  <item
+    android:alpha="0.2"
+    android:color="?attr/colorAccent"
+    android:state_checked="true"
+    android:state_enabled="false"
+  />
+  <item
+    android:alpha="0.38"
+    android:color="?attr/colorCardBackground"
+    android:state_enabled="false"
+  />
+  <item
+    android:alpha="0.5"
+    android:color="?attr/colorAccent"
+    android:state_checked="true"
+  />
+  <item android:color="?attr/colorCardBackground" />
+</selector>

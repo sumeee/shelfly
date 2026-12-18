@@ -4,9 +4,11 @@ import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
 import android.view.View
+import android.view.ViewGroup.MarginLayoutParams
 import androidx.activity.result.contract.ActivityResultContracts.CreateDocument
 import androidx.activity.result.contract.ActivityResultContracts.OpenDocumentTree
 import androidx.core.view.WindowInsetsCompat
+import androidx.core.view.updateLayoutParams
 import androidx.core.view.updatePadding
 import androidx.fragment.app.viewModels
 import com.google.android.material.snackbar.Snackbar
@@ -98,7 +100,7 @@ class BackupExportFragment : BaseFragment<BackupExportViewModel>(R.layout.fragme
 
   private fun setupView() {
     with(binding) {
-      toolbar.onClick { navigateBack() }
+      backArrow.root.onClick { navigateBack() }
       exportButton.onClick { createNewExport() }
     }
   }
@@ -111,6 +113,7 @@ class BackupExportFragment : BaseFragment<BackupExportViewModel>(R.layout.fragme
           top = padding.top + inset.top,
           bottom = padding.bottom + inset.bottom,
         )
+        backArrow.root.updateLayoutParams<MarginLayoutParams> { topMargin = inset.top }
       }
     }
   }

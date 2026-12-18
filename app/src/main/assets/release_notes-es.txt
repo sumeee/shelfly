@@ -1,5 +1,6 @@
-Shelfly 4.2.0
+Shelfly 4.3.0
 
-• Las notificaciones de nuevos episodios pueden marcar el episodio como visto, con opción de deshacer.
-• Al tocar la notificación de un nuevo episodio se abre Progreso en la serie.
-• Marcar un episodio como visto en la lista de temporadas de una serie también marca los episodios anteriores, salvo los especiales.
+• La aplicación y sus widgets tienen un aspecto renovado y más redondeado.
+• Los colores de los temas se han renovado y algunos temas tienen nombres nuevos.
+• Las pantallas tienen un diseño más uniforme.
+• Los ajustes están mejor organizados.

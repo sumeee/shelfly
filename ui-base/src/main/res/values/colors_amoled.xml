@@ -8,12 +8,10 @@
 -->
 <resources>
 
-  <color name="amoledBackground">#eff1f5</color>
-  <color name="amoledSurface">#e6e9ef</color>
+  <color name="amoledBackground">#e6e9ef</color>
+  <color name="amoledSurface">#eff1f5</color>
   <color name="amoledCard">#dce0e8</color>
   <color name="amoledElevated">#ccd0da</color>
   <color name="amoledPlaceholder">#dce0e8</color>
-
-  <color name="amoledSearchStroke">#ccd0da</color>
 
 </resources>

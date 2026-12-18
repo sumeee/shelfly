@@ -51,7 +51,7 @@
       tools:text="@tools:sample/lorem/random"
     />
 
-    <com.google.android.material.switchmaterial.SwitchMaterial
+    <com.google.android.material.materialswitch.MaterialSwitch
       android:id="@+id/settingsWidgetsLabelsSwitch"
       android:layout_width="wrap_content"
       android:layout_height="0dp"

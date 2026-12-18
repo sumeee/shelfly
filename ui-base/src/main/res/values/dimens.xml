@@ -22,22 +22,44 @@
   <dimen name="bottomNoInternetViewHeight">24dp</dimen>
 
   <dimen name="backArrowSize">56dp</dimen>
+  <!-- The large page title that sits under the floating back button on plain pages. -->
+  <dimen name="screenTitleTextSize">28sp</dimen>
   <dimen name="backArrowPadding">16dp</dimen>
 
   <dimen name="gridSpacing">4dp</dimen>
   <dimen name="gridPadding">10dp</dimen>
 
-  <dimen name="mediaTileCorner">4dp</dimen>
-  <dimen name="galleryImageCorner">8dp</dimen>
+  <!--
+    The corner scale.
+    Every rounded shape in the app takes one of these five, either directly or through a role dimen below that aliases it.
+    Controls - buttons, chips, badges, the search and bottom bars - are pills; content - posters, cards, sheets - is a rounded rectangle that grows with the size of the surface.
+    cornerFull is a radius larger than any pill in the app is tall, so it always resolves to a half-height semicircle.
+  -->
+  <dimen name="cornerSmall">8dp</dimen>
+  <dimen name="cornerMedium">12dp</dimen>
+  <dimen name="cornerLarge">16dp</dimen>
+  <dimen name="cornerExtraLarge">24dp</dimen>
+  <dimen name="cornerFull">100dp</dimen>
+
+  <!--
+    Corner for posters, backdrops and every other image tile.
+    One value on phones and tablets, and the actor and fanart tiles alias it rather than carrying their own.
+  -->
+  <dimen name="mediaTileCorner">@dimen/cornerSmall</dimen>
+  <dimen name="galleryImageCorner">@dimen/cornerSmall</dimen>
+  <!-- Cards: grouped content sitting on the page, such as the next episode and the backup import summary. -->
+  <dimen name="cardCorner">@dimen/cornerMedium</dimen>
   <dimen name="showTilePlaceholder">40dp</dimen>
   <dimen name="movieTilePlaceholder">40dp</dimen>
 
-  <dimen name="bottomSheetCorner">16dp</dimen>
+  <dimen name="bottomSheetCorner">@dimen/cornerExtraLarge</dimen>
   <dimen name="relatedTileMoviePlaceholder">22dp</dimen>
   <dimen name="relatedTileShowPlaceholder">24dp</dimen>
 
   <dimen name="searchViewHeight">48dp</dimen>
   <dimen name="searchViewCorner">24dp</dimen>
+  <!-- The soft shadow the bottom bar and the search bar cast on the list beneath them, at Material 3's navigation bar height. -->
+  <dimen name="barElevation">3dp</dimen>
   <dimen name="searchViewImageWidth">67dp</dimen>
   <dimen name="searchViewImageHeight">100dp</dimen>
   <dimen name="searchSuggestionViewImageWidth">40dp</dimen>
@@ -66,15 +88,18 @@
   <dimen name="tutorialTipSize">28dp</dimen>
 
   <!--
-    ModalView: the inset the card keeps from the screen edge, and the ceiling on its scrolling middle so a long picker still leaves room for the buttons.
+    ModalView: the inset the card keeps from the screen edge, the widest it grows on a tablet, and the ceiling on its scrolling middle.
+    24dp and 560dp are the Material 3 dialog inset and maximum width.
+    The height ceiling is only the upper bound: ModalView also holds the scrolling middle to a share of the screen, so a long picker still leaves room for the buttons on a short phone.
   -->
-  <dimen name="modalMargin">32dp</dimen>
-  <dimen name="modalContentMaxHeight">360dp</dimen>
-  <dimen name="modalCornerRadius">16dp</dimen>
+  <dimen name="modalMargin">24dp</dimen>
+  <dimen name="modalMaxWidth">560dp</dimen>
+  <dimen name="modalContentMaxHeight">560dp</dimen>
+  <dimen name="modalCornerRadius">@dimen/cornerExtraLarge</dimen>
   <dimen name="scrollBarWidth">3dp</dimen>
   <dimen name="rateValueTranslation">80dp</dimen>
 
-  <dimen name="collectionItemCorner">16dp</dimen>
+  <dimen name="collectionItemCorner">@dimen/cornerLarge</dimen>
   <dimen name="collectionItemImageHeight">120dp</dimen>
   <dimen name="collectionItemImageWidth">80dp</dimen>
   <dimen name="collectionItemRippleSpace">6dp</dimen>

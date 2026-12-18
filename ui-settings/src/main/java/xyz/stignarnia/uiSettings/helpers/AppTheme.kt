@@ -22,9 +22,9 @@ enum class AppTheme(
   val nightMode: Int,
   val isDynamic: Boolean = false,
 ) {
-  SYSTEM("SYSTEM", R.string.textThemeSystem, MODE_NIGHT_FOLLOW_SYSTEM),
-  LIGHT("LIGHT", R.string.textThemeLight, MODE_NIGHT_NO),
-  DARK("DARK", R.string.textThemeDark, MODE_NIGHT_YES),
+  SYSTEM("SYSTEM", R.string.textThemeCatppuccin, MODE_NIGHT_FOLLOW_SYSTEM),
+  LIGHT("LIGHT", R.string.textThemeCatppuccinLatte, MODE_NIGHT_NO),
+  DARK("DARK", R.string.textThemeCatppuccinMacchiato, MODE_NIGHT_YES),
 
   DYNAMIC_SYSTEM(
     id = "DYNAMIC_SYSTEM",

@@ -1,5 +1,6 @@
-Shelfly 4.2.0
+Shelfly 4.3.0
 
-• Benachrichtigungen zu neuen Episoden können die Episode als gesehen markieren, mit Rückgängig.
-• Ein Tippen auf die Benachrichtigung zu einer neuen Episode öffnet „Fortschritt“ bei der Serie.
-• Wird eine Episode in der Staffelliste einer Serie als gesehen markiert, werden auch die vorherigen Episoden markiert, außer Specials.
+• Die App und ihre Widgets haben einen frischen, runderen Look.
+• Die Farben der Designs wurden aufgefrischt, und einige Designs haben neue Namen.
+• Die Bildschirme sind einheitlicher aufgebaut.
+• Die Einstellungen sind übersichtlicher.

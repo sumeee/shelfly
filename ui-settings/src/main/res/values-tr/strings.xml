@@ -2,7 +2,8 @@
 <resources>
   <string name="textImagesCacheCleared">Görüntü önbelleği temizlendi.</string>
   <string name="textSettings">Ayarlar</string>
-  <string name="textSettingsGeneral">Genel ve Deneyim</string>
+  <string name="textSettingsGeneral">Genel</string>
+  <string name="textSettingsProgress">İlerleme</string>
   <string name="textSettingsRecentShowsTitle">Son Eklenenler Miktarı</string>
   <string name="textSettingsRecentShowsSummary">\'Koleksiyon\'da görüntülenecek en son ögeler sayısı.</string>
   <string name="textSettingsUpcomingSectionTitle">Yaklaşan Bölümü</string>
@@ -84,9 +85,6 @@
   <string name="textNextEpisodeOldest">İzlenmeyen en eski bölüm</string>
   <string name="textDateSelectionAsk">Her zaman sor</string>
   <string name="textDateSelectionNow">Her zaman \"Şimdi\"</string>
-  <string name="textThemeSystem">Sistemi izle</string>
-  <string name="textThemeLight">Açık</string>
-  <string name="textThemeDark">Karanlık</string>
   <string name="textThemeMaterialYou">Material You</string>
   <string name="textThemeMaterialYouLight">Material You açık</string>
   <string name="textThemeMaterialYouDark">Material You koyu</string>
@@ -100,13 +98,11 @@
   <string name="textSettingsBackupTargetWebDav">WebDAV sunucusu</string>
   <string name="textSettingsBackupRetentionTitle">Yedek saklama</string>
   <string name="textSettingsBackupRetentionDescription">WebDAV sunucusunda tutulacak otomatik yedekleme dosyası sayısı</string>
-  <string name="textSettingsBackupRetentionHint">Yedek sayısı (0 tümünü saklar)</string>
   <string name="textSettingsBackupRetentionKeepAll">Tüm yedekleri sakla</string>
   <plurals name="textSettingsBackupRetentionValue">
     <item quantity="one">Son %1$d yedeği sakla</item>
     <item quantity="other">Son %1$d yedeği sakla</item>
   </plurals>
-  <string name="textSettingsBackupRetentionInvalid">Lütfen geçerli bir pozitif sayı girin</string>
 
   <string name="textSettingsApiKeyNotSet">Ayarlanmadı</string>
   <string name="textSettingsApiKeyHint">Anahtarınızı yapıştırın</string>
@@ -129,6 +125,8 @@
   <string name="textSettingsWebDavPasswordHint">Şifre</string>
   <string name="textSettingsWebDavPasswordSetHint">Şifre (mevcut olanı korumak için boş bırakın)</string>
   <string name="textSettingsWebDavTest">Bağlantıyı test et</string>
+  <string name="textSettingsWebDavSave">Kaydet</string>
+  <string name="textSettingsWebDavSaved">Sunucu kaydedildi.</string>
   <string name="textSettingsWebDavTesting">Test ediliyor…</string>
   <string name="textSettingsWebDavConnected">Bağlandı. Klasöre erişilebilir ve yazılabilir.</string>
 
@@ -139,8 +137,6 @@
   <string name="textSettingsBackupDeviceNameReset">Varsayılana sıfırla</string>
   <string name="textSettingsBackupDeviceNameDisabled">WebDAV gereklidir</string>
   <string name="textSettingsBackupDevicesTitle">Senkronize edilen cihazlar</string>
-  <string name="textSettingsBackupDevicesDescription">Bu WebDAV sunucusuyla senkronize olan cihazları yönetin.</string>
-  <string name="textSettingsBackupDevicesDialogTitle">Senkronize edilen cihazlar</string>
   <string name="textSettingsBackupDevicesDialogMessage">Bu sunucuyla senkronize olan cihazlar. Bir cihazı silmek senkronizasyon dosyasını sunucudan kaldırır ancak cihazın kendisindeki verileri silmez.</string>
   <string name="textSettingsBackupDevicesEmpty">Bu sunucuda senkronize edilmiş cihaz bulunamadı.</string>
   <string name="textSettingsBackupDevicesThisDevice">Bu cihaz</string>

@@ -61,11 +61,10 @@
           app:layout_constraintTop_toBottomOf="@id/notCollectedShowsTitle"
         />
 
-        <com.google.android.material.checkbox.MaterialCheckBox
+        <com.google.android.material.materialswitch.MaterialSwitch
           android:id="@+id/notCollectedShowsSwitch"
-          style="@style/ShelflyCheckbox"
-          android:layout_width="30dp"
-          android:layout_height="30dp"
+          android:layout_width="wrap_content"
+          android:layout_height="wrap_content"
           android:checked="false"
           app:layout_constraintBottom_toBottomOf="@id/notCollectedShowsDescription"
           app:layout_constraintEnd_toEndOf="parent"
@@ -86,11 +85,10 @@
           app:layout_constraintTop_toBottomOf="@id/notCollectedShowsDescription"
         />
 
-        <com.google.android.material.checkbox.MaterialCheckBox
+        <com.google.android.material.materialswitch.MaterialSwitch
           android:id="@+id/notCollectedShowsRatingsSwitch"
-          style="@style/ShelflyCheckbox"
-          android:layout_width="30dp"
-          android:layout_height="30dp"
+          android:layout_width="wrap_content"
+          android:layout_height="wrap_content"
           android:checked="false"
           app:layout_constraintBottom_toBottomOf="@id/notCollectedShowsRatingDescription"
           app:layout_constraintEnd_toEndOf="parent"
@@ -130,11 +128,10 @@
           app:layout_constraintTop_toBottomOf="@id/myShowsTitle"
         />
 
-        <com.google.android.material.checkbox.MaterialCheckBox
+        <com.google.android.material.materialswitch.MaterialSwitch
           android:id="@+id/myShowsSwitch"
-          style="@style/ShelflyCheckbox"
-          android:layout_width="30dp"
-          android:layout_height="30dp"
+          android:layout_width="wrap_content"
+          android:layout_height="wrap_content"
           android:checked="false"
           app:layout_constraintBottom_toBottomOf="@id/myShowsDescription"
           app:layout_constraintEnd_toEndOf="parent"
@@ -155,11 +152,10 @@
           app:layout_constraintTop_toBottomOf="@id/myShowsDescription"
         />
 
-        <com.google.android.material.checkbox.MaterialCheckBox
+        <com.google.android.material.materialswitch.MaterialSwitch
           android:id="@+id/myShowsRatingsSwitch"
-          style="@style/ShelflyCheckbox"
-          android:layout_width="30dp"
-          android:layout_height="30dp"
+          android:layout_width="wrap_content"
+          android:layout_height="wrap_content"
           android:checked="false"
           app:layout_constraintBottom_toBottomOf="@id/myShowsRatingDescription"
           app:layout_constraintEnd_toEndOf="parent"
@@ -199,11 +195,10 @@
           app:layout_constraintTop_toBottomOf="@id/watchlistShowsTitle"
         />
 
-        <com.google.android.material.checkbox.MaterialCheckBox
+        <com.google.android.material.materialswitch.MaterialSwitch
           android:id="@+id/watchlistShowsSwitch"
-          style="@style/ShelflyCheckbox"
-          android:layout_width="30dp"
-          android:layout_height="30dp"
+          android:layout_width="wrap_content"
+          android:layout_height="wrap_content"
           android:checked="false"
           app:layout_constraintBottom_toBottomOf="@id/watchlistShowsDescription"
           app:layout_constraintEnd_toEndOf="parent"
@@ -224,11 +219,10 @@
           app:layout_constraintTop_toBottomOf="@id/watchlistShowsDescription"
         />
 
-        <com.google.android.material.checkbox.MaterialCheckBox
+        <com.google.android.material.materialswitch.MaterialSwitch
           android:id="@+id/watchlistShowsRatingsSwitch"
-          style="@style/ShelflyCheckbox"
-          android:layout_width="30dp"
-          android:layout_height="30dp"
+          android:layout_width="wrap_content"
+          android:layout_height="wrap_content"
           android:checked="false"
           app:layout_constraintBottom_toBottomOf="@id/watchlistShowsRatingDescription"
           app:layout_constraintEnd_toEndOf="parent"
@@ -268,11 +262,10 @@
           app:layout_constraintTop_toBottomOf="@id/hiddenShowsTitle"
         />
 
-        <com.google.android.material.checkbox.MaterialCheckBox
+        <com.google.android.material.materialswitch.MaterialSwitch
           android:id="@+id/hiddenShowsSwitch"
-          style="@style/ShelflyCheckbox"
-          android:layout_width="30dp"
-          android:layout_height="30dp"
+          android:layout_width="wrap_content"
+          android:layout_height="wrap_content"
           android:checked="false"
           app:layout_constraintBottom_toBottomOf="@id/hiddenShowsDescription"
           app:layout_constraintEnd_toEndOf="parent"
@@ -293,11 +286,10 @@
           app:layout_constraintTop_toBottomOf="@id/hiddenShowsDescription"
         />
 
-        <com.google.android.material.checkbox.MaterialCheckBox
+        <com.google.android.material.materialswitch.MaterialSwitch
           android:id="@+id/hiddenShowsRatingsSwitch"
-          style="@style/ShelflyCheckbox"
-          android:layout_width="30dp"
-          android:layout_height="30dp"
+          android:layout_width="wrap_content"
+          android:layout_height="wrap_content"
           android:checked="false"
           app:layout_constraintBottom_toBottomOf="@id/hiddenShowsRatingDescription"
           app:layout_constraintEnd_toEndOf="parent"

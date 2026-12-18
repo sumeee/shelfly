@@ -2,7 +2,8 @@
 <resources>
   <string name="textImagesCacheCleared">Kuvavälimuisti tyhjennettiin.</string>
   <string name="textSettings">Asetukset</string>
-  <string name="textSettingsGeneral">Yleiset ja käyttölittymä</string>
+  <string name="textSettingsGeneral">Yleiset</string>
+  <string name="textSettingsProgress">Katselutila</string>
   <string name="textSettingsRecentShowsTitle">Hiljattain lisättyjen määrä</string>
   <string name="textSettingsRecentShowsSummary">Kokoelmassa näytettävien, hiljattain lisättyjen kohteiden määrä.</string>
   <string name="textSettingsUpcomingSectionTitle">Tulossa-osio</string>
@@ -84,9 +85,6 @@
   <string name="textNextEpisodeOldest">Vanhin katsomaton jakso</string>
   <string name="textDateSelectionAsk">Kysy aina</string>
   <string name="textDateSelectionNow">Valitse \"Nyt\"</string>
-  <string name="textThemeSystem">Seuraa järjestelmää</string>
-  <string name="textThemeLight">Vaalea</string>
-  <string name="textThemeDark">Tumma</string>
   <string name="textThemeMaterialYou">Material You</string>
   <string name="textThemeMaterialYouLight">Material You vaalea</string>
   <string name="textThemeMaterialYouDark">Material You tumma</string>
@@ -100,13 +98,11 @@
   <string name="textSettingsBackupTargetWebDav">WebDAV-palvelin</string>
   <string name="textSettingsBackupRetentionTitle">Varmuuskopioiden säilytys</string>
   <string name="textSettingsBackupRetentionDescription">WebDAV-palvelimella säilytettävien automaattisten varmuuskopioiden määrä</string>
-  <string name="textSettingsBackupRetentionHint">Varmuuskopioiden määrä (0 säilyttää kaikki)</string>
   <string name="textSettingsBackupRetentionKeepAll">Säilytä kaikki varmuuskopiot</string>
   <plurals name="textSettingsBackupRetentionValue">
     <item quantity="one">Säilytä viimeiset %1$d varmuuskopiota</item>
     <item quantity="other">Säilytä viimeiset %1$d varmuuskopiota</item>
   </plurals>
-  <string name="textSettingsBackupRetentionInvalid">Anna kelvollinen positiivinen numero</string>
 
   <string name="textSettingsApiKeyNotSet">Ei asetettu</string>
   <string name="textSettingsApiKeyHint">Liitä avaimesi</string>
@@ -129,6 +125,8 @@
   <string name="textSettingsWebDavPasswordHint">Salasana</string>
   <string name="textSettingsWebDavPasswordSetHint">Salasana (jätä tyhjäksi säilyttääksesi nykyisen)</string>
   <string name="textSettingsWebDavTest">Testaa yhteys</string>
+  <string name="textSettingsWebDavSave">Tallenna</string>
+  <string name="textSettingsWebDavSaved">Palvelin tallennettu.</string>
   <string name="textSettingsWebDavTesting">Testataan…</string>
   <string name="textSettingsWebDavConnected">Yhdistetty. Kansio on tavoitettavissa ja kirjoitettavissa.</string>
 
@@ -139,8 +137,6 @@
   <string name="textSettingsBackupDeviceNameReset">Palauta oletusarvo</string>
   <string name="textSettingsBackupDeviceNameDisabled">Vaatii WebDAV:n</string>
   <string name="textSettingsBackupDevicesTitle">Synkronoidut laitteet</string>
-  <string name="textSettingsBackupDevicesDescription">Hallinnoi tähän WebDAV-palvelimeen synkronoivia laitteita.</string>
-  <string name="textSettingsBackupDevicesDialogTitle">Synkronoidut laitteet</string>
   <string name="textSettingsBackupDevicesDialogMessage">Tähän palvelimeen synkronoivat laitteet. Laitteen poistaminen poistaa sen synkronointitiedoston palvelimelta, mutta ei poista tietoja itse laitteelta.</string>
   <string name="textSettingsBackupDevicesEmpty">Tältä palvelimelta ei löytynyt synkronoituja laitteita.</string>
   <string name="textSettingsBackupDevicesThisDevice">Tämä laite</string>

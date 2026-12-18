@@ -8,5 +8,5 @@
     android:width="1dp"
     android:color="?colorChipButtonStroke"
   />
-  <corners android:radius="14dp" />
+  <corners android:radius="@dimen/cornerFull" />
 </shape>

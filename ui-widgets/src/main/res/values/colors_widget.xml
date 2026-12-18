@@ -15,14 +15,15 @@
 <resources>
 
   <!-- Light -->
-  <color name="widgetLightBackground">#EFF1F5</color>
+  <color name="widgetLightBackground">#E6E9EF</color>
   <color name="widgetLightTextPrimary">#4C4F69</color>
   <color name="widgetLightTextSecondary">#8C8FA1</color>
   <color name="widgetLightAccent">#DD7878</color>
   <color name="widgetLightAccentText">#DD7878</color>
+  <color name="widgetLightHighlight">#179299</color>
   <color name="widgetLightBadge">#CCD0DA</color>
   <color name="widgetLightPlaceholderInk">#7C7F93</color>
-  <color name="widgetLightSearchBackground">#E6E9EF</color>
+  <color name="widgetLightSearchBackground">#EFF1F5</color>
   <!--
     The label bar is a scrim: the list scrolls under it rather than stopping at it.
     On a light widget that scrim inverts - translucent white over light content, with the label in the ordinary secondary text colour instead of white.
@@ -31,14 +32,15 @@
   <color name="widgetLightStatusText">#8C8FA1</color>
 
   <!-- Dark -->
-  <color name="widgetDarkBackground">#24273A</color>
+  <color name="widgetDarkBackground">#1E2030</color>
   <color name="widgetDarkTextPrimary">#CAD3F5</color>
   <color name="widgetDarkTextSecondary">#939AB7</color>
   <color name="widgetDarkAccent">#EE99A0</color>
   <color name="widgetDarkAccentText">#EE99A0</color>
+  <color name="widgetDarkHighlight">#8BD5CA</color>
   <color name="widgetDarkBadge">#494D64</color>
   <color name="widgetDarkPlaceholderInk">#8087A2</color>
-  <color name="widgetDarkSearchBackground">#1E2030</color>
+  <color name="widgetDarkSearchBackground">#24273A</color>
   <color name="widgetDarkStatusBackground">#B2000000</color>
   <color name="widgetDarkStatusText">#CAD3F5</color>
 
@@ -48,6 +50,7 @@
   <color name="widgetBlackTextSecondary">#939AB7</color>
   <color name="widgetBlackAccent">#EE99A0</color>
   <color name="widgetBlackAccentText">#EE99A0</color>
+  <color name="widgetBlackHighlight">#8BD5CA</color>
   <color name="widgetBlackBadge">#141414</color>
   <color name="widgetBlackPlaceholderInk">#8087A2</color>
   <color name="widgetBlackSearchBackground">#000000</color>

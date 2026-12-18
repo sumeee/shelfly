@@ -7,7 +7,11 @@
   -->
 
   <color name="colorAccent">#005EB2</color>
-  <color name="colorError">#F44336</color>
+  <!--
+    The one error red, in every theme: Catppuccin Latte's.
+    Macchiato's own (#ed8796) sits too close to the accent to read as an error beside it.
+  -->
+  <color name="colorError">#D20F39</color>
 
   <color name="colorTransparent">#00000000</color>
   <color name="colorBlack">#000000</color>
@@ -15,7 +19,6 @@
   <color name="colorBlackTranslucentMedium">#66000000</color>
   <color name="colorWhite">#FFFFFF</color>
   <color name="colorGrayLight">#AAAAAA</color>
-  <color name="colorGray">#636363</color>
   <color name="colorGrayDark">#303030</color>
 
   <color name="colorNotificationDark">#005EB2</color>

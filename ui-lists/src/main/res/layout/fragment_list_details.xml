@@ -14,68 +14,110 @@
     android:id="@+id/fragmentListDetailsRecycler"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:layout_marginTop="?android:attr/actionBarSize"
     android:clipChildren="false"
     android:clipToPadding="false"
     android:overScrollMode="never"
     android:paddingStart="@dimen/screenMarginHorizontal"
-    android:paddingTop="@dimen/listDetailsRecyclerTopPadding"
     android:paddingEnd="@dimen/screenMarginHorizontal"
     android:paddingBottom="@dimen/spaceNormal"
   />
 
-  <xyz.stignarnia.uiLists.details.views.ListDetailsFilterView
-    android:id="@+id/fragmentListDetailsFiltersView"
+  <!--
+    The page header: the title with the list actions on its row, the description, and the filter chips.
+    It sits under the floating back button, as on the WebDAV page, and is not a bar: the recycler's top padding leaves room for it, and the fragment moves it with the list so it scrolls away with the first item.
+  -->
+  <LinearLayout
+    android:id="@+id/fragmentListDetailsHeader"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:layout_marginStart="@dimen/screenMarginHorizontal"
-    android:layout_marginTop="@dimen/listDetailsChipsTopPadding"
-    android:layout_marginEnd="@dimen/screenMarginHorizontal"
-    android:visibility="gone"
-    app:layout_behavior="xyz.stignarnia.uiBase.common.behaviour.ScrollableViewBehaviour"
-    tools:visibility="visible"
-  />
-
-  <com.google.android.material.appbar.MaterialToolbar
-    android:id="@+id/fragmentListDetailsToolbar"
-    android:layout_width="match_parent"
-    android:layout_height="wrap_content"
-    android:background="?android:windowBackground"
-    android:elevation="@dimen/elevationNormal"
-    app:contentInsetStartWithNavigation="0dp"
-    app:navigationIcon="@drawable/ic_arrow_back"
-    app:navigationIconTint="?android:attr/textColorPrimary"
-    app:subtitleTextAppearance="@style/ListDetailsToolbarSubtitleAppearance"
-    app:titleTextAppearance="@style/ListDetailsToolbarTitleAppearance"
+    android:orientation="vertical"
+    android:paddingBottom="@dimen/spaceNormal"
   >
 
-    <ImageView
-      android:id="@+id/fragmentListDetailsMoreButton"
-      android:layout_width="40dp"
-      android:layout_height="match_parent"
-      android:layout_gravity="end"
-      android:layout_marginEnd="@dimen/spaceTiny"
-      android:contentDescription="@null"
-      android:padding="8dp"
-      app:srcCompat="@drawable/ic_more"
-      app:tint="?android:attr/textColorPrimary"
-    />
+    <LinearLayout
+      android:layout_width="match_parent"
+      android:layout_height="wrap_content"
+      android:layout_marginTop="@dimen/backArrowSize"
+      android:gravity="center_vertical"
+      android:orientation="horizontal"
+    >
 
-    <ImageView
-      android:id="@+id/fragmentListDetailsManageButton"
-      android:layout_width="40dp"
-      android:layout_height="match_parent"
-      android:layout_gravity="end"
-      android:layout_marginEnd="@dimen/spaceTiny"
-      android:contentDescription="@string/textEditList"
-      android:padding="8dp"
+      <TextView
+        android:id="@+id/fragmentListDetailsTitle"
+        style="@style/ScreenTitle"
+        android:layout_width="0dp"
+        android:layout_marginTop="0dp"
+        android:layout_marginEnd="@dimen/spaceSmall"
+        android:layout_weight="1"
+        android:ellipsize="end"
+        android:maxLines="2"
+        tools:text="Favourites (12)"
+      />
+
+      <ImageView
+        android:id="@+id/fragmentListDetailsManageButton"
+        android:layout_width="40dp"
+        android:layout_height="40dp"
+        android:layout_marginEnd="@dimen/spaceTiny"
+        android:background="?selectableItemBackgroundBorderless"
+        android:contentDescription="@string/textEditList"
+        android:padding="8dp"
+        android:visibility="gone"
+        app:srcCompat="@drawable/ic_reorder"
+        app:tint="?android:attr/textColorPrimary"
+        tools:visibility="visible"
+      />
+
+      <ImageView
+        android:id="@+id/fragmentListDetailsMoreButton"
+        android:layout_width="40dp"
+        android:layout_height="40dp"
+        android:layout_marginEnd="@dimen/spaceSmall"
+        android:background="?selectableItemBackgroundBorderless"
+        android:contentDescription="@null"
+        android:padding="8dp"
+        app:srcCompat="@drawable/ic_more"
+        app:tint="?android:attr/textColorPrimary"
+      />
+
+    </LinearLayout>
+
+    <TextView
+      android:id="@+id/fragmentListDetailsDescription"
+      android:layout_width="match_parent"
+      android:layout_height="wrap_content"
+      android:layout_marginStart="@dimen/screenMarginHorizontal"
+      android:layout_marginTop="@dimen/spaceTiny"
+      android:layout_marginEnd="@dimen/screenMarginHorizontal"
+      android:textColor="?android:attr/textColorSecondary"
+      android:textSize="14sp"
       android:visibility="gone"
-      app:srcCompat="@drawable/ic_reorder"
-      app:tint="?android:attr/textColorPrimary"
+      tools:text="Shows to watch with friends"
       tools:visibility="visible"
     />
 
-  </com.google.android.material.appbar.MaterialToolbar>
+    <xyz.stignarnia.uiLists.details.views.ListDetailsFilterView
+      android:id="@+id/fragmentListDetailsFiltersView"
+      android:layout_width="match_parent"
+      android:layout_height="wrap_content"
+      android:layout_marginStart="@dimen/screenMarginHorizontal"
+      android:layout_marginTop="@dimen/spaceNormal"
+      android:layout_marginEnd="@dimen/screenMarginHorizontal"
+      android:visibility="gone"
+      tools:visibility="visible"
+    />
+
+  </LinearLayout>
+
+  <!-- The back button floats over the page and stays put; the header beneath it scrolls away with the list. -->
+  <include
+    android:id="@+id/fragmentListDetailsBackArrow"
+    layout="@layout/view_floating_back"
+    android:layout_width="@dimen/backArrowSize"
+    android:layout_height="@dimen/backArrowSize"
+    android:layout_gravity="top|start"
+    android:layout_marginStart="6dp"
+  />
 
   <include
     android:id="@+id/fragmentListDetailsEmptyView"

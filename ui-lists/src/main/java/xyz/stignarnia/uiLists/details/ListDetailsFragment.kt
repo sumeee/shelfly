@@ -2,9 +2,7 @@ package xyz.stignarnia.uiLists.details
 
 import android.os.Bundle
 import android.view.Gravity
-import android.view.LayoutInflater
 import android.view.View
-import android.view.ViewGroup
 import androidx.activity.addCallback
 import androidx.appcompat.widget.PopupMenu
 import androidx.core.view.WindowInsetsCompat
@@ -74,10 +72,6 @@ class ListDetailsFragment :
   BaseFragment<ListDetailsViewModel>(R.layout.fragment_list_details),
   ListItemDragListener,
   ListItemSwipeListener {
-  companion object {
-    private const val ARG_HEADER_TRANSLATION = "ARG_HEADER_TRANSLATION"
-  }
-
   @Inject lateinit var settings: SettingsViewModeRepository
 
   override val navigationId = R.id.listDetailsFragment
@@ -87,27 +81,13 @@ class ListDetailsFragment :
   private val list by lazy { requireParcelable<CustomList>(ARG_LIST) }
 
   private val recyclerPaddingBottom by lazy { requireContext().dimenToPx(R.dimen.spaceNormal) }
-  private val recyclerPaddingTop by lazy { requireContext().dimenToPx(R.dimen.listDetailsRecyclerTopPadding) }
-  private val recyclerPaddingGridTop by lazy { requireContext().dimenToPx(R.dimen.listDetailsRecyclerTopGridPadding) }
   private val tabletGridSpanSize by lazy { settings.tabletGridSpanSize }
 
   private var adapter: ListDetailsAdapter? = null
   private var touchHelper: ItemTouchHelper? = null
   private var layoutManager: LayoutManager? = null
 
-  private var headerTranslation = 0F
   private var isReorderMode = false
-
-  override fun onCreateView(
-    inflater: LayoutInflater,
-    container: ViewGroup?,
-    savedInstanceState: Bundle?,
-  ): View? {
-    savedInstanceState?.let {
-      headerTranslation = it.getFloat(ARG_HEADER_TRANSLATION)
-    }
-    return super.onCreateView(inflater, container, savedInstanceState)
-  }
 
   override fun onViewCreated(
     view: View,
@@ -117,6 +97,7 @@ class ListDetailsFragment :
     setupView()
     setupInsets()
     setupRecycler()
+    setupScrollingHeader()
 
     launchAndRepeatStarted(
       { viewModel.uiState.collect { render(it) } },
@@ -132,32 +113,23 @@ class ListDetailsFragment :
 
   override fun onPause() {
     enableUi()
-    headerTranslation = binding.fragmentListDetailsFiltersView.translationY
     super.onPause()
-  }
-
-  override fun onSaveInstanceState(outState: Bundle) {
-    super.onSaveInstanceState(outState)
-    outState.putFloat(ARG_HEADER_TRANSLATION, headerTranslation)
   }
 
   private fun setupView() {
     with(binding) {
-      with(fragmentListDetailsToolbar) {
-        title = list.name
-        subtitle = list.description
-        setNavigationOnClickListener {
-          if (isReorderMode) {
-            toggleReorderMode()
-          } else {
-            navigateBack()
-          }
+      fragmentListDetailsTitle.text = list.name
+      renderDescription(list.description)
+      fragmentListDetailsBackArrow.root.onClick {
+        if (isReorderMode) {
+          toggleReorderMode()
+        } else {
+          navigateBack()
         }
       }
       with(fragmentListDetailsFiltersView) {
         onTypesChangeListener = { viewModel.setFilterTypes(list.id, it) }
         onSortClickListener = { order, type -> openSortOrderDialog(order, type) }
-        translationY = headerTranslation
       }
       fragmentListDetailsManageButton.onClick { toggleReorderMode() }
     }
@@ -169,6 +141,61 @@ class ListDetailsFragment :
         val inset = insets.getInsets(WindowInsetsCompat.Type.systemBars())
         view.updatePadding(top = padding.top + inset.top)
       }
+      fragmentListDetailsRecycler.doOnApplyWindowInsets { view, insets, _, _ ->
+        val inset = insets.getInsets(WindowInsetsCompat.Type.systemBars())
+        view.updatePadding(bottom = inset.bottom + recyclerPaddingBottom)
+      }
+    }
+  }
+
+  /**
+   * Makes the header scroll with the list as if it were the list's first row.
+   *
+   * The recycler's top padding is kept equal to the header's height, so the first item starts right below it.
+   * The header then follows that item: it is moved up by however far the item has scrolled from its resting place, and once the item is off screen the header is too.
+   * Reading the item's position, rather than adding up scroll deltas, keeps the two in step through restores, jumps to the top and changes to the items above the fold.
+   */
+  private fun setupScrollingHeader() {
+    with(binding) {
+      fragmentListDetailsHeader.addOnLayoutChangeListener { header, _, top, _, bottom, _, oldTop, _, oldBottom ->
+        if (bottom - top != oldBottom - oldTop) {
+          fragmentListDetailsRecycler.updatePadding(top = header.height)
+        }
+      }
+      fragmentListDetailsRecycler.addOnScrollListener(
+        object : RecyclerView.OnScrollListener() {
+          override fun onScrolled(
+            recyclerView: RecyclerView,
+            dx: Int,
+            dy: Int,
+          ) = syncHeader()
+        },
+      )
+      fragmentListDetailsRecycler.addOnLayoutChangeListener { _, _, _, _, _, _, _, _, _ -> syncHeader() }
+    }
+  }
+
+  private fun syncHeader() {
+    with(binding) {
+      val header = fragmentListDetailsHeader
+      val recycler = fragmentListDetailsRecycler
+      val layoutManager = recycler.layoutManager ?: return
+      // The header starts below the status bar, so it has to travel its own height plus that inset to clear the screen.
+      // The status bar is transparent, and stopping at the header's height alone leaves the chips showing through it.
+      val hidden = -header.bottom.toFloat()
+      val firstItem = layoutManager.findViewByPosition(0)
+      header.translationY =
+        when (firstItem) {
+          null -> if (layoutManager.itemCount == 0) 0F else hidden
+          else -> (layoutManager.getDecoratedTop(firstItem) - recycler.paddingTop).toFloat().coerceIn(hidden, 0F)
+        }
+    }
+  }
+
+  private fun renderDescription(description: String?) {
+    with(binding.fragmentListDetailsDescription) {
+      text = description
+      visibleIf(!description.isNullOrBlank())
     }
   }
 
@@ -186,10 +213,7 @@ class ListDetailsFragment :
           viewModel.loadMissingTranslation(it)
         },
         itemsChangedListener = {
-          with(binding) {
-            fragmentListDetailsRecycler.scrollToPosition(0)
-            fragmentListDetailsFiltersView.translationY = 0F
-          }
+          binding.fragmentListDetailsRecycler.scrollToPosition(0)
         },
         itemsClearedListener = {
           if (isReorderMode) viewModel.updateRanks(list.id, it)
@@ -332,7 +356,7 @@ class ListDetailsFragment :
       itemsCount: Int? = null,
     ) {
       if (name.isNullOrBlank()) return
-      binding.fragmentListDetailsToolbar.title =
+      binding.fragmentListDetailsTitle.text =
         when {
           itemsCount != null && itemsCount > 0 -> "$name ($itemsCount)"
           else -> name
@@ -356,7 +380,7 @@ class ListDetailsFragment :
         }
         listDetails?.let { details ->
           val isQuickRemoveEnabled = isQuickRemoveEnabled
-          fragmentListDetailsToolbar.subtitle = details.description
+          renderDescription(details.description)
           fragmentListDetailsMoreButton.onClick { openPopupMenu(isQuickRemoveEnabled) }
           fragmentListDetailsFiltersView.setFilters(details.filterTypeLocal, details.sortByLocal, details.sortHowLocal)
         }
@@ -387,30 +411,15 @@ class ListDetailsFragment :
           fragmentListDetailsMoreButton.visibleIf(!isManageMode)
 
           if (isManageMode) {
-            fragmentListDetailsToolbar.title = getString(R.string.textChangeRanks)
-            fragmentListDetailsToolbar.subtitle = getString(R.string.textChangeRanksSubtitle)
-            fragmentListDetailsRecycler.doOnApplyWindowInsets { view, insets, _, _ ->
-              val inset = insets.getInsets(WindowInsetsCompat.Type.systemBars())
-              view.updatePadding(
-                top = if (layoutManager is GridLayoutManager) dimenToPx(R.dimen.spaceTiny) else 0,
-                bottom = inset.bottom + recyclerPaddingBottom,
-              )
-            }
+            fragmentListDetailsTitle.text = getString(R.string.textChangeRanks)
+            renderDescription(getString(R.string.textChangeRanksSubtitle))
           } else {
             renderTitle(listDetails?.name ?: list.name, listItems?.size)
-            fragmentListDetailsToolbar.subtitle = listDetails?.description
-            fragmentListDetailsRecycler.doOnApplyWindowInsets { view, insets, _, _ ->
-              val inset = insets.getInsets(WindowInsetsCompat.Type.systemBars())
-              view.updatePadding(
-                top = if (layoutManager is GridLayoutManager) recyclerPaddingGridTop else recyclerPaddingTop,
-                bottom = inset.bottom + recyclerPaddingBottom,
-              )
-            }
+            renderDescription(listDetails?.description)
           }
 
           if (resetScroll?.consume() == true) {
             fragmentListDetailsRecycler.scrollToPosition(0)
-            fragmentListDetailsFiltersView.translationY = 0F
           }
         }
         isFiltersVisible.let {

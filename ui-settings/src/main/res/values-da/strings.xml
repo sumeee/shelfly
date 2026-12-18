@@ -2,7 +2,8 @@
 <resources>
   <string name="textImagesCacheCleared">Billede cachen er blevet ryddet.</string>
   <string name="textSettings">Indstillinger</string>
-  <string name="textSettingsGeneral">General &amp; UX</string>
+  <string name="textSettingsGeneral">Generelt</string>
+  <string name="textSettingsProgress">Fremskridt</string>
   <string name="textSettingsRecentShowsTitle">Senest Tilføjet Antal</string>
   <string name="textSettingsRecentShowsSummary">Antallet af senest tilføjede elementer der vises i \'Samling\'.</string>
   <string name="textSettingsUpcomingSectionTitle">Kommende Sektion</string>
@@ -84,9 +85,6 @@
   <string name="textNextEpisodeOldest">Ældste usete afsnit</string>
   <string name="textDateSelectionAsk">Spørg altid</string>
   <string name="textDateSelectionNow">Altid \"Nu\"</string>
-  <string name="textThemeSystem">Følg systemet</string>
-  <string name="textThemeLight">Lys</string>
-  <string name="textThemeDark">Mørk</string>
   <string name="textThemeMaterialYou">Material You</string>
   <string name="textThemeMaterialYouLight">Material You lys</string>
   <string name="textThemeMaterialYouDark">Material You mørk</string>
@@ -100,13 +98,11 @@
   <string name="textSettingsBackupTargetWebDav">WebDAV-server</string>
   <string name="textSettingsBackupRetentionTitle">Opbevaring af sikkerhedskopier</string>
   <string name="textSettingsBackupRetentionDescription">Antal automatiske sikkerhedskopifiler, der skal beholdes på WebDAV-serveren</string>
-  <string name="textSettingsBackupRetentionHint">Antal sikkerhedskopier (0 beholder alle)</string>
   <string name="textSettingsBackupRetentionKeepAll">Behold alle sikkerhedskopier</string>
   <plurals name="textSettingsBackupRetentionValue">
     <item quantity="one">Behold de seneste %1$d sikkerhedskopier</item>
     <item quantity="other">Behold de seneste %1$d sikkerhedskopier</item>
   </plurals>
-  <string name="textSettingsBackupRetentionInvalid">Indtast venligst et gyldigt positivt tal</string>
 
   <string name="textSettingsApiKeyNotSet">Ikke angivet</string>
   <string name="textSettingsApiKeyHint">Indsæt din nøgle</string>
@@ -129,6 +125,8 @@
   <string name="textSettingsWebDavPasswordHint">Adgangskode</string>
   <string name="textSettingsWebDavPasswordSetHint">Adgangskode (lad stå tomt for at beholde nuværende)</string>
   <string name="textSettingsWebDavTest">Test forbindelse</string>
+  <string name="textSettingsWebDavSave">Gem</string>
+  <string name="textSettingsWebDavSaved">Server gemt.</string>
   <string name="textSettingsWebDavTesting">Tester…</string>
   <string name="textSettingsWebDavConnected">Forbundet. Mappen kan nås og er skrivbar.</string>
 
@@ -139,8 +137,6 @@
   <string name="textSettingsBackupDeviceNameReset">Nulstil til standard</string>
   <string name="textSettingsBackupDeviceNameDisabled">Kræver WebDAV</string>
   <string name="textSettingsBackupDevicesTitle">Synkroniserede enheder</string>
-  <string name="textSettingsBackupDevicesDescription">Administrer enheder, der synkroniserer med denne WebDAV-server.</string>
-  <string name="textSettingsBackupDevicesDialogTitle">Synkroniserede enheder</string>
   <string name="textSettingsBackupDevicesDialogMessage">Enheder, der synkroniserer med denne server. Sletning af en enhed fjerner dens synkroniseringsfil fra serveren, men sletter ikke data fra selve enheden.</string>
   <string name="textSettingsBackupDevicesEmpty">Ingen synkroniserede enheder fundet på denne server.</string>
   <string name="textSettingsBackupDevicesThisDevice">Denne enhed</string>

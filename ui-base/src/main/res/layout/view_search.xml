@@ -7,10 +7,9 @@
   android:layout_width="match_parent"
   android:layout_height="match_parent"
   app:cardBackgroundColor="?attr/colorSearchViewBackground"
-  app:strokeColor="?attr/colorSearchViewStroke"
   app:cardCornerRadius="@dimen/searchViewCorner"
   app:cardElevation="@dimen/elevationSmall"
-  app:strokeWidth="1dp"
+  app:strokeWidth="0dp"
 >
 
   <LinearLayout

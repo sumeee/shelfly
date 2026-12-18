@@ -2,7 +2,8 @@
 <resources>
   <string name="textImagesCacheCleared">تم مسح ذاكرة التخزين المؤقتة للصور.</string>
   <string name="textSettings">الإعدادات</string>
-  <string name="textSettingsGeneral">عام و واجهة المستخدم</string>
+  <string name="textSettingsGeneral">عام</string>
+  <string name="textSettingsProgress">مستوى التقدم</string>
   <string name="textSettingsRecentShowsTitle">عدد المحتويات الأخيرة</string>
   <string name="textSettingsRecentShowsSummary">عدد المسلسلات والأفلام الأخيرة التي تابعتها التي سيتم عرضها في صفحة \'المجموعة\'.</string>
   <string name="textSettingsUpcomingSectionTitle">المحتويات القادمة</string>
@@ -84,9 +85,6 @@
   <string name="textNextEpisodeOldest">أقدم حلقة لم تشاهدها</string>
   <string name="textDateSelectionAsk">اسأل دائماً</string>
   <string name="textDateSelectionNow">دائماً \"الآن\"</string>
-  <string name="textThemeSystem">اتّباع النظام</string>
-  <string name="textThemeLight">فاتح</string>
-  <string name="textThemeDark">داكن</string>
   <string name="textThemeMaterialYou">Material You</string>
   <string name="textThemeMaterialYouLight">Material You فاتح</string>
   <string name="textThemeMaterialYouDark">Material You داكن</string>
@@ -100,7 +98,6 @@
   <string name="textSettingsBackupTargetWebDav">خادم WebDAV</string>
   <string name="textSettingsBackupRetentionTitle">الاحتفاظ بالنسخ الاحتياطية</string>
   <string name="textSettingsBackupRetentionDescription">عدد ملفات النسخ الاحتياطي التلقائي المحتفظ بها على خادم WebDAV</string>
-  <string name="textSettingsBackupRetentionHint">عدد النسخ الاحتياطية (0 للاحتفاظ بالكل)</string>
   <string name="textSettingsBackupRetentionKeepAll">الاحتفاظ بجميع النسخ</string>
   <plurals name="textSettingsBackupRetentionValue">
     <item quantity="zero">الاحتفاظ بآخر %1$d نسخ احتياطية</item>
@@ -110,7 +107,6 @@
     <item quantity="many">الاحتفاظ بآخر %1$d نسخ احتياطية</item>
     <item quantity="other">الاحتفاظ بآخر %1$d نسخ احتياطية</item>
   </plurals>
-  <string name="textSettingsBackupRetentionInvalid">يرجى إدخال رقم موجب صالح</string>
 
   <string name="textSettingsApiKeyNotSet">غير محدد</string>
   <string name="textSettingsApiKeyHint">الصق مفتاحك</string>
@@ -133,6 +129,8 @@
   <string name="textSettingsWebDavPasswordHint">كلمة المرور</string>
   <string name="textSettingsWebDavPasswordSetHint">كلمة المرور (اتركها فارغة للاحتفاظ بالحالية)</string>
   <string name="textSettingsWebDavTest">اختبار الاتصال</string>
+  <string name="textSettingsWebDavSave">حفظ</string>
+  <string name="textSettingsWebDavSaved">تم حفظ الخادم.</string>
   <string name="textSettingsWebDavTesting">جارٍ الاختبار…</string>
   <string name="textSettingsWebDavConnected">متصل. المجلد متاح وقابل للكتابة.</string>
 
@@ -143,8 +141,6 @@
   <string name="textSettingsBackupDeviceNameReset">إعادة التعيين إلى الافتراضي</string>
   <string name="textSettingsBackupDeviceNameDisabled">يتطلب WebDAV</string>
   <string name="textSettingsBackupDevicesTitle">الأجهزة المتزامنة</string>
-  <string name="textSettingsBackupDevicesDescription">إدارة الأجهزة التي تتم مزامنتها مع خادم WebDAV هذا.</string>
-  <string name="textSettingsBackupDevicesDialogTitle">الأجهزة المتزامنة</string>
   <string name="textSettingsBackupDevicesDialogMessage">الأجهزة التي تتم مزامنتها مع هذا الخادم. يؤدي حذف جهاز إلى إزالة ملف المزامنة الخاص به من الخادم، ولكنه لا يحذف البيانات من الجهاز نفسه.</string>
   <string name="textSettingsBackupDevicesEmpty">لم يتم العثور على أجهزة متزامنة على هذا الخادم.</string>
   <string name="textSettingsBackupDevicesThisDevice">هذا الجهاز</string>

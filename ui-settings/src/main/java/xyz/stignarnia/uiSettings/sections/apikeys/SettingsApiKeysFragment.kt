@@ -70,17 +70,17 @@ class SettingsApiKeysFragment : BaseFragment<SettingsApiKeysViewModel>(R.layout.
     val inputBinding = ViewApiKeyInputBinding.inflate(LayoutInflater.from(requireContext()))
     inputBinding.apiKeyInput.setText(currentKey)
 
-    modal()
+    sheet()
       .setTitle(titleResId)
       .setMessage(messageResId)
       .setView(inputBinding.root)
-      .setPositiveButton(R.string.textOk) { modal ->
+      .setPositiveButton(R.string.textOk) { sheet ->
         onSave(
           inputBinding.apiKeyInput.text
             ?.toString()
             .orEmpty(),
         )
-        modal.dismiss()
+        sheet.dismiss()
       }.setNegativeButton(R.string.textCancel)
       .show()
   }

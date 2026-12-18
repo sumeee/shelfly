@@ -3,7 +3,8 @@
   <string name="textImagesCacheCleared">Images cache has been cleared.</string>
 
   <string name="textSettings">Settings</string>
-  <string name="textSettingsGeneral">General &amp; UX</string>
+  <string name="textSettingsGeneral">General</string>
+  <string name="textSettingsProgress">Progress</string>
   <string name="textSettingsRecentShowsTitle">Recently Added Amount</string>
   <string name="textSettingsRecentShowsSummary">Number of recent items to display in \'Collection\'.</string>
   <string name="textSettingsUpcomingSectionTitle">Upcoming Section</string>
@@ -109,9 +110,10 @@
   <string name="textLanguageRussian" translatable="false">Pусский</string>
   <string name="textLanguageFinnish" translatable="false">Suomi</string>
 
-  <string name="textThemeSystem">Follow system</string>
-  <string name="textThemeLight">Light</string>
-  <string name="textThemeDark">Dark</string>
+  <!-- Catppuccin is the palette the static themes are built from, and its flavour names are proper names, so they are not translated. -->
+  <string name="textThemeCatppuccin" translatable="false">Catppuccin</string>
+  <string name="textThemeCatppuccinLatte" translatable="false">Catppuccin Latte</string>
+  <string name="textThemeCatppuccinMacchiato" translatable="false">Catppuccin Macchiato</string>
   <string name="textThemeMaterialYou">Material You</string>
   <string name="textThemeMaterialYouLight">Material You light</string>
   <string name="textThemeMaterialYouDark">Material You dark</string>
@@ -142,6 +144,10 @@
   <string name="textSettingsWebDavPasswordHint">Password</string>
   <string name="textSettingsWebDavPasswordSetHint">Password (leave blank to keep current)</string>
   <string name="textSettingsWebDavTest">Test connection</string>
+  <!-- A protocol name, the same in every language. -->
+  <string name="textSettingsWebDav" translatable="false">WebDAV</string>
+  <string name="textSettingsWebDavSave">Save</string>
+  <string name="textSettingsWebDavSaved">Server saved.</string>
   <string name="textSettingsWebDavTesting">Testing…</string>
   <string name="textSettingsWebDavConnected">Connected. The folder is reachable and writable.</string>
 
@@ -151,13 +157,11 @@
   <string name="textSettingsBackupTargetWebDav">WebDAV server</string>
   <string name="textSettingsBackupRetentionTitle">Backups to keep</string>
   <string name="textSettingsBackupRetentionDescription">Older backups are deleted once there are more than this. Applies to both destinations.</string>
-  <string name="textSettingsBackupRetentionHint">Number of backups (0 keeps every one)</string>
   <string name="textSettingsBackupRetentionKeepAll">Keep all</string>
   <plurals name="textSettingsBackupRetentionValue">
     <item quantity="one">%1$d most recent</item>
     <item quantity="other">%1$d most recent</item>
   </plurals>
-  <string name="textSettingsBackupRetentionInvalid">Enter a whole number of 0 or more.</string>
 
   <string name="textSettingsBackupDeviceNameTitle">Device name</string>
   <string name="textSettingsBackupDeviceNameDescription">Name used to identify this device when syncing.</string>
@@ -167,8 +171,6 @@
   <string name="textSettingsBackupDeviceNameDisabled">Requires WebDAV</string>
 
   <string name="textSettingsBackupDevicesTitle">Synced devices</string>
-  <string name="textSettingsBackupDevicesDescription">Manage devices syncing to this WebDAV server.</string>
-  <string name="textSettingsBackupDevicesDialogTitle">Synced devices</string>
   <string name="textSettingsBackupDevicesDialogMessage">Devices syncing with this server. Deleting a device removes its sync file from the server, but does not delete data from that device itself.</string>
   <string name="textSettingsBackupDevicesEmpty">No synced devices found on this server.</string>
   <string name="textSettingsBackupDevicesThisDevice">This device</string>

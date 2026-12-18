@@ -1,5 +1,6 @@
-Shelfly 4.2.0
+Shelfly 4.3.0
 
-• Les notifications de nouvel épisode permettent de marquer l'épisode comme vu, avec annulation possible.
-• Toucher une notification de nouvel épisode ouvre Progression sur la série.
-• Marquer un épisode comme vu dans la liste des saisons d'une série marque aussi les épisodes précédents, hors épisodes spéciaux.
+• L'application et ses widgets ont un nouveau look, plus arrondi.
+• Les couleurs des thèmes sont rafraîchies et certains thèmes changent de nom.
+• Les écrans ont une présentation plus cohérente.
+• Les paramètres sont mieux organisés.

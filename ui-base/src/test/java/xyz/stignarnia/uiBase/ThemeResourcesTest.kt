@@ -29,7 +29,7 @@ class ThemeResourcesTest {
       "colorWidgetStatusBackground",
     )
 
-  private val notAColour = setOf("switchStyle", "enableEdgeToEdge", "android:textCursorDrawable")
+  private val notAColour = setOf("materialSwitchStyle", "textInputStyle", "snackbarStyle", "enableEdgeToEdge", "android:textCursorDrawable")
 
   private fun read(path: String) =
     res
@@ -93,7 +93,6 @@ class ThemeResourcesTest {
         "amoledCard" to "themeCard",
         "amoledElevated" to "themeElevated",
         "amoledPlaceholder" to "themePlaceholder",
-        "amoledSearchStroke" to "themeSearchStroke",
       )
 
     assertThat(amoled.keys).isEqualTo(equivalents.keys)
@@ -123,6 +122,19 @@ class ThemeResourcesTest {
 
     assertThat(items("values-v34/themes_overlay.xml").keys)
       .containsAtLeastElementsIn(expected)
+  }
+
+  /**
+   * The error red is the same in every theme, but Material You cannot simply leave it out: the Material overlay it extends sets its own colorError.
+   * The overlays therefore have to restate the app's.
+   */
+  @Test
+  fun `material you keeps the app's error red`() {
+    val expected = items("values/styles.xml", "AppTheme").getValue("colorError")
+
+    listOf("values-v34/themes_overlay.xml", "values-night-v34/themes_overlay.xml").forEach { path ->
+      assertThat(items(path)["colorError"]).isEqualTo(expected)
+    }
   }
 
   @Test

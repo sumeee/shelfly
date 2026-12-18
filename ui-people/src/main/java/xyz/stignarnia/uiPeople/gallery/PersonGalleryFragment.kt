@@ -58,7 +58,7 @@ class PersonGalleryFragment : BaseFragment<PersonGalleryViewModel>(R.layout.frag
 
   private fun setupView() {
     with(binding) {
-      personGalleryBackArrow.onClick {
+      personGalleryBackArrow.root.onClick {
         navigateBack()
       }
       personGalleryBrowserIcon.onClick {
@@ -83,7 +83,7 @@ class PersonGalleryFragment : BaseFragment<PersonGalleryViewModel>(R.layout.frag
     requireView().doOnApplyWindowInsets { _, insets, _, _ ->
       val margin = insets.getInsets(WindowInsetsCompat.Type.systemBars()).top
       with(binding) {
-        personGalleryBackArrow.updateTopMargin(margin)
+        personGalleryBackArrow.root.updateTopMargin(margin)
         personGalleryBrowserIcon.updateTopMargin(margin)
       }
     }

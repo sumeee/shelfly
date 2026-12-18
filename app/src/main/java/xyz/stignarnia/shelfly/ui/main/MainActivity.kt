@@ -476,7 +476,8 @@ class MainActivity :
   }
 
   /**
-   * The WebDAV setup form already exists under Settings, so the welcome step and the sync failure notification hand the user over to it - opened, not just nearby - rather than growing a second copy of it.
+   * The WebDAV page already exists under Settings, so the welcome step and the sync failure notification hand the user over to it - opened, not just nearby - rather than growing a second copy of it.
+   * Settings opens first and then the page on top of it, so back from the page lands on the Backup section it belongs to.
    *
    * Settings has a top level action of its own, so the notification opens it from wherever the user last left the app - a show, a search, the gallery, Settings itself - without unwinding anything to get there.
    * Like search, it draws no bottom bar, so the bar goes away with the move, the same way every tab root puts it away before opening Settings.

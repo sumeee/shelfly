@@ -11,6 +11,7 @@
   <!--
     Pure black surfaces.
     Only the backgrounds move - text, accent, separators and everything sitting on artwork are already right.
+    Chip fills are left alone: where a theme gives a selected chip no fill of its own it points at the page, and so goes black with it, and where Material You fills it the fill has to survive.
 
     Applied whatever the night mode, because under "Follow system" there is no single answer at the time it is applied.
     The colours it points at carry the ordinary light values in values/ and black in values-night/, so by day this resolves to a no-op and by night it goes black, with no runtime check.
@@ -19,12 +20,10 @@
     <item name="android:windowBackground">@color/amoledBackground</item>
     <item name="colorPrimaryDark">@color/amoledBackground</item>
     <item name="colorAppBackground">@color/amoledBackground</item>
-    <item name="colorBackgroundChipSelected">@color/amoledBackground</item>
 
     <item name="colorPrimary">@color/amoledSurface</item>
     <item name="colorBottomMenuBackground">@color/amoledSurface</item>
     <item name="colorSearchViewBackground">@color/amoledSurface</item>
-    <item name="colorSearchViewStroke">@color/amoledSearchStroke</item>
     <item name="colorSheetBackground">@color/amoledSurface</item>
 
     <item name="colorCardBackground">@color/amoledCard</item>

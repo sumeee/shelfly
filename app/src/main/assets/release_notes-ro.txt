@@ -1,5 +1,6 @@
-Shelfly 4.2.0
+Shelfly 4.3.0
 
-• Notificările pentru episoade noi pot marca episodul ca vizionat, cu opțiunea de anulare.
-• Atingerea unei notificări pentru un episod nou deschide Progres la serialul respectiv.
-• Marcarea unui episod ca vizionat în lista de sezoane a unui serial marchează și episoadele anterioare, cu excepția celor speciale.
+• Aplicația și widgeturile ei au un aspect nou, mai rotunjit.
+• Culorile temelor au fost reîmprospătate, iar unele teme au nume noi.
+• Ecranele au un aspect mai unitar.
+• Setările sunt mai bine organizate.

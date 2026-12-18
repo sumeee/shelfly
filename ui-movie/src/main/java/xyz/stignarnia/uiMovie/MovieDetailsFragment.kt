@@ -132,7 +132,7 @@ class MovieDetailsFragment : BaseFragment<MovieDetailsViewModel>(R.layout.fragme
     with(binding) {
       hideNavigation()
       movieDetailsImageGuideline.setGuidelineBegin((imageHeight * imageRatio).toInt())
-      movieDetailsBackArrow.onClick { navigateBack() }
+      movieDetailsBackArrow.root.onClick { navigateBack() }
       movieDetailsImage.onClick {
         val bundle =
           Bundle().apply {
@@ -170,7 +170,7 @@ class MovieDetailsFragment : BaseFragment<MovieDetailsViewModel>(R.layout.fragme
             .updatePadding(top = inset.top)
         }
         movieDetailsMainContent.updatePadding(bottom = inset.bottom + dimenToPx(R.dimen.spaceNormal))
-        (movieDetailsBackArrow.layoutParams as ViewGroup.MarginLayoutParams).updateMargins(top = inset.top)
+        (movieDetailsBackArrow.root.layoutParams as ViewGroup.MarginLayoutParams).updateMargins(top = inset.top)
       }
     }
   }

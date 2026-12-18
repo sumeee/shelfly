@@ -2,7 +2,7 @@
   <dimen name="personImageWidth">80dp</dimen>
   <dimen name="personImageWidthPadded">96dp</dimen>
   <dimen name="personImageHeight">120dp</dimen>
-  <dimen name="personImageCorner">17dp</dimen>
+  <dimen name="personImageCorner">@dimen/collectionItemCorner</dimen>
   <dimen name="personImageTipMargin">152dp</dimen>
 
   <dimen name="personDetailsInfoTitle">20sp</dimen>

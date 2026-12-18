@@ -65,7 +65,7 @@
           android:textColor="@color/selector_discover_chip_text"
           app:checkedIconTint="@color/selector_discover_chip_text"
           app:chipBackgroundColor="@color/selector_discover_chip_background"
-          app:chipCornerRadius="100dp"
+          app:chipCornerRadius="@dimen/cornerFull"
           app:chipStrokeColor="@color/selector_discover_chip_text"
           app:chipStrokeWidth="1dp"
         />
@@ -79,7 +79,7 @@
           android:textColor="@color/selector_discover_chip_text"
           app:checkedIconTint="@color/selector_discover_chip_text"
           app:chipBackgroundColor="@color/selector_discover_chip_background"
-          app:chipCornerRadius="100dp"
+          app:chipCornerRadius="@dimen/cornerFull"
           app:chipStrokeColor="@color/selector_discover_chip_text"
           app:chipStrokeWidth="1dp"
         />
@@ -93,7 +93,7 @@
           android:textColor="@color/selector_discover_chip_text"
           app:checkedIconTint="@color/selector_discover_chip_text"
           app:chipBackgroundColor="@color/selector_discover_chip_background"
-          app:chipCornerRadius="100dp"
+          app:chipCornerRadius="@dimen/cornerFull"
           app:chipStrokeColor="@color/selector_discover_chip_text"
           app:chipStrokeWidth="1dp"
         />
@@ -107,7 +107,7 @@
           android:textColor="@color/selector_discover_chip_text"
           app:checkedIconTint="@color/selector_discover_chip_text"
           app:chipBackgroundColor="@color/selector_discover_chip_background"
-          app:chipCornerRadius="100dp"
+          app:chipCornerRadius="@dimen/cornerFull"
           app:chipStrokeColor="@color/selector_discover_chip_text"
           app:chipStrokeWidth="1dp"
         />

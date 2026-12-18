@@ -11,6 +11,7 @@ import androidx.fragment.app.Fragment
 import androidx.lifecycle.ViewModel
 import com.google.android.material.snackbar.Snackbar
 import xyz.stignarnia.common.Mode
+import xyz.stignarnia.uiBase.common.sheets.form.SheetBuilder
 import xyz.stignarnia.uiBase.common.views.modal.ModalBuilder
 import xyz.stignarnia.uiBase.utilities.ModeHost
 import xyz.stignarnia.uiBase.utilities.MoviesStatusHost
@@ -77,6 +78,11 @@ abstract class BaseFragment<T : ViewModel>(
    * Anchored on the decor view rather than this fragment's, because a fragment that opens one straight out of onViewCreated - the backup screen does, when the welcome flow sends the user there to set WebDAV up - has a view that is not in the window yet, and the modal would be trapped inside it.
    */
   protected fun modal() = ModalBuilder(requireActivity().window.decorView)
+
+  /**
+   * A slide-up sheet for a form - anything typed into - where [modal] is for picking one option.
+   */
+  protected fun sheet() = SheetBuilder(requireActivity())
 
   /**
    * Pick one of a list, which is what most of these modals are for.

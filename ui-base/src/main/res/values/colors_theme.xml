@@ -8,9 +8,12 @@
 -->
 <resources>
 
-  <!-- Surfaces, from furthest back to closest -->
-  <color name="themeBackground">#eff1f5</color>
-  <color name="themeSurface">#e6e9ef</color>
+  <!--
+    Surfaces, from furthest back to closest.
+    The page sits on Catppuccin's Mantle and the bars and sheets above it on Base, so whatever is raised reads brighter than what is behind it rather than darker.
+  -->
+  <color name="themeBackground">#e6e9ef</color>
+  <color name="themeSurface">#eff1f5</color>
   <color name="themeCard">#dce0e8</color>
   <color name="themeElevated">#ccd0da</color>
 
@@ -27,8 +30,6 @@
 
   <!-- Lines and strokes -->
   <color name="themeSeparator">#ccd0da</color>
-  <color name="themeMenuSeparator">#bcc0cc</color>
-  <color name="themeSearchStroke">#ccd0da</color>
   <color name="themeStroke">#668c8fa1</color>
   <color name="themeProgressTrack">#dce0e8</color>
 
@@ -37,9 +38,10 @@
     Held at the brand accent in both themes.
   -->
   <color name="themeAccent">#dd7878</color>
-  <!-- The switch track when checked: the accent at 30% -->
-  <color name="themeAccentTrack">#4DDD7878</color>
   <color name="themeAccentText">#dd7878</color>
+
+  <!-- The secondary colour: Catppuccin's Teal, across the wheel from the Flamingo accent. -->
+  <color name="themeHighlight">#179299</color>
 
   <!-- Bottom navigation active indicator -->
   <color name="themeNavIndicator">#E6ccd0da</color>

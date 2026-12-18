@@ -2,7 +2,8 @@
 <resources>
   <string name="textImagesCacheCleared">Кеш зображень очищено.</string>
   <string name="textSettings">Налаштування</string>
-  <string name="textSettingsGeneral">Загальні &amp; UX</string>
+  <string name="textSettingsGeneral">Загальні</string>
+  <string name="textSettingsProgress">Прогрес</string>
   <string name="textSettingsRecentShowsTitle">Кількість нещодавно доданих</string>
   <string name="textSettingsRecentShowsSummary">Кількість нещодавно доданих елементів для показу в розділі \'Колекція\'.</string>
   <string name="textSettingsUpcomingSectionTitle">Розділ Незабаром</string>
@@ -84,9 +85,6 @@
   <string name="textNextEpisodeOldest">Найстаріша непереглянута серія</string>
   <string name="textDateSelectionAsk">Завжди питати</string>
   <string name="textDateSelectionNow">Завжди \"Щойно\"</string>
-  <string name="textThemeSystem">Як у системі</string>
-  <string name="textThemeLight">Світла</string>
-  <string name="textThemeDark">Темна</string>
   <string name="textThemeMaterialYou">Material You</string>
   <string name="textThemeMaterialYouLight">Material You світла</string>
   <string name="textThemeMaterialYouDark">Material You темна</string>
@@ -100,7 +98,6 @@
   <string name="textSettingsBackupTargetWebDav">Сервер WebDAV</string>
   <string name="textSettingsBackupRetentionTitle">Зберігання резервних копій</string>
   <string name="textSettingsBackupRetentionDescription">Кількість файлів автоматичних резервних копій на сервері WebDAV</string>
-  <string name="textSettingsBackupRetentionHint">Кількість резервних копій (0 зберігає всі)</string>
   <string name="textSettingsBackupRetentionKeepAll">Зберігати всі резервні копії</string>
   <plurals name="textSettingsBackupRetentionValue">
     <item quantity="one">Зберігати останні %1$d резервних копій</item>
@@ -108,7 +105,6 @@
     <item quantity="many">Зберігати останні %1$d резервних копій</item>
     <item quantity="other">Зберігати останні %1$d резервних копій</item>
   </plurals>
-  <string name="textSettingsBackupRetentionInvalid">Будь ласка, введіть додатне число</string>
 
   <string name="textSettingsApiKeyNotSet">Не встановлено</string>
   <string name="textSettingsApiKeyHint">Вставте ключ</string>
@@ -131,6 +127,8 @@
   <string name="textSettingsWebDavPasswordHint">Пароль</string>
   <string name="textSettingsWebDavPasswordSetHint">Пароль (залиште порожнім для збереження поточного)</string>
   <string name="textSettingsWebDavTest">Перевірити підключення</string>
+  <string name="textSettingsWebDavSave">Зберегти</string>
+  <string name="textSettingsWebDavSaved">Сервер збережено.</string>
   <string name="textSettingsWebDavTesting">Перевірка…</string>
   <string name="textSettingsWebDavConnected">Підключено. Папка доступна для запису.</string>
 
@@ -141,8 +139,6 @@
   <string name="textSettingsBackupDeviceNameReset">Скинути до стандартних</string>
   <string name="textSettingsBackupDeviceNameDisabled">Потрібен WebDAV</string>
   <string name="textSettingsBackupDevicesTitle">Синхронізовані пристрої</string>
-  <string name="textSettingsBackupDevicesDescription">Керування пристроями, що синхронізуються з цим сервером WebDAV.</string>
-  <string name="textSettingsBackupDevicesDialogTitle">Синхронізовані пристрої</string>
   <string name="textSettingsBackupDevicesDialogMessage">Пристрої, які синхронізуються з цим сервером. Видалення пристрою видаляє його файл синхронізації із сервера, але не видаляє дані з самого пристрою.</string>
   <string name="textSettingsBackupDevicesEmpty">На цьому сервері не знайдено синхронізованих пристроїв.</string>
   <string name="textSettingsBackupDevicesThisDevice">Цей пристрій</string>

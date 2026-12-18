@@ -10,6 +10,7 @@ import android.widget.FrameLayout
 import androidx.activity.OnBackPressedCallback
 import androidx.activity.addCallback
 import androidx.activity.findViewTreeOnBackPressedDispatcherOwner
+import androidx.constraintlayout.widget.ConstraintLayout
 import androidx.dynamicanimation.animation.DynamicAnimation
 import androidx.dynamicanimation.animation.SpringAnimation
 import xyz.stignarnia.uiBase.R
@@ -43,6 +44,7 @@ class ModalView : FrameLayout {
     layoutParams = LayoutParams(MATCH_PARENT, MATCH_PARENT)
     setBackgroundResource(R.color.colorBlackTranslucent)
     binding.modalMessage.movementMethod = LinkMovementMethod.getInstance()
+    limitContentHeight()
     // Only the scrim gets this: the card is clickable in the layout, so it swallows its own taps rather than letting them fall through to here.
     onClick { dismiss() }
   }
@@ -61,6 +63,16 @@ class ModalView : FrameLayout {
     backCallback?.remove()
     backCallback = null
     super.onDetachedFromWindow()
+  }
+
+  /**
+   * The layout caps the scrolling middle at @dimen/modalContentMaxHeight, which suits a tablet but would push the buttons off a short phone.
+   * Holding it to a share of the screen as well lets a phone show as many rows as it has room for.
+   */
+  private fun limitContentHeight() {
+    val params = binding.modalContentScroll.layoutParams as ConstraintLayout.LayoutParams
+    params.matchConstraintMaxHeight = minOf(params.matchConstraintMaxHeight, (screenHeight() * CONTENT_MAX_SCREEN_SHARE).toInt())
+    binding.modalContentScroll.layoutParams = params
   }
 
   private val springStartValue by lazy { (screenHeight().toFloat()) / 3F }
@@ -99,5 +111,9 @@ class ModalView : FrameLayout {
       (parent as? ViewGroup)?.removeView(this)
       onDismissed?.invoke()
     }
+  }
+
+  private companion object {
+    const val CONTENT_MAX_SCREEN_SHARE = 0.6F
   }
 }

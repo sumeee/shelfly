@@ -9,7 +9,7 @@
 
   <style name="UrlInputDialog.NegativeButton" parent="Widget.MaterialComponents.Button.TextButton.Dialog">
     <item name="android:textColor">?android:attr/textColorSecondary</item>
-    <item name="cornerRadius">100dp</item>
+    <item name="cornerRadius">@dimen/cornerFull</item>
   </style>
 
 </resources>

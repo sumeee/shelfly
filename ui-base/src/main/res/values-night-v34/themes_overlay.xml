@@ -8,6 +8,15 @@
   system_surface_dark is #000C2C, and the container roles above it step up from there, which is the ladder this theme needs.
 
   Under "Material You Dark (AMOLED)" the AMOLED overlay lands on top and takes the backgrounds to black, leaving the wallpaper accent and text in place.
+
+  As in light, the wallpaper colours more than the accent: badges and chip outlines take the dark end of the secondary ramp (accent2), and the selected tab, the active bottom item and icons take the light end of the primary (accent1) and secondary ramps.
+  Raised surfaces - the search bar, the bottom bar and sheets - take the neutral variant ramp (neutral2) at 800, as light takes it at 50: lighter than the near-black page so they read as lifted, with a quiet tint rather than the stronger one of the secondary ramp; badges sit at the secondary ramp's 700 to stay distinct on them, and the nav indicator moves to the primary ramp.
+  Progress tracks are neutral2 at 700, a grey behind the accent as Catppuccin has it, rather than a dark step of the accent itself.
+  Cards take the secondary ramp's tint, as light does, at a lightness between its 900 and 800 steps (@color/material_you_dark_card): far enough above the near-black page to read as raised, short of the bars, and tinted like the badges and chips around them.
+  Selected chips are filled with a deep step of the primary ramp, so the selection shows in the chip's fill as well as in its outline and text.
+  The accent - switches, progress bars, the tab underline, filled buttons - sits at 300, close to the accent text at 200 as Catppuccin has them, rather than the 600 that left the controls darker than the words beside them.
+  It stops short of 200 because filled buttons carry white text, which stays readable at 300 and would not at 200.
+  The highlight takes the tertiary ramp (accent3), the wallpaper's complementary hue, at 200 like the accent text, since it is only ever drawn as text.
 -->
 <resources>
 
@@ -16,46 +25,48 @@
     <item name="android:windowBackground">@android:color/system_surface_dark</item>
     <item name="colorPrimaryDark">@android:color/system_surface_dark</item>
     <item name="colorAppBackground">@android:color/system_surface_dark</item>
-    <item name="colorBackgroundChipSelected">@android:color/system_surface_dark</item>
+    <item name="colorBackgroundChipSelected">@android:color/system_accent1_800</item>
+    <item name="colorBackgroundChipSelectedLight">@android:color/system_accent1_800</item>
 
-    <item name="colorPrimary">@android:color/system_surface_container_dark</item>
-    <item name="colorBottomMenuBackground">@android:color/system_surface_container_dark</item>
-    <item name="colorSearchViewBackground">@android:color/system_surface_container_dark</item>
-    <item name="colorSearchViewStroke">@android:color/transparent</item>
-    <item name="colorSheetBackground">@android:color/system_surface_container_dark</item>
+    <item name="colorPrimary">@android:color/system_neutral2_800</item>
+    <item name="colorBottomMenuBackground">@android:color/system_neutral2_800</item>
+    <item name="colorSearchViewBackground">@android:color/system_neutral2_800</item>
+    <item name="colorSheetBackground">@android:color/system_neutral2_800</item>
 
-    <item name="colorCardBackground">@android:color/system_surface_container_low_dark</item>
-    <item name="colorSearchLocalViewBackground">@android:color/system_surface_container_high_dark</item>
-    <item name="colorBadgeBackground">@android:color/system_surface_container_high_dark</item>
+    <item name="colorCardBackground">@color/material_you_dark_card</item>
+    <item name="colorSearchLocalViewBackground">@android:color/system_accent2_700</item>
+    <item name="colorBadgeBackground">@android:color/system_accent2_700</item>
     <item name="colorPlaceholderBackground">@android:color/system_surface_container_low_dark</item>
     <item name="colorPlaceholderStroke">@android:color/system_neutral2_400</item>
     <item name="colorPlaceholderIcon">@android:color/system_neutral2_400</item>
 
     <item name="android:textColorPrimary">@android:color/system_neutral1_50</item>
     <item name="android:textColorSecondary">@android:color/system_neutral2_200</item>
-    <item name="colorIconPrimary">@android:color/system_neutral1_50</item>
+    <item name="colorIconPrimary">@android:color/system_accent2_100</item>
     <item name="textColorTab">@android:color/system_neutral2_300</item>
-    <item name="textColorTabSelected">@android:color/system_neutral1_50</item>
+    <item name="textColorTabSelected">@android:color/system_accent1_100</item>
     <item name="colorBottomMenuItem">@android:color/system_neutral2_300</item>
-    <item name="colorBottomMenuItemChecked">@android:color/system_neutral1_50</item>
-    <item name="colorSearchViewControl">@android:color/system_neutral2_200</item>
+    <item name="colorBottomMenuItemChecked">@android:color/system_accent1_100</item>
+    <item name="colorSearchViewControl">@android:color/system_accent2_200</item>
     <item name="colorSearchLocalViewControl">@android:color/system_neutral2_200</item>
 
     <item name="colorSeparator">@android:color/system_neutral2_700</item>
-    <item name="colorBottomMenuSeparator">@android:color/system_neutral2_600</item>
-    <item name="colorChipButtonStroke">@android:color/system_neutral2_600</item>
+    <item name="colorChipButtonStroke">@android:color/system_accent2_600</item>
     <item name="colorProgressTrack">@android:color/system_neutral2_700</item>
     <item name="colorButtonDisabled">@android:color/system_neutral2_700</item>
 
-    <item name="colorAccent">@android:color/system_accent1_600</item>
+    <item name="colorAccent">@android:color/system_accent1_300</item>
     <item name="colorAccentText">@android:color/system_accent1_200</item>
-    <item name="colorAccentTrack">@android:color/system_accent1_800</item>
-    <item name="colorTabIndicator">@android:color/system_accent1_600</item>
+    <item name="colorHighlight">@android:color/system_accent3_200</item>
+    <item name="colorTabIndicator">@android:color/system_accent1_300</item>
     <item name="textColorChipSelected">@android:color/system_accent1_200</item>
-    <item name="colorBottomMenuIndicator">@android:color/system_accent2_700</item>
+    <item name="colorBottomMenuIndicator">@android:color/system_accent1_700</item>
 
     <item name="colorInverseSurface">@android:color/system_neutral1_50</item>
     <item name="textColorInverseSurface">@android:color/system_neutral1_900</item>
+
+    <!-- Not a wallpaper colour: the parent overlay brings Material's own error colour, so the app's one red has to be put back over it. -->
+    <item name="colorError">@color/colorError</item>
 
   </style>
 

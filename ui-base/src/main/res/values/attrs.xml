@@ -8,19 +8,19 @@
   <attr name="colorBottomMenuBackground" format="color" />
   <attr name="colorBottomMenuItemChecked" format="color" />
   <attr name="colorBottomMenuItem" format="color" />
-  <attr name="colorBottomMenuSeparator" format="color" />
   <attr name="colorBottomMenuIndicator" format="color" />
 
   <attr name="colorSearchViewBackground" format="color" />
-  <!--
-    Outline for the search card.
-    It is needed wherever the card and the page behind it are the same value - white on near white in the light theme, black on black under AMOLED - and is transparent in the plain dark theme, where the card is already a step lighter than the page.
-  -->
-  <attr name="colorSearchViewStroke" format="color" />
   <attr name="colorSearchViewControl" format="color" />
 
   <attr name="colorSearchLocalViewBackground" format="color" />
   <attr name="colorSearchLocalViewControl" format="color" />
+
+  <!--
+    The secondary colour: vibrant, complementary to the accent, and used far less than it.
+    It marks what should catch the eye without being something to press, such as the NEW label; controls stay on the accent, so this stays rare enough to stand out.
+  -->
+  <attr name="colorHighlight" format="color" />
 
   <attr name="colorSeparator" format="color" />
   <attr name="colorChipButtonStroke" format="color" />
@@ -47,12 +47,6 @@
     Used for small labels and text requiring accent coloring across themes.
   -->
   <attr name="colorAccentText" format="color" />
-
-  <!--
-    The switch track behind a checked thumb.
-    An attr rather than a colour on @style/ShelflySwitch.Overlay directly, because a theme overlay cannot reach into a style - and Material You has to be able to move it with the accent.
-  -->
-  <attr name="colorAccentTrack" format="color" />
 
   <!--
     A surface that deliberately inverts against the app: dark chrome in the light theme, light chrome in the dark one.

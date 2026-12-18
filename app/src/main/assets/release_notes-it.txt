@@ -1,5 +1,6 @@
-Shelfly 4.2.0
+Shelfly 4.3.0
 
-• Le notifiche dei nuovi episodi possono segnare l'episodio come visto, con Annulla.
-• Toccando la notifica di un nuovo episodio si apre Progressi sulla serie.
-• Segnare un episodio come visto nell'elenco delle stagioni di una serie segna anche gli episodi precedenti, esclusi gli speciali.
+• L'app e i suoi widget hanno un aspetto rinnovato e più arrotondato.
+• I colori dei temi sono stati rinnovati e alcuni temi hanno un nuovo nome.
+• Le schermate hanno un layout più uniforme.
+• Le impostazioni sono organizzate meglio.

@@ -105,7 +105,7 @@ class ArtGalleryFragment : BaseFragment<ArtGalleryViewModel>(R.layout.fragment_a
 
   private fun setupView() {
     with(binding) {
-      artGalleryBackArrow.onClick {
+      artGalleryBackArrow.root.onClick {
         navigateBack()
       }
       artGalleryBrowserIcon.onClick {
@@ -131,7 +131,7 @@ class ArtGalleryFragment : BaseFragment<ArtGalleryViewModel>(R.layout.fragment_a
       val inset = insets.getInsets(WindowInsetsCompat.Type.systemBars())
       view.updatePadding(bottom = inset.bottom)
       with(binding) {
-        artGalleryBackArrow.updateTopMargin(inset.top)
+        artGalleryBackArrow.root.updateTopMargin(inset.top)
         artGalleryBrowserIcon.updateTopMargin(inset.top)
         artGalleryPagerIndicator.updateLayoutParams<MarginLayoutParams> {
           updateMargins(bottom = inset.bottom + dimenToPx(R.dimen.spaceNormal))

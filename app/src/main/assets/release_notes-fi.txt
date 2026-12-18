@@ -1,5 +1,6 @@
-Shelfly 4.2.0
+Shelfly 4.3.0
 
-• Uusien jaksojen ilmoituksista voi merkitä jakson katsotuksi, ja merkinnän voi kumota.
-• Uuden jakson ilmoituksen napauttaminen avaa Katselutila-luettelon sarjan kohdalta.
-• Kun jakson merkitsee katsotuksi sarjan kausiluettelossa, myös aiemmat jaksot merkitään, erikoisjaksoja lukuun ottamatta.
+• Sovelluksella ja sen widgeteillä on uusi, pyöreämpi ulkoasu.
+• Teemojen värit on uudistettu, ja osa teemoista on saanut uuden nimen.
+• Näkymien asettelu on yhtenäisempi.
+• Asetukset on järjestetty selkeämmin.

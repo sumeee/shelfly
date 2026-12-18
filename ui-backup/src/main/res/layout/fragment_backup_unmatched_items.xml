@@ -1,42 +1,20 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.coordinatorlayout.widget.CoordinatorLayout
+<FrameLayout
   xmlns:android="http://schemas.android.com/apk/res/android"
   xmlns:app="http://schemas.android.com/apk/res-auto"
   xmlns:tools="http://schemas.android.com/tools"
-  android:id="@+id/root"
   android:layout_width="match_parent"
   android:layout_height="match_parent"
-  android:fitsSystemWindows="true"
   tools:background="?attr/colorAppBackground"
   tools:theme="@style/AppTheme"
 >
-
-  <com.google.android.material.appbar.AppBarLayout
-    android:layout_width="match_parent"
-    android:layout_height="wrap_content"
-    android:background="?android:windowBackground"
-  >
-
-    <com.google.android.material.appbar.MaterialToolbar
-      android:id="@+id/toolbar"
-      android:layout_width="match_parent"
-      android:layout_height="wrap_content"
-      android:background="?android:windowBackground"
-      android:elevation="@dimen/elevationNormal"
-      app:contentInsetStartWithNavigation="0dp"
-      app:navigationIcon="@drawable/ic_arrow_back"
-      app:navigationIconTint="?android:attr/textColorPrimary"
-      tools:title="Unmatched Movies"
-    />
-  </com.google.android.material.appbar.AppBarLayout>
 
   <androidx.recyclerview.widget.RecyclerView
     android:id="@+id/recyclerView"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:clipToPadding="false"
-    android:paddingVertical="@dimen/spaceSmall"
-    app:layout_behavior="@string/appbar_scrolling_view_behavior"
+    android:paddingBottom="@dimen/spaceSmall"
     tools:listitem="@layout/item_backup_unmatched"
   />
 
@@ -48,7 +26,6 @@
     android:orientation="vertical"
     android:padding="@dimen/spaceNormal"
     android:visibility="gone"
-    app:layout_behavior="@string/appbar_scrolling_view_behavior"
     tools:ignore="UseCompoundDrawables"
   >
 
@@ -70,4 +47,14 @@
       android:textSize="15sp"
     />
   </LinearLayout>
-</androidx.coordinatorlayout.widget.CoordinatorLayout>
+
+  <include
+    android:id="@+id/backArrow"
+    layout="@layout/view_floating_back"
+    android:layout_width="@dimen/backArrowSize"
+    android:layout_height="@dimen/backArrowSize"
+    android:layout_gravity="top|start"
+    android:layout_marginStart="6dp"
+  />
+
+</FrameLayout>

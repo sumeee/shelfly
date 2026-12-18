@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  The card surface under Material You, dark: the secondary ramp's tint at a lightness between its 900 and 800 steps.
+  At 900 a card is barely lighter than the near-black page, and at 800 it would match the bars; lStar sets the lightness in between while keeping the ramp's hue and colour.
+-->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+  <item
+    android:color="@android:color/system_accent2_900"
+    android:lStar="15"
+  />
+</selector>

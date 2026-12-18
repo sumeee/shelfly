@@ -1,142 +1,160 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.core.widget.NestedScrollView
+<FrameLayout
   xmlns:android="http://schemas.android.com/apk/res/android"
   xmlns:app="http://schemas.android.com/apk/res-auto"
   xmlns:tools="http://schemas.android.com/tools"
-  android:id="@+id/statisticsRoot"
   android:layout_width="match_parent"
   android:layout_height="match_parent"
-  android:clipChildren="false"
-  android:clipToPadding="false"
-  android:fillViewport="true"
-  android:overScrollMode="never"
-  android:paddingBottom="@dimen/spaceSmall"
-  android:scrollbars="none"
   tools:background="?attr/colorAppBackground"
   tools:theme="@style/AppTheme"
 >
 
-  <androidx.coordinatorlayout.widget.CoordinatorLayout
-    android:id="@+id/statisticsCoordinator"
+  <androidx.core.widget.NestedScrollView
+    android:id="@+id/statisticsRoot"
     android:layout_width="match_parent"
-    android:layout_height="wrap_content"
+    android:layout_height="match_parent"
     android:clipChildren="false"
+    android:clipToPadding="false"
+    android:fillViewport="true"
+    android:overScrollMode="never"
+    android:paddingBottom="@dimen/spaceSmall"
+    android:scrollbars="none"
+    tools:background="?attr/colorAppBackground"
+    tools:theme="@style/AppTheme"
   >
 
-    <com.google.android.material.appbar.MaterialToolbar
-      android:id="@+id/statisticsToolbar"
-      android:layout_width="wrap_content"
-      android:layout_height="wrap_content"
-      android:background="?android:windowBackground"
-      android:elevation="@dimen/elevationNormal"
-      app:contentInsetStartWithNavigation="0dp"
-      app:layout_constraintBottom_toTopOf="@id/statisticsTotalTimeSpent"
-      app:layout_constraintEnd_toEndOf="parent"
-      app:layout_constraintStart_toStartOf="parent"
-      app:layout_constraintTop_toTopOf="parent"
-      app:navigationIcon="@drawable/ic_arrow_back"
-      app:navigationIconTint="?android:attr/textColorPrimary"
-      app:subtitleTextAppearance="@style/ToolbarSubtitleAppearance"
-      app:title="@string/textStatistics"
-    />
-
-    <androidx.constraintlayout.widget.ConstraintLayout
-      android:id="@+id/statisticsContent"
+    <!--
+      The title sits above the content rather than inside it, so it shows while the statistics are still loading and the content is gone.
+    -->
+    <LinearLayout
       android:layout_width="match_parent"
-      android:layout_height="match_parent"
-      android:clipChildren="false"
-      android:clipToPadding="false"
-      android:visibility="gone"
-      tools:visibility="visible"
+      android:layout_height="wrap_content"
+      android:orientation="vertical"
     >
 
-      <xyz.stignarnia.uiStatistics.views.StatisticsTotalTimeSpentView
-        android:id="@+id/statisticsTotalTimeSpent"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:layout_marginStart="@dimen/screenMarginHorizontal"
-        android:layout_marginTop="@dimen/statisticsTopPadding"
-        android:layout_marginEnd="@dimen/spaceMedium"
-        app:layout_constraintEnd_toStartOf="@id/statisticsTopGenres"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
+      <TextView
+        android:id="@+id/statisticsTitle"
+        style="@style/ScreenTitle"
+        android:text="@string/textStatistics"
       />
 
-      <xyz.stignarnia.uiStatistics.views.StatisticsTopGenresView
-        android:id="@+id/statisticsTopGenres"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:layout_marginStart="@dimen/spaceMedium"
-        android:layout_marginTop="@dimen/statisticsTopPadding"
-        android:layout_marginEnd="@dimen/screenMarginHorizontal"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toEndOf="@id/statisticsTotalTimeSpent"
-        app:layout_constraintTop_toTopOf="parent"
-      />
+      <androidx.coordinatorlayout.widget.CoordinatorLayout
+        android:id="@+id/statisticsCoordinator"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:clipChildren="false"
+      >
 
-      <xyz.stignarnia.uiStatistics.views.StatisticsTotalEpisodesView
-        android:id="@+id/statisticsTotalEpisodes"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:layout_marginStart="@dimen/screenMarginHorizontal"
-        android:layout_marginTop="@dimen/spaceBig"
-        android:layout_marginEnd="@dimen/spaceMedium"
-        app:layout_constraintEnd_toStartOf="@id/statisticsRatings"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/statisticsTotalTimeSpent"
-        app:layout_goneMarginEnd="@dimen/screenMarginHorizontal"
-      />
+        <androidx.constraintlayout.widget.ConstraintLayout
+          android:id="@+id/statisticsContent"
+          android:layout_width="match_parent"
+          android:layout_height="match_parent"
+          android:clipChildren="false"
+          android:clipToPadding="false"
+          android:visibility="gone"
+          tools:visibility="visible"
+        >
 
-      <xyz.stignarnia.uiStatistics.views.ratings.StatisticsRatingsView
-        android:id="@+id/statisticsRatings"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:layout_marginStart="@dimen/spaceMedium"
-        android:layout_marginTop="@dimen/spaceBig"
-        android:layout_marginEnd="@dimen/screenMarginHorizontal"
-        android:visibility="gone"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toEndOf="@id/statisticsTotalEpisodes"
-        app:layout_constraintTop_toBottomOf="@id/statisticsTopGenres"
-        tools:visibility="visible"
-      />
+          <xyz.stignarnia.uiStatistics.views.StatisticsTotalTimeSpentView
+            android:id="@+id/statisticsTotalTimeSpent"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/screenMarginHorizontal"
+            android:layout_marginTop="@dimen/statisticsTopPadding"
+            android:layout_marginEnd="@dimen/spaceMedium"
+            app:layout_constraintEnd_toStartOf="@id/statisticsTopGenres"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+          />
 
-      <androidx.constraintlayout.widget.Barrier
-        android:id="@+id/barrier1"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        app:barrierDirection="bottom"
-        app:constraint_referenced_ids="statisticsTotalEpisodes, statisticsRatings"
-      />
+          <xyz.stignarnia.uiStatistics.views.StatisticsTopGenresView
+            android:id="@+id/statisticsTopGenres"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/spaceMedium"
+            android:layout_marginTop="@dimen/statisticsTopPadding"
+            android:layout_marginEnd="@dimen/screenMarginHorizontal"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toEndOf="@id/statisticsTotalTimeSpent"
+            app:layout_constraintTop_toTopOf="parent"
+          />
 
-      <xyz.stignarnia.uiStatistics.views.mostWatched.StatisticsMostWatchedShowsView
-        android:id="@+id/statisticsMostWatchedShows"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:layout_marginStart="@dimen/screenMarginHorizontal"
-        android:layout_marginTop="@dimen/spaceBig"
-        android:layout_marginEnd="@dimen/screenMarginHorizontal"
-        android:layout_marginBottom="@dimen/spaceMedium"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/barrier1"
-        app:layout_constraintVertical_bias="0"
-      />
+          <xyz.stignarnia.uiStatistics.views.StatisticsTotalEpisodesView
+            android:id="@+id/statisticsTotalEpisodes"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/screenMarginHorizontal"
+            android:layout_marginTop="@dimen/spaceBig"
+            android:layout_marginEnd="@dimen/spaceMedium"
+            app:layout_constraintEnd_toStartOf="@id/statisticsRatings"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/statisticsTotalTimeSpent"
+            app:layout_goneMarginEnd="@dimen/screenMarginHorizontal"
+          />
 
-    </androidx.constraintlayout.widget.ConstraintLayout>
+          <xyz.stignarnia.uiStatistics.views.ratings.StatisticsRatingsView
+            android:id="@+id/statisticsRatings"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/spaceMedium"
+            android:layout_marginTop="@dimen/spaceBig"
+            android:layout_marginEnd="@dimen/screenMarginHorizontal"
+            android:visibility="gone"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toEndOf="@id/statisticsTotalEpisodes"
+            app:layout_constraintTop_toBottomOf="@id/statisticsTopGenres"
+            tools:visibility="visible"
+          />
 
-    <include
-      android:id="@+id/statisticsEmptyView"
-      layout="@layout/layout_statistics_empty"
-      android:layout_width="wrap_content"
-      android:layout_height="wrap_content"
-      android:layout_gravity="center"
-      android:layout_marginStart="@dimen/spaceBig"
-      android:layout_marginEnd="@dimen/spaceBig"
-      android:visibility="gone"
-    />
+          <androidx.constraintlayout.widget.Barrier
+            android:id="@+id/barrier1"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            app:barrierDirection="bottom"
+            app:constraint_referenced_ids="statisticsTotalEpisodes, statisticsRatings"
+          />
 
-  </androidx.coordinatorlayout.widget.CoordinatorLayout>
+          <xyz.stignarnia.uiStatistics.views.mostWatched.StatisticsMostWatchedShowsView
+            android:id="@+id/statisticsMostWatchedShows"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/screenMarginHorizontal"
+            android:layout_marginTop="@dimen/spaceBig"
+            android:layout_marginEnd="@dimen/screenMarginHorizontal"
+            android:layout_marginBottom="@dimen/spaceMedium"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/barrier1"
+            app:layout_constraintVertical_bias="0"
+          />
 
-</androidx.core.widget.NestedScrollView>
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+        <include
+          android:id="@+id/statisticsEmptyView"
+          layout="@layout/layout_statistics_empty"
+          android:layout_width="wrap_content"
+          android:layout_height="wrap_content"
+          android:layout_gravity="center"
+          android:layout_marginStart="@dimen/spaceBig"
+          android:layout_marginEnd="@dimen/spaceBig"
+          android:visibility="gone"
+        />
+
+      </androidx.coordinatorlayout.widget.CoordinatorLayout>
+
+    </LinearLayout>
+
+  </androidx.core.widget.NestedScrollView>
+
+  <include
+    android:id="@+id/statisticsBackArrow"
+    layout="@layout/view_floating_back"
+    android:layout_width="@dimen/backArrowSize"
+    android:layout_height="@dimen/backArrowSize"
+    android:layout_marginStart="6dp"
+  />
+
+</FrameLayout>

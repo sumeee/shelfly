@@ -8,7 +8,7 @@
   <dimen name="myShowsSearchLocalOffset">40dp</dimen>
 
   <dimen name="myShowsBottomPadding">92dp</dimen>
-  <dimen name="myShowsFanartCorner">4dp</dimen>
+  <dimen name="myShowsFanartCorner">@dimen/mediaTileCorner</dimen>
   <dimen name="myShowsFanartHeight">126dp</dimen>
 
   <dimen name="archiveTabsViewPadding">148dp</dimen>

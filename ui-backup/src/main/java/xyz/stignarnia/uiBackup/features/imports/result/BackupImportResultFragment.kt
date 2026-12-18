@@ -2,8 +2,10 @@ package xyz.stignarnia.uiBackup.features.imports.result
 
 import android.os.Bundle
 import android.view.View
+import android.view.ViewGroup.MarginLayoutParams
 import androidx.activity.addCallback
 import androidx.core.view.WindowInsetsCompat
+import androidx.core.view.updateLayoutParams
 import androidx.core.view.updatePadding
 import androidx.fragment.app.Fragment
 import androidx.navigation.fragment.findNavController
@@ -44,7 +46,7 @@ class BackupImportResultFragment : Fragment(R.layout.fragment_backup_import_resu
     val result = resultHolder.result
 
     with(binding) {
-      toolbar.setNavigationOnClickListener { findNavController().popBackStack() }
+      backArrow.root.onClick { findNavController().popBackStack() }
       doneButton.onClick { findNavController().popBackStack() }
 
       val importedMovies = result?.importedMoviesCount ?: 0
@@ -129,12 +131,13 @@ class BackupImportResultFragment : Fragment(R.layout.fragment_backup_import_resu
 
   private fun setupInsets() {
     with(binding) {
-      root.doOnApplyWindowInsets { view, insets, padding, _ ->
+      resultContent.doOnApplyWindowInsets { view, insets, padding, _ ->
         val inset = insets.getInsets(WindowInsetsCompat.Type.systemBars())
         view.updatePadding(
           top = padding.top + inset.top,
           bottom = padding.bottom + inset.bottom,
         )
+        backArrow.root.updateLayoutParams<MarginLayoutParams> { topMargin = inset.top }
       }
     }
   }

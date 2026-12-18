@@ -3,9 +3,11 @@ package xyz.stignarnia.uiBackup.features.imports
 import android.net.Uri
 import android.os.Bundle
 import android.view.View
+import android.view.ViewGroup.MarginLayoutParams
 import android.view.WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON
 import androidx.activity.result.contract.ActivityResultContracts.OpenDocument
 import androidx.core.view.WindowInsetsCompat
+import androidx.core.view.updateLayoutParams
 import androidx.core.view.updatePadding
 import androidx.fragment.app.viewModels
 import androidx.navigation.fragment.findNavController
@@ -86,7 +88,7 @@ class BackupImportFragment : BaseFragment<BackupImportViewModel>(R.layout.fragme
 
   private fun setupView() {
     with(binding) {
-      toolbar.onClick { navigateBack() }
+      backArrow.root.onClick { navigateBack() }
       importButton.onClick { openNewImport() }
       importWebDavButton.onClick { viewModel.loadWebDavBackups() }
       // Only an option once a server is configured in Settings.
@@ -107,6 +109,7 @@ class BackupImportFragment : BaseFragment<BackupImportViewModel>(R.layout.fragme
           top = padding.top + inset.top,
           bottom = padding.bottom + inset.bottom,
         )
+        backArrow.root.updateLayoutParams<MarginLayoutParams> { topMargin = inset.top }
       }
     }
   }

@@ -711,7 +711,7 @@
     android:label="fragmentSettings"
   >
     <!--
-      Set by the welcome flow, which hands the user straight to the WebDAV form rather than leaving them to find it under Backup.
+      Set by the welcome flow and the sync failure notification, which hand the user straight to the WebDAV page rather than leaving them to find it under Backup.
     -->
     <argument
       android:name="openWebDav"
@@ -747,7 +747,20 @@
       app:launchSingleTop="true"
       app:popExitAnim="@anim/anim_fade_out"
     />
+    <action
+      android:id="@+id/actionSettingsFragmentToSettingsWebDav"
+      app:destination="@id/settingsWebDavFragment"
+      app:enterAnim="@anim/anim_fade_in"
+      app:launchSingleTop="true"
+      app:popExitAnim="@anim/anim_fade_out"
+    />
   </fragment>
+
+  <fragment
+    android:id="@+id/settingsWebDavFragment"
+    android:name="xyz.stignarnia.uiSettings.sections.webdav.SettingsWebDavFragment"
+    android:label="fragmentSettingsWebDav"
+  />
 
   <fragment
     android:id="@+id/statisticsFragment"
